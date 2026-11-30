@@ -83,11 +83,14 @@ Báo cáo kết quả phải được xuất ra thư mục `OUTPUT/` theo từng
 | Pha 2 | `skills/requirement-autopsy-report/SKILL.md` | Viết báo cáo Requirement Autopsy 4 phần A–D ra OUTPUT/requirement_autopsy_report.md. Chỉ dùng ở Pha 2, sau khi node qa-system/tools/gate.js check trả về exit 0. |
 | Pha 2 | `skills/fact-self-check/SKILL.md` | Tự kiểm báo cáo Pha 2 theo 10 tiêu chí FACT, ghi DAT hoặc KHONG_DAT kèm dẫn chứng. Dùng ở Pha 2, trước khi xuất báo cáo. |
 | Pha 2 | `skills/project-knowledge/SKILL.md` | Gom rule đã xác nhận của dự án từ INPUT/ và gate_status.json thành knowledge/features/voucher.md. Dùng cuối Pha 2, sau requirement-autopsy-report. |
+| Đứng riêng | `skills/sut-profile/SKILL.md` | Khảo sát môi trường từ INPUT/moi-truong.md bằng Playwright MCP, xuất knowledge/_sut.json và OUTPUT/sut_profile.md để người duyệt. Chạy độc lập, không nằm trong Pha 1, cổng gate, Pha 2. |
 
 Tri thức dùng chung:
 - `knowledge/voucher-domain.md`: tri thức ngành voucher, danh mục D01–D23. Dùng ở Pha 1 và Pha 2.
 
 Mỗi pha chỉ mở đúng các skill của pha đó.
+- Skill `sut-profile` đứng riêng ngoài luồng Pha 1 – cổng gate – Pha 2, chỉ chạy khi cần khởi tạo hoặc cập nhật hồ sơ môi trường.
+- Pha 1 (`interrogation-6w`, `clarification-questions`) bỏ qua `INPUT/moi-truong.md`, không coi đây là tài liệu nghiệp vụ để sinh câu hỏi BA.
 
 ## Nhãn trạng thái
 

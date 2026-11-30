@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "Mô tả HỆ THỐNG ĐANG KIỂM THỬ (System Under Test).",
+    "",
+    "Tách riêng khỏi _system_map.json có chủ đích: bản đồ hệ thống là của KHUNG,",
+    "dùng chung mọi dự án; file này là của DỰ ÁN. Để chung thì mỗi lần merge khung",
+    "từ nhánh develop về lại xung đột, vì hai bên cùng sửa một file.",
+    "",
+    "playwright.config.ts đọc `url` ở đây để biết chạy test vào đâu.",
+    "Agent đọc `routing` và `constraints` để không viết locator sai."
+  ],
+
+  "name": "ShopGo",
+  "url": "https://cwshopgo.github.io/",
+  "type": "React SPA tĩnh (GitHub Pages)",
+  "routing": "Đổi state nội bộ (không dùng URL router); URL giữ nguyên https://cwshopgo.github.io/ khi chuyển màn",
+  "ui_map": "knowledge/features/<sut>-ui-map.md",
+
+  "storage_keys": [
+    "shopgo_sqlite_queries_log",
+    "shopgo_user"
+  ],
+
+  "constraints": [
+    "Không có URL router nên CẤM page.goto(path) để mở trực tiếp màn hình con; phải click nút điều hướng trên header (Cửa hàng, Thanh toán, Đơn hàng, Đăng nhập).",
+    "Bấm Thanh toán khi chưa đăng nhập sẽ mở màn hình Đăng nhập trước khi vào giỏ hàng/thanh toán.",
+    "Giỏ hàng và voucher đang áp dụng không tạo key riêng trong localStorage (chỉ quan sát thấy shopgo_user và shopgo_sqlite_queries_log) [GIẢ ĐỊNH: lưu trong state bộ nhớ, reload trang sẽ mất giỏ hàng]."
+  ]
+}

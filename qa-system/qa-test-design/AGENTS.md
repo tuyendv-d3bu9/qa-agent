@@ -73,6 +73,8 @@ Quy trình thiết kế kiểm thử gồm 7 bước chặt chẽ:
 | Bước 5 | `skills/test-idea-generation/SKILL.md` | Sinh test idea một câu kèm nguồn (BR, Q, VP), ưu tiên bám sát các vùng P1 trong coverage_strategy.md, đề xuất nhãn lọc, ghi `OUTPUT/test_ideas.md` rồi dừng chờ người duyệt. |
 | Bước 6 | `skills/test-case-format/SKILL.md` | Chỉ sau khi người duyệt cột Lọc: chuyển idea `GIU` thành test case 8 trường, ghi `OUTPUT/test_cases.md` và `OUTPUT/test_cases.csv`. |
 | Bước 7 | `skills/coverage-review/SKILL.md` | Rà độ phủ bộ test theo 3 góc (Requirement ↔ Test Suite, Viewpoint Balance, Boundary), gán nhãn COVER, MOT_PHAN, CHUA_COVER, liệt kê gap, ghi `OUTPUT/coverage_review.md` (với bộ Lab 4 ghi `OUTPUT/coverage_review_lab4.md`). |
+| Ngoài luồng | `skills/ai-feature-testing/SKILL.md` | Chỉ chạy khi test tính năng có AI (như Gợi ý Voucher Thông minh): đọc `knowledge/_sut.json`, mở trang chủ bằng Playwright MCP xem tính năng thật, viết test case theo 4 trục (OUTPUT_LOGIC, BIAS, FALLBACK, LATENCY) và ghi `OUTPUT/ai_feature_tests.md`. |
+| Ngoài luồng | `skills/exploratory-charter/SKILL.md` | Chỉ chạy khi viết exploratory charter: đọc `OUTPUT/coverage_strategy.md`, `knowledge/features/voucher.md`, `OUTPUT/sut_profile.md`, viết các charter theo từng rủi ro P1/P2 kèm time-box và ghi `OUTPUT/exploratory_charters.md`. |
 
 ## Nhận việc
 
@@ -88,6 +90,8 @@ Người dùng thường nói việc cần làm, không gọi tên skill. Tự c
 | Test case, Jira, TestRail | Bước 6 |
 | Độ phủ, coverage, gap | Bước 7 |
 | "Chạy qa-test-design", "làm tiếp" | Bước nhỏ nhất chưa có file đầu ra trong `OUTPUT/` |
+| Tính năng AI, Gợi ý Voucher Thông minh, test AI, 4 trục AI | `skills/ai-feature-testing/SKILL.md` (ngoài luồng 7 bước, không cần chờ Bước 1–7) |
+| Exploratory testing, exploratory charter, charter, test khám phá | `skills/exploratory-charter/SKILL.md` (ngoài luồng 7 bước, cần có `OUTPUT/coverage_strategy.md`) |
 
 1. Trước khi làm một bước, kiểm file đầu ra của các bước trước đã có trong `OUTPUT/`. Thiếu thì làm bước thiếu trước, hoặc báo người dùng nếu thiếu đầu vào từ qa-analyst.
 2. File đầu ra của bước đã có thì không ghi đè, trừ khi người dùng bảo làm lại. Không bao giờ ghi đè `OUTPUT/test_ideas.md` đã được duyệt.

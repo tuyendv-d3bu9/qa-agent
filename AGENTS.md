@@ -16,6 +16,7 @@
 | knowledge/_project.md | Quy ước dự án |
 | knowledge/_glossary.md | Thuật ngữ dự án |
 | knowledge/_system_map.json | Bản đồ hệ thống |
+| knowledge/_sut.json | Hồ sơ hệ thống đang kiểm thử (URL, loại web, routing, storage_keys, ràng buộc) |
 | knowledge/features/voucher.md | Rule đã chốt, mâu thuẫn còn mở, quyết định BA của Function D |
 | knowledge/voucher-domain.md | Tri thức ngành voucher, D01–D23 |
 | knowledge/viewpoints.md | 8 viewpoint |
@@ -30,12 +31,13 @@
 |---|---|---|
 | qa-analyst | Phân tích tài liệu yêu cầu, đào sâu thông tin qua 6W, hỏi BA qua cổng gate, xuất báo cáo mổ xẻ yêu cầu và chuẩn hóa tri thức dự án | Đọc qa-system/qa-analyst/AGENTS.md |
 | qa-test-design | Phân tích chuẩn và coverage cho toàn bộ testcase: phân tích viewpoint, chiến lược rủi ro P1–P3, sinh test idea, viết test case Jira/TestRail và review độ phủ | Đọc qa-system/qa-test-design/AGENTS.md |
+| qa-ui-review | Tự mở website bằng Playwright MCP, chụp ảnh màn hình các trạng thái và phân tích lỗi giao diện (UI), accessibility, UX bằng AI Vision | Đọc qa-system/qa-ui-review/AGENTS.md |
 
 ## Luồng
 INPUT, sau đó qa-analyst (Pha 1, cổng chặn, Pha 2), bàn giao sang qa-test-design (Viewpoint, Coverage Strategy, Technique Selection, Boundary & Scenario, Test Idea -> người duyệt -> Test Case, Coverage Review).
 
 ## Quy tắc chung
 - Không đọc docs/.
-- Chỉ ghi vào OUTPUT/ và knowledge/features/. Không sửa INPUT/.
+- Chỉ ghi vào OUTPUT/, knowledge/features/ và knowledge/_sut.json (qua skill sut-profile). Không sửa INPUT/.
 - Câu trả lời BA chỉ nhập qua node qa-system/tools/gate.js answer.
 - Không emoji. Nhãn trạng thái viết bằng chữ.
