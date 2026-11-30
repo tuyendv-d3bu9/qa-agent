@@ -88,7 +88,7 @@
       "id": "ST13", "name": "Exploratory charter",
       "agent": "qa-test-design", "skill": "exploratory-charter",
       "outputs": ["OUTPUT/exploratory_charters.md"],
-      "after": ["ST06"]
+      "after": ["ST06", "ST12"]
     },
     {
       "id": "ST14", "name": "Review giao diện",

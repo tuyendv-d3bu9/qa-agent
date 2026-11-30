@@ -1,6 +1,6 @@
 ---
 name: exploratory-charter
-description: Viết các exploratory charter có mục tiêu rõ ràng, giới hạn thời gian (time-box) và tập trung vào từng rủi ro P1, P2 để tester tự khám phá các đường lỗi ngoài kịch bản. Nằm ngoài luồng 7 bước của qa-test-design, chỉ chạy khi người dùng yêu cầu viết exploratory charter; đọc OUTPUT/coverage_strategy.md, knowledge/features/voucher.md, OUTPUT/sut_profile.md và ghi ra OUTPUT/exploratory_charters.md.
+description: Viết các exploratory charter có mục tiêu rõ ràng, giới hạn thời gian (time-box) và tập trung vào từng rủi ro P1, P2 để tester tự khám phá các đường lỗi ngoài kịch bản. Nằm ngoài luồng 7 bước của qa-test-design, chỉ chạy khi người dùng yêu cầu viết exploratory charter; đọc OUTPUT/coverage_strategy.md, knowledge/features/voucher.md, OUTPUT/sut_profile.md, OUTPUT/ai_feature_tests.md và ghi ra OUTPUT/exploratory_charters.md.
 ---
 
 # Exploratory Testing theo charter
@@ -32,6 +32,7 @@ Ví dụ cùng 1 rủi ro "mã hết hạn giữa lúc checkout":
 | Đầu vào | `OUTPUT/coverage_strategy.md` | Vùng rủi ro P1, P2 |
 | Đầu vào | `knowledge/features/voucher.md` | Rule đã chốt, mâu thuẫn còn mở |
 | Đầu vào | `OUTPUT/sut_profile.md` | Các màn đã đi qua trên website, để ghi Area |
+| Đầu vào | `OUTPUT/ai_feature_tests.md` | 4 trục rủi ro của tính năng Gợi ý Voucher Thông minh, cho charter tính năng AI |
 | Đầu ra | `OUTPUT/exploratory_charters.md` | Các charter |
 
 ## Cấu trúc 1 charter
@@ -40,7 +41,7 @@ Ví dụ cùng 1 rủi ro "mã hết hạn giữa lúc checkout":
 |---|---|---|
 | Mission | Khám phá cái gì, để tìm loại lỗi gì | Khám phá việc mã mất hiệu lực giữa luồng checkout, tìm trường hợp vẫn đặt được đơn |
 | Area | Màn hình, bước nào | Checkout bước 1 đến bước 4 |
-| Risk | Vùng rủi ro nào trong `coverage_strategy.md` | Mã hết hạn giữa luồng, P1 |
+| Risk | Vùng rủi ro nào trong `coverage_strategy.md`. Riêng charter Gợi ý Voucher Thông minh: trục nào trong `ai_feature_tests.md` | Mã hết hạn giữa luồng, P1. Hoặc: BIAS, theo `ai_feature_tests.md` AI-05 |
 | Time-box | Bao lâu | 45 phút |
 | Notes | Gợi ý cách thử, dữ liệu cần | Đổi giờ hệ thống test, mở 2 tab, quay lại bước trước |
 
@@ -49,7 +50,7 @@ Ví dụ cùng 1 rủi ro "mã hết hạn giữa lúc checkout":
 1. Đọc `OUTPUT/coverage_strategy.md`, `knowledge/features/voucher.md` và `OUTPUT/sut_profile.md`. Nếu thiếu `OUTPUT/coverage_strategy.md`, báo người dùng chạy Bước 2 trước; không tự bịa vùng rủi ro hay `Area`.
 2. Chọn vùng rủi ro P1 trước, sau đó P2.
 3. Mỗi charter 1 rủi ro. Không gộp.
-4. Có ít nhất 1 charter cho tính năng Gợi ý Voucher Thông minh.
+4. Có ít nhất 1 charter cho tính năng Gợi ý Voucher Thông minh. `coverage_strategy.md` không có vùng rủi ro cho tính năng AI, nên Risk của charter này lấy từ 1 trục trong `OUTPUT/ai_feature_tests.md` (OUTPUT_LOGIC, BIAS, FALLBACK hoặc LATENCY), ghi rõ mã AI-xx làm nguồn, không ghi P1/P2. Thiếu `OUTPUT/ai_feature_tests.md` thì báo người dùng chạy ai-feature-testing trước. Tính năng chưa hiển thị trên web thì Notes ghi rõ, Area ghi màn dự kiến theo `ai_feature_tests.md`.
 5. Time-box chọn 30, 45 hoặc 60 phút.
 6. Ghi bản nháp các charter theo khuôn vào `OUTPUT/exploratory_charters.md` để người chạy chỉnh lại Mission và Time-box cho thực tế nếu cần.
 

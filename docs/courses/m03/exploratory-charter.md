@@ -43,7 +43,7 @@ Ví dụ cùng 1 rủi ro "mã hết hạn giữa lúc checkout":
 
 1. Chọn vùng rủi ro P1 trước, sau đó P2.
 2. Mỗi charter 1 rủi ro. Không gộp.
-3. Có ít nhất 1 charter cho tính năng Gợi ý Voucher Thông minh.
+3. Có ít nhất 1 charter cho tính năng Gợi ý Voucher Thông minh. coverage_strategy.md không có vùng rủi ro AI, nên Risk lấy từ 1 trục trong OUTPUT/ai_feature_tests.md, ghi mã AI-xx làm nguồn.
 4. Time-box chọn 30, 45 hoặc 60 phút.
 5. AI viết bản nháp, người chỉnh Mission và Time-box cho thực tế.
 
