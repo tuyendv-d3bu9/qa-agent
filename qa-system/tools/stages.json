@@ -1,0 +1,101 @@
+{
+  "_comment": [
+    "Bảng chặng cố định của hệ thống QA ShopGo. status.js đọc file này để biết chặng nào đã xong.",
+    "Thứ tự trong mảng là thứ tự đề xuất. Mã chặng (ST01...) cố định, 00_plan.md dùng lại đúng mã này.",
+    "Thêm agent hoặc skill mới thì thêm 1 chặng vào đây, không sửa status.js."
+  ],
+  "stages": [
+    {
+      "id": "ST01", "name": "Hồ sơ môi trường test",
+      "agent": "qa-analyst", "skill": "sut-profile",
+      "needs_input": ["INPUT/moi-truong.md"],
+      "outputs": ["knowledge/_sut.json", "OUTPUT/sut_profile.md"],
+      "after": []
+    },
+    {
+      "id": "ST02", "name": "Pha 1: câu hỏi làm rõ gửi BA",
+      "agent": "qa-analyst", "skill": "clarification-questions",
+      "outputs": ["OUTPUT/questions_for_clarification.md"],
+      "after": []
+    },
+    {
+      "id": "GATE", "name": "Cổng BA: mọi câu hỏi đã được trả lời",
+      "agent": "BA và người dùng", "tool": "node qa-system/tools/gate.js check",
+      "after": ["ST02"]
+    },
+    {
+      "id": "ST03", "name": "Pha 2: báo cáo Requirement Autopsy",
+      "agent": "qa-analyst", "skill": "requirement-autopsy-report",
+      "outputs": ["OUTPUT/requirement_autopsy_report.md"],
+      "after": ["GATE"]
+    },
+    {
+      "id": "ST04", "name": "Pha 2: tri thức dự án",
+      "agent": "qa-analyst", "skill": "project-knowledge",
+      "outputs": ["knowledge/features/voucher.md"],
+      "after": ["ST03"]
+    },
+    {
+      "id": "ST05", "name": "Bước 1: Viewpoint",
+      "agent": "qa-test-design", "skill": "viewpoint-generator",
+      "outputs": ["OUTPUT/viewpoints.md"],
+      "after": ["ST03"]
+    },
+    {
+      "id": "ST06", "name": "Bước 2: Coverage theo rủi ro",
+      "agent": "qa-test-design", "skill": "risk-based-coverage",
+      "outputs": ["OUTPUT/coverage_strategy.md"],
+      "after": ["ST04", "ST05"]
+    },
+    {
+      "id": "ST07", "name": "Bước 3: Chọn kỹ thuật",
+      "agent": "qa-test-design", "skill": "test-design-techniques",
+      "outputs": ["OUTPUT/technique_selection.md"],
+      "after": ["ST06"]
+    },
+    {
+      "id": "ST08", "name": "Bước 4: Giá trị biên và scenario",
+      "agent": "qa-test-design", "skill": "boundary-validation",
+      "outputs": ["OUTPUT/test_scenarios.md"],
+      "after": ["ST07"]
+    },
+    {
+      "id": "ST09", "name": "Bước 5: Test idea",
+      "agent": "qa-test-design", "skill": "test-idea-generation",
+      "outputs": ["OUTPUT/test_ideas.md"],
+      "after": ["ST08"],
+      "human": "Người duyệt cột Lọc trước khi sang ST10"
+    },
+    {
+      "id": "ST10", "name": "Bước 6: Test case",
+      "agent": "qa-test-design", "skill": "test-case-format",
+      "outputs": ["OUTPUT/test_cases.md", "OUTPUT/test_cases.csv"],
+      "after": ["ST09"]
+    },
+    {
+      "id": "ST11", "name": "Bước 7: Coverage review",
+      "agent": "qa-test-design", "skill": "coverage-review",
+      "outputs": ["OUTPUT/coverage_review.md"],
+      "after": ["ST10"]
+    },
+    {
+      "id": "ST12", "name": "Test tính năng AI",
+      "agent": "qa-test-design", "skill": "ai-feature-testing",
+      "outputs": ["OUTPUT/ai_feature_tests.md"],
+      "after": ["ST01"]
+    },
+    {
+      "id": "ST13", "name": "Exploratory charter",
+      "agent": "qa-test-design", "skill": "exploratory-charter",
+      "outputs": ["OUTPUT/exploratory_charters.md"],
+      "after": ["ST06"]
+    },
+    {
+      "id": "ST14", "name": "Review giao diện",
+      "agent": "qa-ui-review", "skill": "screenshot-analysis",
+      "outputs": ["OUTPUT/ui_review.md"],
+      "after": ["ST01"],
+      "human_check": { "file": "OUTPUT/ui_review.md", "column": "Đã kiểm bằng mắt", "pending": "KHONG" }
+    }
+  ]
+}
