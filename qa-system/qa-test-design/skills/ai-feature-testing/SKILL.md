@@ -61,12 +61,7 @@ Lưu ý: mã `SALE-A102` trong cột "Kiểu cũ" chỉ để minh họa cách v
 
 ## Khuôn đầu ra
 
-```markdown
-# AI Feature Tests: Gợi ý Voucher Thông minh
-
-| ID | Trục | Điều kiện | Cách làm | Tiêu chí đạt | Ưu tiên |
-|---|---|---|---|---|---|
-```
+Dùng khuôn assets/ai_feature_tests.md
 
 ## Lỗi hay gặp
 

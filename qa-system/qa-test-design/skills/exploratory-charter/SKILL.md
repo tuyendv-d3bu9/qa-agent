@@ -64,18 +64,7 @@ Ví dụ cùng 1 rủi ro "mã hết hạn giữa lúc checkout":
 
 ## Khuôn đầu ra
 
-```markdown
-# Exploratory Charters: Function D
-
-## CH-01
-| Phần | Nội dung |
-|---|---|
-| Mission | |
-| Area | |
-| Risk | |
-| Time-box | |
-| Notes | |
-```
+Dùng khuôn assets/exploratory_charters.md
 
 ## Lỗi hay gặp
 

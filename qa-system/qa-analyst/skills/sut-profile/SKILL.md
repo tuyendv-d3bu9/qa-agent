@@ -54,17 +54,4 @@ Cần công cụ Playwright MCP để mở web và chụp màn hình.
 
 ## Khuôn đầu ra
 
-```markdown
-# SUT Profile: <Tên hệ thống>
-
-| Trường | Giá trị | Nguồn | Bằng chứng |
-|---|---|---|---|
-
-## Màn hình đã đi qua
-| Màn | URL trên thanh địa chỉ | Ảnh |
-|---|---|---|
-
-## Chưa chắc
-| Trường | Vì sao |
-|---|---|
-```
+Dùng khuôn assets/sut_profile.md

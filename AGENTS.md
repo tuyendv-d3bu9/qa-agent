@@ -27,14 +27,17 @@
 - Công cụ chạy từ gốc repo: node qa-system/tools/<tên file>.js
 
 ## Agent
+Cửa vào duy nhất: người dùng nói việc cần làm với qa-lead (đọc qa-system/qa-lead/AGENTS.md); qa-lead đo tiến độ và giao cho các agent khác, trừ khi người dùng chỉ định đích danh agent.
+
 | Agent | Làm gì | Bắt đầu bằng |
 |---|---|---|
+| qa-lead | Cửa vào duy nhất: đo tiến độ bằng status.js, ghi OUTPUT/00_plan.md, giao chặng theo stages.json và giữ cổng | Đọc qa-system/qa-lead/AGENTS.md |
 | qa-analyst | Phân tích tài liệu yêu cầu, đào sâu thông tin qua 6W, hỏi BA qua cổng gate, xuất báo cáo mổ xẻ yêu cầu và chuẩn hóa tri thức dự án | Đọc qa-system/qa-analyst/AGENTS.md |
 | qa-test-design | Phân tích chuẩn và coverage cho toàn bộ testcase: phân tích viewpoint, chiến lược rủi ro P1–P3, sinh test idea, viết test case Jira/TestRail và review độ phủ | Đọc qa-system/qa-test-design/AGENTS.md |
 | qa-ui-review | Tự mở website bằng Playwright MCP, chụp ảnh màn hình các trạng thái và phân tích lỗi giao diện (UI), accessibility, UX bằng AI Vision | Đọc qa-system/qa-ui-review/AGENTS.md |
 
 ## Luồng
-INPUT, sau đó qa-analyst (Pha 1, cổng chặn, Pha 2), bàn giao sang qa-test-design (Viewpoint, Coverage Strategy, Technique Selection, Boundary & Scenario, Test Idea -> người duyệt -> Test Case, Coverage Review).
+Người dùng -> qa-lead (đo node qa-system/tools/status.js, ghi OUTPUT/00_plan.md, giao chặng theo qa-system/tools/stages.json và giữ cổng) -> qa-analyst (hồ sơ môi trường, Pha 1, cổng BA, Pha 2), qa-test-design (7 bước thiết kế test từ Viewpoint đến Coverage Review, kèm AI Feature và Exploratory Charter), qa-ui-review (review giao diện và cổng người kiểm).
 
 ## Quy tắc chung
 - Không đọc docs/.
