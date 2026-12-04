@@ -19,3 +19,5 @@ Toàn bộ các điểm có trạng thái `MO_HO`, `KHONG_DE_CAP` hoặc `MAU_TH
 - Chỉ viết điều tài liệu **chưa nói**. Tuyệt đối không tự đưa ra đáp án.
 - Viết đúng: *"Chưa quy định khi số tiền giảm cố định lớn hơn tổng tiền hàng thì tổng đơn hàng xử lý như thế nào."*
 - Viết sai: *"Hệ thống phải chặn để tổng đơn hàng không bị âm."* (Đây là tự suy đoán giải pháp).
+
+Các ví dụ trong file này lấy từ dự án mẫu ShopGo (feature voucher). 5 nhóm, mức rủi ro, quy tắc ưu tiên và nguyên tắc vàng áp dụng cho mọi feature.

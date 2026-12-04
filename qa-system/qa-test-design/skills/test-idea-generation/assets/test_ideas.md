@@ -1,7 +1,7 @@
 # Khuôn test idea (Pha 3)
 
 ```markdown
-# Test Idea — Function D
+# Test Idea — <tên feature>
 
 | TI-ID | Viewpoint | Test idea | Nguồn | Lọc | Lý do |
 |---|---|---|---|---|---|

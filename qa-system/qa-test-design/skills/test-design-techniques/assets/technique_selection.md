@@ -1,4 +1,4 @@
-# Technique Selection: Function D
+# Technique Selection: <tên feature>
 
 ## 1. Kỹ thuật theo field hoặc rule
 | Field hoặc rule | Vùng rủi ro | Ưu tiên | Kỹ thuật | Lý do | Nguồn rule |

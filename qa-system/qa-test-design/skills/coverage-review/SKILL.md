@@ -28,6 +28,8 @@ Danh sách 8 viewpoint: xem `knowledge/viewpoints.md`.
 | Viewpoint Balance | Viewpoint nào thiếu test? | 0 test Performance, 0 test Integration |
 | Boundary Completeness | Điểm biên nào thiếu? | Có test bằng tối thiểu, thiếu test thấp hơn 1đ |
 
+Cột Ví dụ gap lấy từ dự án mẫu ShopGo (feature voucher).
+
 ## Nhãn phủ
 
 | Nhãn | Khi nào |
@@ -39,6 +41,8 @@ Danh sách 8 viewpoint: xem `knowledge/viewpoints.md`.
 Chỉ dựa vào Title, Steps, Expected. Không đoán "chắc test này có kiểm".
 
 ## Điểm biên cần có
+
+Mỗi ngưỡng trong rule đã chốt của feature đang test cần đủ 3 điểm: dưới, bằng, trên. Dự án hiện tại (feature voucher) có 9 điểm:
 
 | ID | Biên | Điểm | D-code |
 |---|---|---|---|
@@ -52,13 +56,13 @@ Chỉ dựa vào Title, Steps, Expected. Không đoán "chắc test này có ki�
 | B-08 | Tiền giảm so với tiền hàng | Bằng | D12 |
 | B-09 | Tiền giảm so với tiền hàng | Lớn hơn | D12 |
 
-Test chỉ nói "dưới tối thiểu" mà không đúng 1đ thì ghi `MOT_PHAN`.
+Test chỉ nói chung về biên mà không đúng 1 đơn vị biên thì ghi `MOT_PHAN` (ví dụ ShopGo: chỉ nói "dưới tối thiểu" mà không đúng 1đ).
 
 ## Cách làm
 
-1. Góc 1: liệt kê rule gốc (BR) và D01–D23. Mỗi dòng ghi TC phủ và nhãn phủ.
+1. Góc 1: liệt kê rule gốc (BR) và toàn bộ D-code trong tri thức ngành của feature (dự án hiện tại: D01–D23 trong `knowledge/voucher-domain.md`). Mỗi dòng ghi TC phủ và nhãn phủ.
 2. Góc 2: đếm số TC theo 8 viewpoint. Test ghi viewpoint lạ (ví dụ "Edge Case") đếm vào dòng "Ngoài danh sách".
-3. Góc 3: dò 9 điểm biên.
+3. Góc 3: dò các điểm biên ở mục "Điểm biên cần có" (dự án hiện tại: 9 điểm).
 4. Mỗi dòng không phải `COVER`, và mỗi viewpoint 0 TC, thành 1 gap.
 5. Mỗi gap ghi rủi ro (lấy theo D-code) và đề xuất 1 test case bổ sung.
 
@@ -70,7 +74,7 @@ Dùng khuôn `assets/coverage_review.md`.
 
 ## Bộ test mẫu cho Lab 4
 
-Bộ test mẫu: `assets/lab4_test_suite.md`.
+Bộ test mẫu: `assets/lab4_test_suite.md` (bộ test của dự án mẫu ShopGo, feature voucher, dùng cho bài lab).
 
 ## Lỗi hay gặp
 

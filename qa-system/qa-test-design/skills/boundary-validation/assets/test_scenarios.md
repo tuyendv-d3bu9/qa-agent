@@ -1,4 +1,4 @@
-# Test Scenarios: Checkout Function D
+# Test Scenarios: <luồng nghiệp vụ chính> <tên feature>
 
 ## 1. Giá trị biên
 | Field | Partition | Giá trị test | Kết quả mong đợi | Nguồn |

@@ -1,4 +1,6 @@
-# QA System: ShopGo
+# QA System
+
+Dự án đang kiểm thử: tên ở knowledge/_system_map.json (project_conventions.project_name), feature ở features_inventory. Hiện tại: ShopGo, feature voucher.
 
 ## Repo
 | Thư mục | Là gì | Agent đọc không |

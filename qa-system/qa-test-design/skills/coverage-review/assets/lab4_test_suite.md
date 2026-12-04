@@ -1,5 +1,7 @@
 # Bộ test mẫu Lab 4
 
+Bộ test của dự án mẫu ShopGo (feature voucher), chỉ dùng cho bài lab.
+
 | TC_ID | Title | Priority | Viewpoint |
 |---|---|---|---|
 | TC-01 | Áp mã voucher hợp lệ, đơn đủ điều kiện | Critical | Happy Path |

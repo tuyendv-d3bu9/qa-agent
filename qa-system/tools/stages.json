@@ -1,6 +1,7 @@
 {
   "_comment": [
-    "Bảng chặng cố định của hệ thống QA ShopGo. status.js đọc file này để biết chặng nào đã xong.",
+    "Bảng chặng của hệ thống QA, cấu hình cho dự án đang kiểm thử (tên dự án: knowledge/_system_map.json, project_conventions.project_name). status.js đọc file này để biết chặng nào đã xong.",
+    "Đổi dự án hoặc feature thì sửa đường dẫn outputs ở đây (ví dụ knowledge/features/<feature>.md theo features_inventory trong knowledge/_system_map.json).",
     "Thứ tự trong mảng là thứ tự đề xuất. Mã chặng (ST01...) cố định, 00_plan.md dùng lại đúng mã này.",
     "Thêm agent hoặc skill mới thì thêm 1 chặng vào đây, không sửa status.js."
   ],

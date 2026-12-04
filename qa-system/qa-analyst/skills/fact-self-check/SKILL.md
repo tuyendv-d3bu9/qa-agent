@@ -19,3 +19,8 @@ Trước khi công bố báo cáo tại Pha 2, AI phải tự kiểm tra lại k
 | **C3** | Complete | Khớp số liệu thống kê | Bảng thống kê định lượng khớp 100% với số dòng chi tiết trong báo cáo. |
 | **T1** | Testable | Câu hỏi BA là câu hỏi đóng | 100% câu hỏi gửi BA là câu hỏi đóng, có ít nhất 2 phương án lựa chọn (A, B...). |
 | **T2** | Testable | Khả năng kiểm thử | Câu trả lời của BA cho mỗi câu hỏi đóng đủ cơ sở rõ ràng để viết ngay Expected Result cụ thể. |
+
+Giá trị cụ thể ở A1, A2, C1 là ví dụ với dự án mẫu ShopGo (feature voucher). Với dự án đang kiểm thử:
+- A1: thuật ngữ lấy từ `knowledge/_glossary.md`.
+- A2: tiền tệ lấy từ `knowledge/_system_map.json` mục `project_conventions.currency`.
+- C1: đủ mọi D-code trong danh mục tri thức ngành của feature đang test, đúng thứ tự (dự án hiện tại: D01 đến D23 trong `knowledge/voucher-domain.md`).

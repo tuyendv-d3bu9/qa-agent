@@ -22,7 +22,7 @@ Chuyển idea đã lọc thành test case đủ 8 trường, import được và
 
 | Trường | Quy tắc | Ví dụ |
 |---|---|---|
-| TC_ID | Tiền tố tính năng + số | `VOUCHER-001` |
+| TC_ID | `<PREFIX>-<số>`, prefix theo feature (dự án hiện tại: VOUCHER) | `VOUCHER-001` |
 | Title | Bắt đầu bằng Verify hoặc Validate. Tối đa 15 từ | Verify mã áp được khi đơn đúng bằng giá trị tối thiểu |
 | Precondition | Trạng thái trước khi test | Đã đăng nhập. Giỏ có 1 sản phẩm, tổng đơn theo [CAN_DU_LIEU]. Đang ở trang Thanh toán |
 | Test Steps | Đánh số, mỗi bước 1 hành động, tối đa 8 bước | 1. Nhập mã theo Test Data vào ô Mã giảm giá |
@@ -30,6 +30,8 @@ Chuyển idea đã lọc thành test case đủ 8 trường, import được và
 | Expected Result | Cụ thể, kiểm được | Hiển thị số tiền được giảm và tổng tiền mới theo [CAN_DU_LIEU] |
 | Priority | Theo bảng dưới | HIGH |
 | Tags | Theo danh sách dưới | `@checkout @voucher @boundary` |
+
+Cột Ví dụ lấy từ dự án mẫu ShopGo (feature voucher), chỉ để minh họa, không dùng làm Test Data.
 
 Thêm cột **Nguồn** để truy vết: TI-ID, D-code, Q-ID.
 
@@ -44,14 +46,14 @@ Thêm cột **Nguồn** để truy vết: TI-ID, D-code, Q-ID.
 
 | Priority | Khi nào |
 |---|---|
-| `CRITICAL` | Sai thì sai tiền: số tiền giảm, tổng tiền |
-| `HIGH` | Sai thì sai điều kiện áp mã: tối thiểu, hạn, lượt dùng |
-| `MEDIUM` | Sai thì mã không hợp lệ lọt qua, hoặc thông báo sai |
+| `CRITICAL` | Sai thì sai tiền (ví dụ ShopGo: số tiền giảm, tổng tiền) |
+| `HIGH` | Sai thì sai điều kiện nghiệp vụ chính của feature (ví dụ ShopGo: điều kiện áp mã như tối thiểu, hạn, lượt dùng) |
+| `MEDIUM` | Sai thì dữ liệu không hợp lệ lọt qua, hoặc thông báo sai (ví dụ ShopGo: mã không hợp lệ lọt qua) |
 | `LOW` | Hiển thị, câu chữ |
 
 ## Tags
 
-- Luôn có: `@checkout @voucher`
+- Luôn có 2 tag phạm vi: tag luồng nghiệp vụ chính và tag feature (dự án hiện tại: `@checkout @voucher`)
 - 1 tag viewpoint: `@happy @negative @boundary @security @ux @performance @a11y @integration`
 
 ## Quy tắc Expected Result
@@ -62,13 +64,15 @@ Thêm cột **Nguồn** để truy vết: TI-ID, D-code, Q-ID.
 
 ## 5 lỗi phổ biến khi AI sinh test case
 
+Ví dụ trong bảng lấy từ dự án mẫu ShopGo (feature voucher).
+
 | Lỗi | Ví dụ sai | Sửa |
 |---|---|---|
 | Expected mơ hồ | Hiển thị thông báo lỗi | Hiển thị "Mã đã hết hạn" dưới ô nhập mã |
 | Test data chung chung | Nhập mã hợp lệ | [CAN_DU_LIEU] Mã giảm %, còn hạn, giá trị tối thiểu bằng tổng đơn |
 | Gộp bước | Nhập mã và bấm Áp dụng | Tách thành 2 bước |
 | Thiếu precondition | Không nói giỏ có gì | Ghi sản phẩm, tạm tính |
-| Lấn phạm vi | Test luôn chọn thanh toán, đặt hàng | Dừng ở kết quả áp mã |
+| Lấn phạm vi | Test luôn chọn thanh toán, đặt hàng | Dừng ở kết quả của feature đang test (ví dụ ShopGo: kết quả áp mã) |
 
 ## Khuôn đầu ra
 
@@ -76,7 +80,7 @@ Dùng khuôn `assets/test_cases.md` và `assets/test_cases.csv`.
 
 ## Ví dụ đủ 8 trường
 
-> Giả định BA đã trả lời Q-D03-02: đạt tối thiểu là lớn hơn hoặc bằng.
+> Ví dụ với dự án mẫu ShopGo (feature voucher). Giả định BA đã trả lời Q-D03-02: đạt tối thiểu là lớn hơn hoặc bằng.
 
 | Trường | Nội dung |
 |---|---|

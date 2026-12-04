@@ -20,10 +20,10 @@ Phân biệt với `coverage-review`: coverage-review hỏi "bộ test thiếu g
 | Đầu vào | Bộ test người dùng chỉ định. Mặc định `OUTPUT/test_cases.md` | Test case cần review |
 | Nguồn | `INPUT/` | Spec gốc |
 | Nguồn | `gate_status.json` | Câu trả lời BA đã xác nhận |
-| Nguồn | `OUTPUT/project_knowledge.md` | Rule đã xác nhận, mâu thuẫn còn mở |
+| Nguồn | `knowledge/features/<feature>.md`, tra `features_inventory` trong `knowledge/_system_map.json` (dự án hiện tại: `knowledge/features/voucher.md`) | Rule đã xác nhận, mâu thuẫn còn mở |
 | Nguồn | `OUTPUT/requirement_autopsy_report.md` | D-code, rủi ro |
 | Nguồn | `OUTPUT/test_ideas.md` | TI-ID, nhãn `GIU` |
-| Luật | `qa-test-designer/skills/test-case-format/SKILL.md` | Chuẩn test case |
+| Luật | `qa-system/qa-test-design/skills/test-case-format/SKILL.md` | Chuẩn test case |
 | Tham khảo | `OUTPUT/tc_check_report.md` | Nếu có, bỏ qua lỗi định dạng đã ghi ở đó |
 | Đầu ra | `OUTPUT/tc_review_report.md` | |
 
@@ -33,11 +33,11 @@ Phân biệt với `coverage-review`: coverage-review hỏi "bộ test thiếu g
 |---|---|---|
 | R01 | Truy vết nguồn | Expected Result có trong `INPUT/`, `gate_status.json` hoặc rule đã xác nhận không? Chỉ ra file và đoạn. Không tìm thấy là lỗi nặng |
 | R02 | Mâu thuẫn mở | TC có dựa vào điểm còn mâu thuẫn hoặc Q-ID chưa trả lời không? |
-| R03 | Test Data không bịa | Mã voucher, số tiền cụ thể có trong nguồn không? Không có mà không gắn `[CAN_DU_LIEU]` là lỗi |
+| R03 | Test Data không bịa | Dữ liệu nghiệp vụ cụ thể (dự án hiện tại: mã voucher, số tiền) có trong nguồn không? Không có mà không gắn `[CAN_DU_LIEU]` là lỗi |
 | R04 | Verify/Validate đúng bản chất | Verify cho hệ thống làm đúng, Validate cho hệ thống chặn đúng. Title và Expected có cùng hướng không |
-| R05 | Priority đúng mức | Sai tiền là CRITICAL, sai điều kiện áp mã là HIGH, lọt mã sai hoặc sai thông báo là MEDIUM, hiển thị là LOW |
+| R05 | Priority đúng mức | Theo bảng Priority của skill test-case-format. Dự án hiện tại: sai tiền là CRITICAL, sai điều kiện áp mã là HIGH, lọt mã sai hoặc sai thông báo là MEDIUM, hiển thị là LOW |
 | R06 | Tag viewpoint đúng | Tag có khớp nội dung test không (ví dụ test 1đ dưới tối thiểu phải là `@boundary`) |
-| R07 | Không lấn phạm vi | Test có đi quá kết quả áp mã khi idea không yêu cầu không |
+| R07 | Không lấn phạm vi | Test có đi quá kết quả của feature đang test (dự án hiện tại: kết quả áp mã) khi idea không yêu cầu không |
 | R08 | Chạy lại được | Precondition đủ để dựng trạng thái? Bước kiểm có quan sát được Expected không |
 | R09 | Một test một mục tiêu | Expected có gộp nhiều kết luận độc lập không |
 | R10 | Trùng lặp | Có TC khác kiểm cùng điều kiện và cùng Expected không |

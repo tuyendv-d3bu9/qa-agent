@@ -31,14 +31,14 @@ Cần công cụ Playwright MCP để mở web và chụp màn hình.
 | `url` | Địa chỉ môi trường test | `INPUT/moi-truong.md` | Dừng, hỏi. Không tự đoán |
 | `type` | Loại web: SPA (1 trang, đổi nội dung không tải lại) hay MPA (nhiều trang, mỗi lần chuyển tải lại) | Quan sát: chuyển màn có tải lại trang không | Giữ nguyên chỗ giữ chỗ trong khuôn |
 | `routing` | Cách chuyển màn: URL có đổi theo màn không | Quan sát: thanh địa chỉ khi bấm sang màn khác | Giữ nguyên chỗ giữ chỗ |
-| `storage_keys` | Dữ liệu web lưu ở trình duyệt (localStorage), ví dụ giỏ hàng | Quan sát: localStorage trước và sau khi thêm giỏ, áp mã | Để mảng rỗng |
+| `storage_keys` | Dữ liệu web lưu ở trình duyệt (localStorage), ví dụ giỏ hàng | Quan sát: localStorage trước và sau các thao tác chính làm đổi dữ liệu (ví dụ với dự án mẫu ShopGo: thêm giỏ, áp mã) | Để mảng rỗng |
 | `constraints` | Điều agent sau phải biết để không làm sai, ví dụ web không có router thì không mở thẳng đường dẫn được, phải bấm nút | Suy ra từ `type` và `routing` | Ghi kèm `[GIẢ ĐỊNH]` |
 | `ui_map` | Đường dẫn file bản đồ màn hình | Giữ nguyên khuôn | Giữ nguyên |
 
 ## Cách làm
 
 1. Đọc `INPUT/moi-truong.md`. Không có file hoặc không có URL thì dừng, hỏi người dùng.
-2. Mở URL bằng Playwright MCP. Đi qua các màn chính: trang chủ, giỏ hàng, Checkout (hoặc các màn điều hướng chính theo giao diện). Chụp mỗi màn 1 ảnh, lưu ở `OUTPUT/sut/`.
+2. Mở URL bằng Playwright MCP. Đi qua các màn điều hướng chính theo giao diện (ví dụ với dự án mẫu ShopGo: trang chủ, giỏ hàng, Checkout). Chụp mỗi màn 1 ảnh, lưu ở `OUTPUT/sut/`.
 3. Quan sát để điền `type`, `routing`, `storage_keys`; suy ra `constraints` (gắn `[GIẢ ĐỊNH]` nếu chưa chắc) và giữ `ui_map` theo khuôn. Chỉ ghi điều thấy được.
 4. Ghi `knowledge/_sut.json` theo khuôn `qa-system/templates/knowledge/_sut.json`. Giữ mục `_comment` của khuôn. Ô không chắc giữ nguyên chỗ giữ chỗ.
 5. Ghi `OUTPUT/sut_profile.md` theo khuôn bên dưới.

@@ -1,4 +1,4 @@
-# Exploratory Charters: Function D
+# Exploratory Charters: <tên feature>
 
 ## CH-01
 | Phần | Nội dung |

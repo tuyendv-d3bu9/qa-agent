@@ -8,3 +8,5 @@ Cấu trúc bảng danh sách câu hỏi đóng:
 |---|---|---|---|---|
 | Q-D02-01 | D02 | Trần giảm của mã % | Mã giảm theo % có áp dụng mức tiền giảm tối đa không? | A. Có trần giảm cố định<br>B. Không áp dụng trần giảm |
 ```
+
+Dòng `Q-D02-01` trong khuôn là ví dụ với dự án mẫu ShopGo (feature voucher). Khi dùng, giữ tiêu đề và tên cột, thay dòng ví dụ bằng câu hỏi của feature đang test.

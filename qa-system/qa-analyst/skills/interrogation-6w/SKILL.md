@@ -13,9 +13,11 @@ description: Tra hỏi tài liệu trong INPUT/ theo 6 góc W1–W6 để tìm �
 - **W5 (Who else actor):** Ngoài khách hàng đang mua, ai khác tác động vào luồng này? (Khách mới so với khách cũ, dùng lại mã trên tài khoản khác, Admin tắt mã giữa chừng, bot dò quét mã, CSKH hủy đơn sau khi đặt).
 - **W6 (What happens after):** Dữ liệu và trạng thái biến đổi thế nào sau hành động? (Thời điểm trừ lượt dùng, hủy đơn có được trả lại mã, thanh toán thất bại có giữ mã, thay đổi địa chỉ giao hàng làm đổi phí ship có tính lại mã, thông tin mã có lưu vào email/hóa đơn).
 
+Phần trong ngoặc ở W1–W6 là ví dụ với dự án mẫu ShopGo (feature voucher). Với feature khác, giữ 6 câu hỏi W và thay tình huống theo tài liệu trong `INPUT/`.
+
 Cách gán nhãn cho từng câu hỏi 6W:
 - `CO`: Tài liệu trong `INPUT/` đã nêu rõ ràng, đủ để viết Expected Result cụ thể.
 - `MOT_PHAN`: Tài liệu có nhắc đến chủ đề nhưng chưa nêu quy tắc xử lý chi tiết.
 - `KHONG`: Tài liệu hoàn toàn không nhắc đến khía cạnh này.
 
-Đọc kèm: `knowledge/voucher-domain.md` (cột W liên quan).
+Đọc kèm: tri thức ngành của feature đang test (dự án hiện tại: `knowledge/voucher-domain.md`, cột W liên quan).

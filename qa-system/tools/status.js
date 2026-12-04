@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Tiến độ hệ thống QA ShopGo, tính bằng máy từ qa-system/tools/stages.json.
+// Tiến độ hệ thống QA của dự án đang kiểm thử, tính bằng máy từ qa-system/tools/stages.json.
+// Tên dự án ở dòng tiêu đề đọc từ knowledge/_system_map.json (project_conventions.project_name).
 // Chạy ở gốc repo:
 //   node qa-system/tools/status.js          in bảng chặng
 //   node qa-system/tools/status.js --json   in JSON cho agent đọc
@@ -124,7 +125,13 @@ const res = compute();
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(res, null, 2));
 } else {
-  console.log('TIEN DO HE THONG QA — ShopGo');
+  let projectName = '';
+  try {
+    projectName = (JSON.parse(read('knowledge/_system_map.json')).project_conventions.project_name || '').trim();
+  } catch {
+    projectName = '';
+  }
+  console.log(projectName ? `TIEN DO HE THONG QA — ${projectName}` : 'TIEN DO HE THONG QA');
   console.log('Nguon: qa-system/tools/stages.json');
   console.log('');
   console.log('| Ma | Chang | Agent | Skill | Trang thai | Ghi chu |');

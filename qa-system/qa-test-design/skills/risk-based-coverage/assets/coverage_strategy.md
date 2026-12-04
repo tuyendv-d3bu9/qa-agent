@@ -1,4 +1,4 @@
-# Coverage Strategy: Function D
+# Coverage Strategy: <tên feature>
 
 ## 1. Ma trận vùng rủi ro
 | Vùng rủi ro | D-code | Khả năng | Căn cứ | Ảnh hưởng | Căn cứ | Ưu tiên |

@@ -1,20 +1,20 @@
 ---
 name: viewpoint-generator
-description: Xếp các D-code và mã X chưa rõ vào 8 viewpoint kiểm thử cố định, đếm phân bố rủi ro và chọn Top 3 viewpoint ưu tiên. Dùng ở Bước 1 (Viewpoint Analysis) của qa-test-design; đọc OUTPUT/requirement_autopsy_report.md, knowledge/viewpoints.md, knowledge/voucher-domain.md và ghi OUTPUT/viewpoints.md.
+description: Xếp các D-code và mã X chưa rõ vào 8 viewpoint kiểm thử cố định, đếm phân bố rủi ro và chọn Top 3 viewpoint ưu tiên. Dùng ở Bước 1 (Viewpoint Analysis) của qa-test-design; đọc OUTPUT/requirement_autopsy_report.md, knowledge/viewpoints.md, tri thức ngành của feature (dự án hiện tại là knowledge/voucher-domain.md) và ghi OUTPUT/viewpoints.md.
 ---
 
 # Viewpoint Generator
 
 ## Mục đích
 
-Nhìn Function D từ 8 góc kiểm thử cố định. Biết góc nào đang có nhiều điểm chưa rõ nhất để ưu tiên test.
+Nhìn feature đang test từ 8 góc kiểm thử cố định. Biết góc nào đang có nhiều điểm chưa rõ nhất để ưu tiên test.
 
 ## Đầu vào, đầu ra
 
 | | File | Lấy gì |
 |---|---|---|
 | Đầu vào | `OUTPUT/requirement_autopsy_report.md` | Phần A (trạng thái D-code), Phần B (missing rule, rủi ro) |
-| Đầu vào | `knowledge/voucher-domain.md` | Danh mục D01–D23 |
+| Đầu vào | Tri thức ngành của feature (dự án hiện tại: `knowledge/voucher-domain.md`) | Danh mục D-code (dự án hiện tại: D01–D23) |
 | Đầu ra | `OUTPUT/viewpoints.md` | Bảng viewpoint, phân bố rủi ro, Top 3 |
 
 ## 8 viewpoint
@@ -44,6 +44,8 @@ Xem `knowledge/viewpoints.md`.
 Dùng khuôn `assets/viewpoints.md`.
 
 ## Ví dụ một dòng
+
+Ví dụ với dự án mẫu ShopGo (feature voucher):
 
 | ID | Viewpoint | Mục tiêu | Điểm chưa rõ | Rủi ro nếu bỏ qua | 3 test idea mẫu |
 |---|---|---|---|---|---|

@@ -1,7 +1,7 @@
 # Khuôn viewpoint (Pha 3)
 
 ```markdown
-# Viewpoint — Function D
+# Viewpoint — <tên feature>
 
 ## 1. Bảng viewpoint
 

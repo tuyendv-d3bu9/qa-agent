@@ -18,7 +18,7 @@ description: Viết câu hỏi đóng gửi BA, đặt ID theo D-code và mã X 
 | Mã mâu thuẫn | `X01`, `X02`... theo thứ tự phát hiện | `X01` |
 | ID câu hỏi mâu thuẫn | `Q-<mã X>-<số thứ tự 2 chữ số>` | `Q-X01-01` |
 
-Thứ tự dòng: D01 đến D23, sau đó X01 trở đi.
+Thứ tự dòng: theo thứ tự D-code trong danh mục tri thức ngành của feature đang test (dự án hiện tại: D01 đến D23 trong `knowledge/voucher-domain.md`), sau đó X01 trở đi.
 
 ## Viết câu hỏi
 
