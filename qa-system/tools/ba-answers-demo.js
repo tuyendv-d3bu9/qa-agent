@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Trainer đóng vai BA: trả lời 28 câu hỏi trong gate_status.json để demo mở cổng chặn.
+// Trainer đóng vai BA: trả lời 28 câu hỏi trong knowledge/gate_status.json để demo mở cổng chặn.
 // Đây là đáp án DEMO cho buổi học, KHÔNG phải quy định thật của ShopGo.
 const { spawnSync } = require('child_process');
 

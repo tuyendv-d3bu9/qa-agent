@@ -3,7 +3,7 @@
 Trạng thái duyệt: DA_DUYET
 Người lọc: Trainer (đáp án mẫu)
 
-Nguồn: `OUTPUT/viewpoints.md`, Phần B của `OUTPUT/requirement_autopsy_report.md`, câu trả lời đã xác nhận trong `gate_status.json` (28/28 RESOLVED), `INPUT/Spec Function D.md`.
+Nguồn: `OUTPUT/viewpoints.md`, Phần B của `OUTPUT/requirement_autopsy_report.md`, câu trả lời đã xác nhận trong `knowledge/gate_status.json` (28/28 RESOLVED), `INPUT/Spec Function D.md`.
 
 ## Rule gốc
 

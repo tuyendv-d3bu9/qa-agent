@@ -73,5 +73,5 @@ Dự án: `<điền>` · Cập nhật lần cuối: `<điền>`
 | Tương thích đa trình duyệt + responsive (desktop + mobile web) | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 2, 7; `INPUT/Spec Function D.md` mục 1 |
 | Tiền tệ VNĐ, làm tròn theo quy ước hiển thị | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 2, 7; `INPUT/Spec Function D.md` mục 1 |
 | Ngôn ngữ giao diện tiếng Việt | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 2; `INPUT/Spec Function D.md` mục 1 |
-| Chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam, tiền tệ VNĐ; không áp dụng tiền tệ và múi giờ Nhật Bản | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 2; `gate_status.json` Q-X01-01, Q-X01-02 |
-| Khách hàng bắt buộc phải đăng nhập tài khoản trước mới được nhập và áp dụng mã giảm giá | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `gate_status.json` Q-D07-01 |
+| Chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam, tiền tệ VNĐ; không áp dụng tiền tệ và múi giờ Nhật Bản | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 2; `knowledge/gate_status.json` Q-X01-01, Q-X01-02 |
+| Khách hàng bắt buộc phải đăng nhập tài khoản trước mới được nhập và áp dụng mã giảm giá | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `knowledge/gate_status.json` Q-D07-01 |

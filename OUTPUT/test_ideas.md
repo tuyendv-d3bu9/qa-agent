@@ -1,6 +1,6 @@
 # Test Idea — Function D
 
-Nguồn: `INPUT/Spec Function D.md` (BR-01..BR-05 theo thứ tự gạch đầu dòng "Các quy tắc đã nêu"), câu trả lời RESOLVED trong `gate_status.json` (36 Q-ID, tổng hợp ở `OUTPUT/project_knowledge.md` mục 1), `OUTPUT/viewpoints.md`. Idea chạm mâu thuẫn còn mở M01–M07 (`OUTPUT/project_knowledge.md` mục 2) có kết quả "cần BA xác nhận". Giá trị chưa có trong nguồn gắn `[CAN_DU_LIEU]`. Cột Lọc là nhãn AI đề xuất, người duyệt quyết định.
+Nguồn: `INPUT/Spec Function D.md` (BR-01..BR-05 theo thứ tự gạch đầu dòng "Các quy tắc đã nêu"), câu trả lời RESOLVED trong `knowledge/gate_status.json` (36 Q-ID, tổng hợp ở `OUTPUT/project_knowledge.md` mục 1), `OUTPUT/viewpoints.md`. Idea chạm mâu thuẫn còn mở M01–M07 (`OUTPUT/project_knowledge.md` mục 2) có kết quả "cần BA xác nhận". Giá trị chưa có trong nguồn gắn `[CAN_DU_LIEU]`. Cột Lọc là nhãn AI đề xuất, người duyệt quyết định.
 
 | TI-ID | Viewpoint | Test idea | Nguồn | Lọc | Lý do |
 |---|---|---|---|---|---|

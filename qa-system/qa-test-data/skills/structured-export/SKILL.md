@@ -1,0 +1,92 @@
+---
+name: structured-export
+description: Xuất dữ liệu đã duyệt ra CSV, SQL, JSON. Dùng ở qa-test-data bước 5, ghi vào OUTPUT/test_data/.
+---
+
+# Xuất dữ liệu ra CSV, SQL, JSON
+
+## Mục đích
+
+Cùng một bộ dữ liệu, mỗi nơi dùng một định dạng. Xuất đúng định dạng thì import không lỗi.
+
+## Đầu vào, đầu ra
+
+| | File | Lấy gì |
+|---|---|---|
+| Đầu vào | OUTPUT/test_data/dataset.md | Dataset thực tế đã duyệt |
+| Đầu vào | OUTPUT/test_data/boundary_negative.md | Dataset biên đã duyệt |
+| Đầu vào | knowledge/test-data-conventions.md | Cột Tên cột xuất, cột Kiểu, mục "Xuất file" |
+| Đầu ra | OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json | Dataset thực tế |
+| Đầu ra | OUTPUT/test_data/boundary_negative.csv | Dataset biên |
+
+## Trước khi xuất
+
+Mở OUTPUT/test_data/validation_report.md. Dòng Duyệt chưa là DA_DUYET thì dừng, không xuất.
+
+## Dùng định dạng nào
+
+| Định dạng | Dùng khi |
+|---|---|
+| CSV | Mở bằng Excel, import TestRail, làm data provider cho automation |
+| SQL INSERT | Nạp thẳng vào database test |
+| JSON | Test API, Postman |
+
+## Quy tắc chung
+
+| Mục | Quy tắc |
+|---|---|
+| Tên cột | Cột Tên cột xuất trong knowledge/test-data-conventions.md, đúng thứ tự |
+| Cột riêng của boundary_negative.csv | Thêm id ở đầu, data_class và test_purpose ở cuối. Ô ghi NULL thì để trống. Giá trị sai khác giữ nguyên chữ như trong bảng. Số bỏ dấu chấm phân cách nghìn, kể cả số âm |
+| Field Danh sách | Giá trị có trong quy ước viết thường. Giá trị ngoài danh sách (dữ liệu sai cố ý) giữ nguyên chữ |
+| Field Số, Số nguyên | Bỏ dấu chấm phân cách nghìn: 200000, không phải 200.000. Dấu chấm phân cách nghìn luôn đi trước đúng 3 chữ số; dấu chấm đi trước 1 hoặc 2 chữ số là số thập phân, giữ nguyên: 10.5 |
+| Field Ngày | YYYY-MM-DD |
+| Không có giá trị | CSV để trống, SQL ghi NULL, JSON ghi null |
+| Bảng SQL | Theo mục "Xuất file" trong knowledge/test-data-conventions.md |
+
+## CSV
+
+- Dòng đầu là tên cột.
+- Ô có dấu phẩy, nháy kép hoặc xuống dòng thì bọc trong nháy kép.
+
+## SQL
+
+- Mỗi bản ghi 1 câu INSERT.
+- Chuỗi và ngày bọc nháy đơn, nháy đơn bên trong chuỗi thì nhân đôi. Số không bọc nháy.
+
+## JSON
+
+- Một mảng, mỗi bản ghi là 1 object, key là tên cột xuất.
+- Số để dạng số, không bọc nháy.
+
+## Khuôn đầu ra
+
+Dùng khuôn assets/export-format.md
+
+## Ví dụ
+
+Ví dụ với dự án mẫu ShopGo, feature voucher, 1 bản ghi:
+
+```
+code,discount_type,discount_value,max_discount,min_order,expiry_date,usage_limit,used_count,status
+SALE15,percent,15,50000,200000,2026-12-31,500,120,active
+```
+
+```
+INSERT INTO vouchers (code, discount_type, discount_value, max_discount, min_order, expiry_date, usage_limit, used_count, status) VALUES ('SALE15', 'percent', 15, 50000, 200000, '2026-12-31', 500, 120, 'active');
+```
+
+```json
+[
+  {"code": "SALE15", "discount_type": "percent", "discount_value": 15, "max_discount": 50000, "min_order": 200000, "expiry_date": "2026-12-31", "usage_limit": 500, "used_count": 120, "status": "active"}
+]
+```
+
+## Lỗi hay gặp
+
+| Lỗi | Sửa |
+|---|---|
+| Số có dấu chấm 200.000 | Bỏ dấu, ghi 200000 |
+| Trộn định dạng ngày | Chỉ dùng YYYY-MM-DD |
+| JSON số bọc nháy "15" | Ghi 15 |
+| Số bản ghi 3 file khác nhau | dataset.csv, dataset.sql, dataset.json phải cùng số bản ghi với dataset.md |
+| Tự đặt tên cột | Chỉ dùng cột Tên cột xuất của quy ước |

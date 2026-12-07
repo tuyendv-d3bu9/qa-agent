@@ -72,7 +72,7 @@ node tools/check-m02-02.js docs/courses/m02/thuc-hanh/dap-an-mau-02/qa-analyst -
 
 Điểm nhấn khi giảng K4: Q-D02-01 viết `Min(Giá trị tính giảm x Tỷ lệ %, trần)` nhưng chưa có câu hỏi nào chốt "Giá trị tính giảm" là tạm tính hay tổng có phí ship. Đây là missing rule mới phát hiện ở Pha 3 → quay lại hỏi BA, không tự đoán.
 
-Điểm nhấn thứ hai: báo cáo Pha 2 tự mâu thuẫn ở D12. Q-D12-01 trả lời "tiền giảm tối đa bằng tạm tính tiền hàng", nhưng Expected Result lại viết "tổng tiền sau giảm về 0đ", còn Q-D20-01 cho trừ vào tổng có phí ship. Vì vậy điểm biên B-07 đến B-09 (tiền giảm so với tiền hàng) chưa viết được Expected chắc chắn. Theo câu trả lời trong `gate_status.json`, và ghi nhận để hỏi lại BA.
+Điểm nhấn thứ hai: báo cáo Pha 2 tự mâu thuẫn ở D12. Q-D12-01 trả lời "tiền giảm tối đa bằng tạm tính tiền hàng", nhưng Expected Result lại viết "tổng tiền sau giảm về 0đ", còn Q-D20-01 cho trừ vào tổng có phí ship. Vì vậy điểm biên B-07 đến B-09 (tiền giảm so với tiền hàng) chưa viết được Expected chắc chắn. Theo câu trả lời trong `knowledge/gate_status.json`, và ghi nhận để hỏi lại BA.
 
 ## Prompt 4 — Phần bổ sung prompt v2
 

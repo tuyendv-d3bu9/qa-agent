@@ -72,7 +72,7 @@ K3. Cùng file: đổi "TRUNG BÌNH" thành "TB".
 K4. Trong voucher-domain.md: đổi danh sách D01–D23 thành bảng | D-code | Nội dung kiểm tra | Loại gợi ý | Rủi ro gợi ý | W liên quan |. Nội dung kiểm tra giữ nguyên câu trong prompt. Loại, Rủi ro lấy từ INFO.md mục 6.3. W liên quan chỉ ghi nhóm (W3-4 thành W3, nhiều nhóm ngăn bằng ", ", không có ghi —).
 K5. Viết thân SKILL.md của clarification-questions, 4 mục: Khi nào đặt câu hỏi; Đặt mã (ID Q-<D-code>-<2 số>, mâu thuẫn mã X01, X02..., ID Q-X01-01); Viết câu hỏi (câu đóng, ít nhất 2 phương án A, B..., ngăn bằng <br>); Đầu ra (dùng assets/questions_for_clarification.md, ghi OUTPUT/questions_for_clarification.md, chạy node tools/gate.js init).
 K6. Ràng buộc 4 trong AGENTS.md: đổi thành "toàn bộ tri thức của agent nằm trong qa-analyst/, không đọc docs/ hay resources/".
-Thêm: viết thân SKILL.md của requirement-autopsy-report, 3 mục: Điều kiện (chỉ làm khi gate check exit 0); Cách làm (Phần A gán nhãn trạng thái, Phần B dùng missing-rule-classification và gate_status.json, Phần C dùng fact-self-check, Phần D đếm); Đầu ra.
+Thêm: viết thân SKILL.md của requirement-autopsy-report, 3 mục: Điều kiện (chỉ làm khi gate check exit 0); Cách làm (Phần A gán nhãn trạng thái, Phần B dùng missing-rule-classification và knowledge/gate_status.json, Phần C dùng fact-self-check, Phần D đếm); Đầu ra.
 ```
 
 ### Prompt 6 — Viết lệnh cho agent code

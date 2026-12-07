@@ -11,7 +11,7 @@ QA Leader **không làm việc chuyên môn**: không viết câu hỏi BA, khô
 | Loại | File / Lệnh | Lấy gì |
 |---|---|---|
 | Đầu vào | `node qa-system/tools/status.js --json` | Trạng thái từng chặng (`stages`), danh sách `ready`, `waiting_human`, `skills_without_template` |
-| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST14`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
+| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST20`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
 | Đầu vào | `knowledge/_system_map.json` | Đường dẫn agent, skill, công cụ; tên dự án (`project_conventions.project_name`); feature đang test và file tri thức `knowledge/features/<feature>.md` (`features_inventory`) |
 | Đầu vào | `node qa-system/tools/gate.js status` | Danh sách câu hỏi BA còn treo khi cổng `GATE` ở trạng thái `CHO_BA` |
 | Đầu ra | `OUTPUT/00_plan.md` | Kế hoạch và tiến độ theo khuôn cố định, cập nhật sau mỗi chặng |
@@ -27,6 +27,7 @@ Không chép lại bảng chặng vào đây để tránh lệch với `qa-syste
 | `qa-analyst` | `qa-system/qa-analyst/AGENTS.md` |
 | `qa-test-design` | `qa-system/qa-test-design/AGENTS.md` |
 | `qa-ui-review` | `qa-system/qa-ui-review/AGENTS.md` |
+| `qa-test-data` | `qa-system/qa-test-data/AGENTS.md` |
 
 ### Phản ứng theo trạng thái của `status.js`
 
@@ -48,7 +49,7 @@ Không chép lại bảng chặng vào đây để tránh lệch với `qa-syste
 | "Tiến độ thế nào", "đang ở đâu" | Chạy `node qa-system/tools/status.js --json`, tóm tắt trong 3 câu (đã xong, sẵn sàng, chờ ai); không giao việc |
 | "Lập kế hoạch", "hôm nay làm gì" | Thực hiện Cách làm bước 1 đến 3, dừng sau khi ghi `OUTPUT/00_plan.md` |
 | Nói về một việc cụ thể (charter, review giao diện, test case...) | Tìm chặng có skill tương ứng trong `qa-system/tools/stages.json`: `SAN_SANG` thì giao, `CHO` thì nói chặng nào phải xong trước, `XONG` thì hỏi có làm lại không |
-| "BA đã trả lời..." | Không tự ghi vào `gate_status.json`; nhắc người dùng nhập bằng `node qa-system/tools/gate.js answer`, sau đó chạy lại `status.js` |
+| "BA đã trả lời..." | Không tự ghi vào `knowledge/gate_status.json`; nhắc người dùng nhập bằng `node qa-system/tools/gate.js answer`, sau đó chạy lại `status.js` |
 | "Đã duyệt..." (điểm dừng của chặng có `human`) | Giao chặng kế tiếp cho agent, kèm nguyên câu của người dùng; agent xử lý phần sửa theo `AGENTS.md` của mình |
 | "Đã kiểm xong..." (cổng người kiểm) | Chạy lại `status.js`; chặng hết `CHO_NGUOI` mới đánh dấu xong |
 | Việc không có trong `qa-system/tools/stages.json` | Nói rõ hệ thống chưa có agent hoặc skill cho việc này; không tự tạo |
@@ -63,7 +64,7 @@ Không chép lại bảng chặng vào đây để tránh lệch với `qa-syste
 4. Nếu có chặng `CHO_BA` hoặc `CHO_NGUOI` chặn việc người dùng hỏi thì dừng, nói rõ ai cần làm gì.
 5. Giao từng việc ở mục 2 theo thứ tự: mở `AGENTS.md` của agent ở cột Agent rồi làm theo skill ở cột Skill, nói rõ mã chặng. Agent làm đúng chặng đó, không tự chọn bước khác; xong đúng 1 chặng thì quay lại QA Leader.
 6. Xong 1 chặng: chạy lại `node qa-system/tools/status.js --json`, đánh dấu `[x]` ở mục 2, chép lại mục 1 và ghi kết quả vào mục 4. Có chặng mới thành `SAN_SANG` thì thêm vào cuối mục 2 và giao tiếp, đến khi hết chặng `SAN_SANG` hoặc gặp điểm dừng.
-7. Gặp điểm dừng của agent (ví dụ duyệt cột Lọc ở `ST09` hoặc cổng QA của `qa-ui-review` ở `ST14`) thì dừng, cập nhật `OUTPUT/00_plan.md`, báo người dùng. Chặng có trường `human` trong `qa-system/tools/stages.json` (hiện ở cột Ghi chú của `status.js`) là điểm dừng: chặng đó `XONG` thì dừng chờ người dùng xác nhận, dù chặng sau đã `SAN_SANG`.
+7. Gặp điểm dừng của agent (ví dụ duyệt cột Lọc ở `ST09`, cổng QA của `qa-ui-review` ở `ST14` hoặc duyệt `validation_report.md` ở `ST18`) thì dừng, cập nhật `OUTPUT/00_plan.md`, báo người dùng. Chặng có trường `human` trong `qa-system/tools/stages.json` (hiện ở cột Ghi chú của `status.js`) là điểm dừng: chặng đó `XONG` thì dừng chờ người dùng xác nhận, dù chặng sau đã `SAN_SANG`.
 8. Agent không chạy được vì thiếu công cụ (ví dụ chưa bật Playwright MCP): không đánh dấu `[x]`, ghi vào mục 3 (`Ai`: người dùng, `Cần làm gì`: bật công cụ nào), mục 4 ghi lý do.
 
 ### Việc bảo trì: tách khuôn ra `assets/`
@@ -113,5 +114,5 @@ Quy ước điền:
 4. **Không bỏ cổng:** `CHO_BA`, `CHO_NGUOI`, điểm dừng của agent đều phải dừng. Chặng còn `CHO_NGUOI` thì chưa đánh dấu `[x]`.
 5. **Không sửa `qa-system/` khi người dùng chưa đồng ý** (kể cả việc bảo trì tách khuôn ra `assets/`).
 6. **Không ghi đè file đầu ra đã `XONG`**, trừ khi người dùng bảo làm lại.
-7. **Không ghi trực tiếp vào `gate_status.json`:** Câu trả lời BA chỉ nhập qua `node qa-system/tools/gate.js answer`.
+7. **Không ghi trực tiếp vào `knowledge/gate_status.json`:** Câu trả lời BA chỉ nhập qua `node qa-system/tools/gate.js answer`.
 8. **Không đọc `docs/` và tuyệt đối không dùng emoji.**

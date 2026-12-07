@@ -11,7 +11,7 @@ OUTPUT/
 docs/
   templates/knowledge/      khuôn tri thức dự án
 tools/
-gate_status.json
+knowledge/gate_status.json
 qa-analyst/
   AGENTS.md
   knowledge/voucher-domain.md
@@ -32,11 +32,11 @@ knowledge/                  tri thức dùng chung nhiều agent
   _project.md               quy ước dự án
   _glossary.md              thuật ngữ dự án
   _system_map.json          bản đồ hệ thống
+  knowledge/gate_status.json          câu hỏi làm rõ, câu trả lời BA (gate.js ghi)
   voucher-domain.md
   viewpoints.md
   features/
     voucher.md              tri thức dự án của Function D
-gate_status.json
 AGENTS.md                   cửa vào: repo có gì, agent nào làm gì, chạy thế nào
 qa-system/
   tools/                    convert.js, gate.js, ba-answers-demo.js, check-m02.js
@@ -113,22 +113,22 @@ Chạy node qa-system/tools/check-m02.js. Chưa 12/12 PASS thì sửa đường 
 
 ```
 Tạo tri thức dự án từ khuôn trong qa-system/templates/knowledge/. Không sửa khuôn.
-Chỉ điền giá trị có nguồn trong INPUT/ hoặc gate_status.json. Ô không có nguồn để nguyên <điền>.
+Chỉ điền giá trị có nguồn trong INPUT/ hoặc knowledge/gate_status.json. Ô không có nguồn để nguyên <điền>.
 1. Chép _project.md, _glossary.md, _system_map.json sang knowledge/.
    - knowledge/_project.md: điền tên dự án, tiền tệ, timezone, module prefix VOUCHER, ràng buộc dự án, mỗi giá trị kèm nguồn.
    - knowledge/_glossary.md: chép thuật ngữ trong Glossary của INPUT/Hệ thống Thương mại điện tử “ShopGo”.md, kèm nguồn.
    - knowledge/_system_map.json: chỉ điền project_name, last_updated, features_inventory ("voucher": "knowledge/features/voucher.md"). Không sửa mục khác.
-2. Chép _template.md thành knowledge/features/voucher.md. Điền từ OUTPUT/project_knowledge.md và gate_status.json:
+2. Chép _template.md thành knowledge/features/voucher.md. Điền từ OUTPUT/project_knowledge.md và knowledge/gate_status.json:
    - Mục 3: rule BR-01 đến BR-05 và rule từ câu trả lời đã chốt.
    - Mục 6: hạng mục ngoài phạm vi.
    - Mục 7: mâu thuẫn còn mở.
-   - Mục 8: mọi câu RESOLVED trong gate_status.json: Q-ID, câu hỏi, câu trả lời, answered_by, answered_at.
+   - Mục 8: mọi câu RESOLVED trong knowledge/gate_status.json: Q-ID, câu hỏi, câu trả lời, answered_by, answered_at.
 3. Sửa skill qa-system/qa-analyst/skills/project-knowledge/:
    - Ghi vào knowledge/features/voucher.md theo khuôn qa-system/templates/knowledge/_template.md. Đọc thêm knowledge/_project.md, knowledge/_glossary.md.
    - Xóa assets/project_knowledge.md.
 4. Đổi mọi "OUTPUT/project_knowledge.md" thành "knowledge/features/voucher.md" trong qa-system/**/AGENTS.md và qa-system/**/SKILL.md.
 5. Xóa OUTPUT/project_knowledge.md.
-gate_status.json vẫn là nguồn gốc câu trả lời BA. Lệch nhau thì theo gate_status.json, chép lại mục 8.
+knowledge/gate_status.json vẫn là nguồn gốc câu trả lời BA. Lệch nhau thì theo knowledge/gate_status.json, chép lại mục 8.
 In mục 7 và số dòng mục 8 của knowledge/features/voucher.md.
 ```
 
@@ -145,7 +145,6 @@ Tạo AGENTS.md ở gốc repo với nội dung đúng như sau:
 | INPUT/ | Tài liệu dự án, nguồn sự thật. Chỉ đọc file .md | Có |
 | OUTPUT/ | Kết quả agent ghi ra | Có, ghi vào đây |
 | knowledge/ | Tri thức dùng chung nhiều agent | Có |
-| gate_status.json | Câu trả lời BA đã chốt | Có |
 | qa-system/ | Các agent, công cụ, khuôn | Có |
 | docs/ | Tài liệu cho người học | Không |
 
@@ -155,12 +154,13 @@ Tạo AGENTS.md ở gốc repo với nội dung đúng như sau:
 | knowledge/_project.md | Quy ước dự án |
 | knowledge/_glossary.md | Thuật ngữ dự án |
 | knowledge/_system_map.json | Bản đồ hệ thống |
+| knowledge/gate_status.json | Câu hỏi làm rõ và câu trả lời BA đã chốt |
 | knowledge/features/voucher.md | Rule đã chốt, mâu thuẫn còn mở, quyết định BA của Function D |
 | knowledge/voucher-domain.md | Tri thức ngành voucher, D01–D23 |
 | knowledge/viewpoints.md | 8 viewpoint |
 
 ## Quy ước đường dẫn
-- INPUT/, OUTPUT/, knowledge/, gate_status.json tính từ gốc repo.
+- INPUT/, OUTPUT/, knowledge/ tính từ gốc repo.
 - skills/ trong AGENTS.md của một agent tính từ thư mục của agent đó.
 - Công cụ chạy từ gốc repo: node qa-system/tools/<tên file>.js
 
@@ -187,7 +187,7 @@ Không chạy agent. Làm 4 việc:
 1. Đọc AGENTS.md gốc, qa-system/qa-analyst/AGENTS.md, qa-system/qa-test-design/AGENTS.md. Liệt kê mọi đường dẫn được nhắc tới, ghi CO nếu tồn tại, KHONG nếu không.
 2. Chạy node qa-system/tools/check-m02.js.
 3. Chạy node qa-system/tools/gate.js status.
-4. Đếm câu RESOLVED trong gate_status.json và số dòng mục 8 của knowledge/features/voucher.md. Hai số phải bằng nhau.
+4. Đếm câu RESOLVED trong knowledge/gate_status.json và số dòng mục 8 của knowledge/features/voucher.md. Hai số phải bằng nhau.
 In kết quả 4 việc.
 ```
 

@@ -434,7 +434,7 @@ Dùng khuôn `assets/coverage_review.md`, ghi `OUTPUT/coverage_review.md`.
 ╔══════════════════════════════════════════════════════════════════╗
 ║ LỆNH KIỂM TRA BẮT BUỘC: node tools/gate.js check                 ║
 ║                                                                  ║
-║ - Nguồn kiểm tra: gate_status.json                               ║
+║ - Nguồn kiểm tra: knowledge/gate_status.json                               ║
 ║ - Nếu còn bất kỳ câu hỏi nào status = "UNRESOLVED":              ║
 ║     => Trả về exit code 1.                                       ║
 ║     => CHẶN CỨNG QUY TRÌNH. AI DỪNG LẠI, KHÔNG ĐI TIẾP.          ║

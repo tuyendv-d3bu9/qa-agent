@@ -97,6 +97,43 @@
       "outputs": ["OUTPUT/ui_review.md"],
       "after": ["ST01"],
       "human_check": { "file": "OUTPUT/ui_review.md", "column": "Đã kiểm bằng mắt", "pending": "KHONG" }
+    },
+    {
+      "id": "ST15", "name": "Dữ liệu test 1: Phân lớp dữ liệu",
+      "agent": "qa-test-data", "skill": "data-class-analysis",
+      "outputs": ["OUTPUT/test_data/data_class.md"],
+      "after": ["ST10"]
+    },
+    {
+      "id": "ST16", "name": "Dữ liệu test 2: Dataset thực tế",
+      "agent": "qa-test-data", "skill": "realistic-dataset",
+      "outputs": ["OUTPUT/test_data/dataset.md"],
+      "after": ["ST15"]
+    },
+    {
+      "id": "ST17", "name": "Dữ liệu test 3: Dataset biên và sai",
+      "agent": "qa-test-data", "skill": "boundary-negative-dataset",
+      "outputs": ["OUTPUT/test_data/boundary_negative.md"],
+      "after": ["ST15"]
+    },
+    {
+      "id": "ST18", "name": "Dữ liệu test 4: Kiểm dữ liệu",
+      "agent": "qa-test-data", "skill": "data-validation",
+      "outputs": ["OUTPUT/test_data/validation_report.md"],
+      "after": ["ST16", "ST17"],
+      "human": "Người duyệt validation_report.md trước khi sang ST19"
+    },
+    {
+      "id": "ST19", "name": "Dữ liệu test 5: Xuất file",
+      "agent": "qa-test-data", "skill": "structured-export",
+      "outputs": ["OUTPUT/test_data/dataset.csv", "OUTPUT/test_data/dataset.sql", "OUTPUT/test_data/dataset.json", "OUTPUT/test_data/boundary_negative.csv"],
+      "after": ["ST18"]
+    },
+    {
+      "id": "ST20", "name": "Dữ liệu test 6: Truy vết",
+      "agent": "qa-test-data", "skill": "data-traceability",
+      "outputs": ["OUTPUT/test_data/traceability.md"],
+      "after": ["ST19"]
     }
   ]
 }

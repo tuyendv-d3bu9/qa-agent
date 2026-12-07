@@ -19,7 +19,7 @@ Phân biệt với `coverage-review`: coverage-review hỏi "bộ test thiếu g
 |---|---|---|
 | Đầu vào | Bộ test người dùng chỉ định. Mặc định `OUTPUT/test_cases.md` | Test case cần review |
 | Nguồn | `INPUT/` | Spec gốc |
-| Nguồn | `gate_status.json` | Câu trả lời BA đã xác nhận |
+| Nguồn | `knowledge/gate_status.json` | Câu trả lời BA đã xác nhận |
 | Nguồn | `knowledge/features/<feature>.md`, tra `features_inventory` trong `knowledge/_system_map.json` (dự án hiện tại: `knowledge/features/voucher.md`) | Rule đã xác nhận, mâu thuẫn còn mở |
 | Nguồn | `OUTPUT/requirement_autopsy_report.md` | D-code, rủi ro |
 | Nguồn | `OUTPUT/test_ideas.md` | TI-ID, nhãn `GIU` |
@@ -31,7 +31,7 @@ Phân biệt với `coverage-review`: coverage-review hỏi "bộ test thiếu g
 
 | Mã | Tiêu chí | Câu hỏi |
 |---|---|---|
-| R01 | Truy vết nguồn | Expected Result có trong `INPUT/`, `gate_status.json` hoặc rule đã xác nhận không? Chỉ ra file và đoạn. Không tìm thấy là lỗi nặng |
+| R01 | Truy vết nguồn | Expected Result có trong `INPUT/`, `knowledge/gate_status.json` hoặc rule đã xác nhận không? Chỉ ra file và đoạn. Không tìm thấy là lỗi nặng |
 | R02 | Mâu thuẫn mở | TC có dựa vào điểm còn mâu thuẫn hoặc Q-ID chưa trả lời không? |
 | R03 | Test Data không bịa | Dữ liệu nghiệp vụ cụ thể (dự án hiện tại: mã voucher, số tiền) có trong nguồn không? Không có mà không gắn `[CAN_DU_LIEU]` là lỗi |
 | R04 | Verify/Validate đúng bản chất | Verify cho hệ thống làm đúng, Validate cho hệ thống chặn đúng. Title và Expected có cùng hướng không |

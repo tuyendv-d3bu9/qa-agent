@@ -1,7 +1,7 @@
 # Coverage Review — Bộ test mẫu Lab 4 (15 TC)
 
 Phạm vi: `qa-test-designer/skills/coverage-review/assets/lab4_test_suite.md`. Bộ test chỉ có Title, Priority, Viewpoint (không có Steps, Expected), nên nhãn phủ chỉ dựa vào Title.
-Nguồn rule: `INPUT/Spec Function D.md` (BR-01..BR-05 theo thứ tự bullet "Các quy tắc đã nêu"), `gate_status.json` (36/36 câu đã xác nhận). Rủi ro lấy theo cột "Rủi ro gợi ý" của `qa-analyst/knowledge/voucher-domain.md`; X01 = TB.
+Nguồn rule: `INPUT/Spec Function D.md` (BR-01..BR-05 theo thứ tự bullet "Các quy tắc đã nêu"), `knowledge/gate_status.json` (36/36 câu đã xác nhận). Rủi ro lấy theo cột "Rủi ro gợi ý" của `qa-analyst/knowledge/voucher-domain.md`; X01 = TB.
 Quy ước: TC trái với câu trả lời đã xác nhận được ghi là "Test sai rule" kèm Q-ID và không được tính là phủ đúng.
 
 ## Góc 1. Requirement ↔ Test Suite

@@ -26,7 +26,7 @@ qa-test-designer viết test case. Muốn viết đúng, nó cần 5 thứ do qa
 
 | File | Cần để làm gì |
 |---|---|
-| gate_status.json | Câu trả lời BA đã chốt. Không có thì không biết kết quả đúng là gì |
+| knowledge/gate_status.json | Câu trả lời BA đã chốt. Không có thì không biết kết quả đúng là gì |
 | OUTPUT/requirement_autopsy_report.md | Biết chỗ nào trong tài liệu còn thiếu, rủi ro cao hay thấp |
 | OUTPUT/project_knowledge.md | Danh sách rule đã chốt. Expected Result của test case lấy từ đây |
 | OUTPUT/viewpoints.md | Biết cần test ở những góc nào, góc nào ưu tiên |
@@ -37,7 +37,7 @@ qa-test-designer viết test case. Muốn viết đúng, nó cần 5 thứ do qa
 | Chặng | Ai làm | Xong có gì | Là nguyên liệu cho |
 |---|---|---|---|
 | Pha 1 | Agent | Câu hỏi gửi BA | BA trả lời |
-| Cổng chặn | BA và tool gate | gate_status.json đủ câu trả lời | Pha 2. Thiếu câu nào là dừng |
+| Cổng chặn | BA và tool gate | knowledge/gate_status.json đủ câu trả lời | Pha 2. Thiếu câu nào là dừng |
 | Pha 2, báo cáo | Agent | requirement_autopsy_report.md | Viewpoint, tri thức dự án |
 | Pha 2, tri thức dự án | Agent | project_knowledge.md | Expected Result của test case |
 | Pha 3, viewpoint | Agent | viewpoints.md | Test idea, coverage review |
@@ -58,7 +58,7 @@ Mỗi lần dừng, agent tự giải thích: vừa xong gì, ra file nào, file
 
 ## 0. Chuẩn bị
 
-gate_status.json phải có đủ 36 câu trả lời. Lần chạy Pha 1 gần nhất sinh thêm 8 câu (Q-D08-02, Q-D13-02, Q-D15-02, Q-D16-02, Q-D16-03, Q-D20-02, Q-D21-02, Q-X01-02), BA đã trả lời.
+knowledge/gate_status.json phải có đủ 36 câu trả lời. Lần chạy Pha 1 gần nhất sinh thêm 8 câu (Q-D08-02, Q-D13-02, Q-D15-02, Q-D16-02, Q-D16-03, Q-D20-02, Q-D21-02, Q-X01-02), BA đã trả lời.
 
 ```
 git pull
@@ -135,17 +135,17 @@ Dạy agent gom rule đã chốt và chỉ ra chỗ BA trả lời mâu thuẫn.
 Tạo qa-analyst/skills/project-knowledge/SKILL.md:
 ---
 name: project-knowledge
-description: Gom rule đã xác nhận từ INPUT/ và gate_status.json thành tri thức dự án. Dùng cuối Pha 2.
+description: Gom rule đã xác nhận từ INPUT/ và knowledge/gate_status.json thành tri thức dự án. Dùng cuối Pha 2.
 ---
 # Tri thức dự án
 
-Đọc: INPUT/, gate_status.json, OUTPUT/requirement_autopsy_report.md
+Đọc: INPUT/, knowledge/gate_status.json, OUTPUT/requirement_autopsy_report.md
 Ghi: OUTPUT/project_knowledge.md theo khuôn assets/project_knowledge.md
 
-1. Mỗi BR trong Spec và mỗi câu trả lời trong gate_status.json thành 1 rule, ghi D-code và nguồn.
+1. Mỗi BR trong Spec và mỗi câu trả lời trong knowledge/gate_status.json thành 1 rule, ghi D-code và nguồn.
 2. Ghi mâu thuẫn. Kiểm ít nhất: Q-D12-01 với Expected Result Phần B và Q-D20-01, Q-D14-01 với Q-D18-01, điều kiện thêm trong Q-D01-01, % tính trên tạm tính hay tổng có phí ship, Q-D08-01 với Q-D08-02, Q-D21-02 với an toàn số tiền giảm, Q-D16-03 với Q-D14-01.
 3. Chép hạng mục ngoài phạm vi trong INPUT/.
-Rule chỉ lấy từ INPUT/ hoặc gate_status.json. Dòng nào cũng có nguồn.
+Rule chỉ lấy từ INPUT/ hoặc knowledge/gate_status.json. Dòng nào cũng có nguồn.
 Không tự giải quyết mâu thuẫn, chỉ ghi để hỏi lại BA.
 
 Tạo qa-analyst/skills/project-knowledge/assets/project_knowledge.md:
@@ -176,19 +176,19 @@ Chỉ sửa qa-analyst/AGENTS.md. Không đổi Pha 1, cổng chặn, Pha 2.
 3. Luồng thêm Pha 3: viewpoint, sau đó test idea, sau đó dừng chờ duyệt.
 4. Thêm mục:
 ## Đầu ra bàn giao cho qa-test-designer
-- gate_status.json
+- knowledge/gate_status.json
 - OUTPUT/requirement_autopsy_report.md
 - OUTPUT/project_knowledge.md
 - OUTPUT/viewpoints.md
 - OUTPUT/test_ideas.md
 5. Thêm mục:
 ## Cách làm tiếp và điểm dừng
-- Khi được bảo làm, xem OUTPUT/ và gate_status.json để biết đang ở chặng nào, làm tiếp đến điểm dừng gần nhất.
-- gate_status.json đã có câu trả lời thì không chạy lại Pha 1, không chạy node tools/gate.js init.
+- Khi được bảo làm, xem OUTPUT/ và knowledge/gate_status.json để biết đang ở chặng nào, làm tiếp đến điểm dừng gần nhất.
+- knowledge/gate_status.json đã có câu trả lời thì không chạy lại Pha 1, không chạy node tools/gate.js init.
 - Điểm dừng: sau Pha 1 (chờ BA trả lời), sau test idea (chờ người duyệt), sau khi bàn giao.
 - Mỗi lần dừng, giải thích cho người dùng bằng câu ngắn: vừa xong gì, ra file nào, file đó dùng cho bước nào, người dùng cần làm gì tiếp.
 6. Ràng buộc thêm:
-- Expected Result chỉ lấy từ INPUT/ hoặc gate_status.json.
+- Expected Result chỉ lấy từ INPUT/ hoặc knowledge/gate_status.json.
 - Không bịa Test Data. Thiếu thì ghi [CAN_DU_LIEU].
 - Một D-code có nhiều mức rủi ro thì lấy mức cao nhất.
 Chạy node tools/check-m02.js. Phải ra 12/12 PASS.
@@ -203,7 +203,7 @@ Tạo qa-test-designer/AGENTS.md:
 ## Vai trò
 Nhận bàn giao từ qa-analyst. Viết test case Jira/TestRail, review độ phủ.
 ## Đầu vào
-gate_status.json, OUTPUT/requirement_autopsy_report.md, OUTPUT/project_knowledge.md, OUTPUT/viewpoints.md, OUTPUT/test_ideas.md, ../qa-analyst/knowledge/viewpoints.md
+knowledge/gate_status.json, OUTPUT/requirement_autopsy_report.md, OUTPUT/project_knowledge.md, OUTPUT/viewpoints.md, OUTPUT/test_ideas.md, ../qa-analyst/knowledge/viewpoints.md
 Thiếu file nào hoặc test idea chưa được duyệt thì dừng, báo người dùng quay lại qa-analyst.
 ## Luồng
 | Bước | Skill | Ghi |
@@ -214,7 +214,7 @@ Thiếu file nào hoặc test idea chưa được duyệt thì dừng, báo ngư
 Chỉ dùng idea GIU. Idea cần BA xác nhận thì không viết test case, ghi vào mục "Idea chưa viết được" kèm Q-ID.
 Làm hết 3 bước rồi dừng, giải thích cho người dùng: đã ra file nào, dùng cho việc gì tiếp.
 ## Ràng buộc
-- Expected Result chỉ lấy từ INPUT/ hoặc gate_status.json.
+- Expected Result chỉ lấy từ INPUT/ hoặc knowledge/gate_status.json.
 - Không bịa Test Data. Thiếu thì ghi [CAN_DU_LIEU].
 - Không coi thông lệ ngành là quy định của dự án.
 - Không đọc docs/.
@@ -233,7 +233,7 @@ name: coverage-review
 description: Review độ phủ bộ test theo 3 góc, lập danh sách gap. Dùng ở qa-test-designer bước 2 và 3.
 ---
 + knowledge/viewpoints.md đổi thành ../qa-analyst/knowledge/viewpoints.md
-+ test case trái câu trả lời trong gate_status.json thì không tính phủ, ghi gap "Test sai rule" kèm Q-ID.
++ test case trái câu trả lời trong knowledge/gate_status.json thì không tính phủ, ghi gap "Test sai rule" kèm Q-ID.
 
 Không làm gì khác.
 ```

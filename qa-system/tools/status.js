@@ -31,13 +31,14 @@ function outputReady(rel) {
 }
 
 function gateState() {
-  const t = read('gate_status.json');
-  if (t === null) return { done: false, note: 'Chưa có gate_status.json' };
+  // Repo cũ để gate_status.json ở gốc: vẫn đọc được, gate.js sẽ chuyển vào knowledge/ ở lần chạy tới.
+  const t = read('knowledge/gate_status.json') ?? read('gate_status.json');
+  if (t === null) return { done: false, note: 'Chưa có knowledge/gate_status.json' };
   let q = [];
   try {
     q = JSON.parse(t).questions || [];
   } catch {
-    return { done: false, note: 'gate_status.json hỏng' };
+    return { done: false, note: 'knowledge/gate_status.json hỏng' };
   }
   const open = q.filter((x) => x.status !== 'RESOLVED').length;
   if (q.length === 0) return { done: false, note: 'Chưa có câu hỏi nào' };

@@ -22,7 +22,7 @@
 | D09 | Cộng dồn, thay mã | VOUCHER-017 | MOT_PHAN | Có ghi đè bằng mã hợp lệ. Thiếu trường hợp mã mới không hợp lệ (TI-21 bị chặn) |
 | D10 | Tiêu chí mã hợp lệ | VOUCHER-012, VOUCHER-018, VOUCHER-019, VOUCHER-020 | COVER | Chữ thường, khoảng trắng đầu cuối, ký tự đặc biệt, mã không tồn tại |
 | D11 | Làm tròn | VOUCHER-021, VOUCHER-022 | MOT_PHAN | Chỉ dùng dữ liệu cho cùng kết quả ở cả 2 cơ sở tính. Thiếu trường hợp 2 cơ sở cho kết quả khác (TI-28 bị chặn) |
-| D12 | Tiền giảm vượt tiền hàng | VOUCHER-023, VOUCHER-024 | COVER | Giảm lớn hơn và bằng tạm tính; theo Q-D12-01 trong gate_status.json (xem Ghi chú 1) |
+| D12 | Tiền giảm vượt tiền hàng | VOUCHER-023, VOUCHER-024 | COVER | Giảm lớn hơn và bằng tạm tính; theo Q-D12-01 trong knowledge/gate_status.json (xem Ghi chú 1) |
 | D13 | Thông báo lỗi | VOUCHER-025 | COVER | 4 nguyên nhân, 4 thông báo khác nhau; câu chữ chưa có |
 | D14 | Thời điểm trừ lượt | VOUCHER-027, VOUCHER-028 | MOT_PHAN | Có tạm giữ khi Áp dụng và trừ khi Đặt hàng. Thiếu hành vi khi lượt cuối đang bị tạm giữ (TI-35 bị chặn, mâu thuẫn Q-D14-01 và Q-D18-01) |
 | D15 | Hoàn lượt | VOUCHER-029, VOUCHER-030 | COVER | Hủy đơn và thanh toán thẻ thất bại |
@@ -91,6 +91,6 @@ Tổng gap: 7 (6 ở Góc 1, 1 ở Góc 2, 0 ở Góc 3). 6/7 gap chỉ đóng �
 
 ## Ghi chú
 
-1. D12: VOUCHER-023 theo Q-D12-01 trong gate_status.json (giảm tối đa bằng tạm tính, tổng còn phí vận chuyển 30.000đ). ER Q-D12-01 ở báo cáo Pha 2 ghi tổng về 0đ. Nếu BA chốt theo báo cáo thì VOUCHER-023 phải sửa Expected thành giảm 280.000đ, tổng 0đ.
+1. D12: VOUCHER-023 theo Q-D12-01 trong knowledge/gate_status.json (giảm tối đa bằng tạm tính, tổng còn phí vận chuyển 30.000đ). ER Q-D12-01 ở báo cáo Pha 2 ghi tổng về 0đ. Nếu BA chốt theo báo cáo thì VOUCHER-023 phải sửa Expected thành giảm 280.000đ, tổng 0đ.
 2. D20: vì Q-D12-01 giới hạn tiền giảm cố định ở mức tạm tính, VOUCHER-034 cho cùng tổng tiền dù tiền giảm trừ vào tạm tính hay vào tổng. Test này kiểm công thức tổng tiền, không phân biệt được 2 phương án của Q-D20-01. Chỉ phân biệt được khi biết giá trị tính giảm của mã % hoặc cách giảm của mã Freeship.
 3. Chưa có ngưỡng thời gian phản hồi khi kiểm tra mã (D22 chỉ xác nhận spinner và vô hiệu hóa nút). VOUCHER-036 không kiểm thời gian.

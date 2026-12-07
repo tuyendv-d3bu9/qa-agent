@@ -123,8 +123,8 @@ Trước khi làm bất kỳ pha nào, đọc `qa-analyst/rules/quy-tac-chung.md
 | Pha | Việc | Đọc file | Ghi file |
 |---|---|---|---|
 | Pha 1 | Tra hỏi đề bài, xuất câu hỏi làm rõ | `qa-analyst/knowledge/domain-voucher.md`<br>`qa-analyst/skills/tra-hoi-6w.md`<br>`qa-analyst/templates/questions_for_clarification.md` | `OUTPUT/questions_for_clarification.md` |
-| Cổng chặn | Kiểm tra câu trả lời của BA | Chạy `node tools/gate.js check` | `gate_status.json` (do tool ghi) |
-| Pha 2 | Mổ xẻ yêu cầu, phân loại missing rule, viết Expected Result, tự kiểm | `qa-analyst/knowledge/domain-voucher.md`<br>`qa-analyst/skills/phan-loai-missing-rule.md`<br>`qa-analyst/skills/tu-kiem-fact.md`<br>`qa-analyst/templates/requirement_autopsy_report.md`<br>`gate_status.json` | `OUTPUT/requirement_autopsy_report.md` |
+| Cổng chặn | Kiểm tra câu trả lời của BA | Chạy `node tools/gate.js check` | `knowledge/gate_status.json` (do tool ghi) |
+| Pha 2 | Mổ xẻ yêu cầu, phân loại missing rule, viết Expected Result, tự kiểm | `qa-analyst/knowledge/domain-voucher.md`<br>`qa-analyst/skills/phan-loai-missing-rule.md`<br>`qa-analyst/skills/tu-kiem-fact.md`<br>`qa-analyst/templates/requirement_autopsy_report.md`<br>`knowledge/gate_status.json` | `OUTPUT/requirement_autopsy_report.md` |
 `````
 
 ## 4. Kiểm

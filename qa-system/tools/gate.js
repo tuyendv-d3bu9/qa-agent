@@ -5,12 +5,12 @@
  * 
  * Mo ta:
  *   Cong kiem soat chat luong nghiem ngat (Hard Quality Gate).
- *   Quan ly tep trang thai gate_status.json de dam bao 100% cau hoi lam ro
+ *   Quan ly tep trang thai knowledge/gate_status.json de dam bao 100% cau hoi lam ro
  *   tu QA Analyst phai duoc QA/BA tra loi day du truoc khi cho phep tien hanh
  *   cac buoc phan tich tiep theo hoac viet Expected Results.
  * 
  * Cac lenh ho tro:
- *   - init:   Khoi tao gate_status.json tu tep Markdown hoac JSON chua cau hoi
+ *   - init:   Khoi tao knowledge/gate_status.json tu tep Markdown hoac JSON chua cau hoi
  *   - check:  Kiem tra trang thai cong gate. Exit code 1 neu chua xong, 0 neu dat
  *   - answer: Cap nhat cau tra loi cho mot cau hoi cu the
  *   - status: Xem tong quan tien do giai quyet cau hoi
@@ -21,7 +21,17 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT_ROOT = path.resolve(__dirname, '../..');
-const DEFAULT_GATE_FILE = path.join(PROJECT_ROOT, 'gate_status.json');
+const DEFAULT_GATE_FILE = path.join(PROJECT_ROOT, 'knowledge', 'gate_status.json');
+const OLD_GATE_FILE = path.join(PROJECT_ROOT, 'gate_status.json');
+
+// Repo cũ để gate_status.json ở gốc. Chưa có file trong knowledge/ thì tự chuyển sang.
+function migrateOldGateFile() {
+  if (fs.existsSync(DEFAULT_GATE_FILE) || !fs.existsSync(OLD_GATE_FILE)) return;
+  fs.mkdirSync(path.dirname(DEFAULT_GATE_FILE), { recursive: true });
+  fs.renameSync(OLD_GATE_FILE, DEFAULT_GATE_FILE);
+  console.log('[THONG BAO] Da chuyen gate_status.json tu goc repo vao knowledge/gate_status.json');
+}
+migrateOldGateFile();
 
 /**
  * Doc tep JSON an toan
@@ -192,7 +202,7 @@ function cmdInit(args) {
   console.log('========================================================');
   console.log(' KHOI TAO HARD QUALITY GATE THANH CONG');
   console.log('========================================================');
-  console.log(` - Tep trang thai : gate_status.json`);
+  console.log(` - Tep trang thai : knowledge/gate_status.json`);
   console.log(` - Tong so cau hoi: ${questions.length}`);
   console.log(` - Trang thai gate: DANG CHAN (UNRESOLVED: ${questions.length})`);
   console.log('========================================================');
@@ -234,7 +244,7 @@ function cmdCheck() {
     console.error('--------------------------------------------------------');
     console.error('QUY TAC: Tuyet doi khong tiep tuc phan tich hoac sinh');
     console.error('Expected Results cho den khi tat ca cau hoi duoc giai quyet.');
-    console.error('Hay cap nhat cau tra loi bang cach sua file gate_status.json');
+    console.error('Hay cap nhat cau tra loi bang cach sua file knowledge/gate_status.json');
     console.error('hoac dung lenh: node qa-system/tools/gate.js answer --id <ID> --answer <TRA_LOI> --by <NGUOI_TRA_LOI>');
     console.error('========================================================');
     process.exit(1);

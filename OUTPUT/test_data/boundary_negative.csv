@@ -1,0 +1,49 @@
+id,code,discount_type,discount_value,max_discount,min_order,expiry_date,usage_limit,used_count,status,data_class,test_purpose
+B-01,BIEN001,percent,1,50000,200000,2026-12-31,100,0,active,BOUNDARY,Giá trị giảm mã Percent bằng min 1
+B-02,BIEN002,percent,100,50000,200000,2026-12-31,100,0,active,BOUNDARY,Giá trị giảm mã Percent bằng max 100
+B-03,BIEN003,percent,0,50000,200000,2026-12-31,100,0,active,INVALID,Giá trị giảm mã Percent dưới min 1 đơn vị
+B-04,BIEN004,percent,101,50000,200000,2026-12-31,100,0,active,INVALID,Giá trị giảm mã Percent trên max 1 đơn vị
+B-05,BIEN005,fixed,1000,,200000,2026-12-31,100,0,active,BOUNDARY,Giá trị giảm mã Fixed bằng min 1.000
+B-06,BIEN006,fixed,500000,,200000,2026-12-31,100,0,active,BOUNDARY,Giá trị giảm mã Fixed bằng max 500.000
+B-07,BIEN007,fixed,999,,200000,2026-12-31,100,0,active,INVALID,Giá trị giảm mã Fixed dưới min 1 đơn vị
+B-08,BIEN008,fixed,500001,,200000,2026-12-31,100,0,active,INVALID,Giá trị giảm mã Fixed trên max 1 đơn vị
+B-09,BIEN009,percent,10,10000,200000,2026-12-31,100,0,active,BOUNDARY,Trần giảm mã Percent bằng min 10.000
+B-10,BIEN010,percent,10,500000,200000,2026-12-31,100,0,active,BOUNDARY,Trần giảm mã Percent bằng max 500.000
+B-11,BIEN011,percent,10,9999,200000,2026-12-31,100,0,active,INVALID,Trần giảm mã Percent dưới min 1 đơn vị
+B-12,BIEN012,percent,10,500001,200000,2026-12-31,100,0,active,INVALID,Trần giảm mã Percent trên max 1 đơn vị
+B-13,BIEN013,percent,10,50000,0,2026-12-31,100,0,active,BOUNDARY,Đơn hàng tối thiểu bằng 0
+B-14,BIEN014,percent,10,50000,-1,2026-12-31,100,0,active,INVALID,Đơn hàng tối thiểu ngay dưới min 0 (âm 1 đơn vị)
+B-15,BIEN015,percent,10,50000,-100000,2026-12-31,100,0,active,INVALID,Đơn hàng tối thiểu âm -100.000 theo mục Dataset biên bắt buộc có
+B-16,BIEN016,percent,10,50000,200000,2026-12-31,1,0,active,BOUNDARY,Lượt dùng bằng min 1
+B-17,BIEN017,percent,10,50000,200000,2026-12-31,10000,0,active,BOUNDARY,Lượt dùng bằng max 10.000
+B-18,BIEN018,percent,10,50000,200000,2026-12-31,0,0,active,INVALID,"Lượt dùng bằng 0, dưới min 1 đơn vị"
+B-19,BIEN019,percent,10,50000,200000,2026-12-31,10001,0,active,INVALID,Lượt dùng trên max 1 đơn vị
+B-20,BIEN020,percent,10,50000,200000,2026-12-31,100,100,active,BOUNDARY,Đã dùng bằng Lượt dùng (mã hết lượt)
+B-21,BIEN021,percent,10,50000,200000,2026-12-31,100,-1,active,INVALID,"Đã dùng âm, dưới min 0 một đơn vị"
+B-22,BIEN022,percent,10,50000,200000,2026-12-31,100,101,active,INVALID,Đã dùng lớn hơn Lượt dùng 1 đơn vị
+B-23,BIEN5,percent,10,50000,200000,2026-12-31,100,0,active,BOUNDARY,"Mã dài 5 ký tự, bằng độ dài min"
+B-24,BIENMAXLEN12,percent,10,50000,200000,2026-12-31,100,0,active,BOUNDARY,"Mã dài 12 ký tự, bằng độ dài max"
+B-25,BIE4,percent,10,50000,200000,2026-12-31,100,0,active,INVALID,"Mã dài 4 ký tự, dưới độ dài min"
+B-26,BIENMAXLEN013,percent,10,50000,200000,2026-12-31,100,0,active,INVALID,"Mã dài 13 ký tự, trên độ dài max"
+B-27,SALE@20,percent,10,50000,200000,2026-12-31,100,0,active,INVALID,"Mã sai định dạng, có ký tự đặc biệt"
+B-28,bien028,percent,10,50000,200000,2026-12-31,100,0,active,SPECIAL,"Mã viết chữ thường, quy ước cần chữ in hoa"
+B-29,GIẢM029,percent,10,50000,200000,2026-12-31,100,0,active,SPECIAL,Mã có chữ tiếng Việt có dấu
+B-30,,percent,10,50000,200000,2026-12-31,100,0,active,NULL_EMPTY,Mã bị bỏ trống
+B-31,BIEN031,,10,50000,200000,2026-12-31,100,0,active,NULL_EMPTY,Loại bị bỏ trống
+B-32,BIEN032,Cashback,10,50000,200000,2026-12-31,100,0,active,INVALID,"Loại ngoài danh sách Percent, Fixed, Freeship"
+B-33,BIEN033,percent,,50000,200000,2026-12-31,100,0,active,NULL_EMPTY,Giá trị giảm mã Percent bị bỏ trống
+B-34,BIEN034,percent,10.5,50000,200000,2026-12-31,100,0,active,SPECIAL,Giá trị giảm mã Percent là số thập phân
+B-35,BIEN035,freeship,30000,,200000,2026-12-31,100,0,active,INVALID,"Mã Freeship có Giá trị giảm, quy ước để trống"
+B-36,BIEN036,percent,10,,200000,2026-12-31,100,0,active,NULL_EMPTY,"Mã Percent thiếu Trần giảm, trái rule mã % có trần"
+B-37,BIEN037,fixed,50000,20000,200000,2026-12-31,100,0,active,INVALID,"Mã Fixed có Trần giảm, quy ước để trống"
+B-38,BIEN038,percent,10,50000,,2026-12-31,100,0,active,NULL_EMPTY,Đơn hàng tối thiểu bị bỏ trống
+B-39,BIEN039,percent,10,50000,200000,,100,0,active,NULL_EMPTY,Ngày hết hạn bị bỏ trống
+B-40,BIEN040,percent,10,50000,200000,2026-12-07,100,0,active,BOUNDARY,"Ngày hết hạn bằng ngày chạy, trạng thái Active"
+B-41,BIEN041,percent,10,50000,200000,2026-12-06,100,0,active,INVALID,Ngày hết hạn đã qua (hôm qua) nhưng trạng thái Active
+B-42,BIEN042,percent,10,50000,200000,2027-01-31,100,0,expired,INVALID,Trạng thái Expired nhưng Ngày hết hạn còn ở tương lai
+B-43,BIEN043,percent,10,50000,200000,07/12/2026,100,0,active,SPECIAL,Ngày hết hạn sai định dạng DD/MM/YYYY
+B-44,BIEN044,percent,10,50000,200000,2026-12-31,,0,active,NULL_EMPTY,Lượt dùng bị bỏ trống
+B-45,BIEN045,percent,10,50000,200000,2026-12-31,100.5,0,active,SPECIAL,Lượt dùng là số thập phân
+B-46,BIEN046,percent,10,50000,200000,2026-12-31,100,3.5,active,SPECIAL,Đã dùng là số thập phân
+B-47,BIEN047,percent,10,50000,200000,2026-12-31,100,0,,NULL_EMPTY,Trạng thái bị bỏ trống
+B-48,BIEN048,percent,10,50000,200000,2026-12-31,100,0,Deleted,INVALID,"Trạng thái ngoài danh sách Active, Expired, Disabled"

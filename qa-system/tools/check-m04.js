@@ -17,10 +17,10 @@ const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u;
 // skill -> file khuôn trong assets/
 const SKILLS = {
   'data-class-analysis': 'data_class.md',
-  'realistic-dataset': 'vouchers.md',
+  'realistic-dataset': 'dataset.md',
   'boundary-negative-dataset': 'boundary_negative.md',
   'data-validation': 'validation_report.md',
-  'structured-export': 'vouchers.csv',
+  'structured-export': 'export-format.md',
   'data-traceability': 'traceability.md',
 };
 const STAGES = {
@@ -29,8 +29,8 @@ const STAGES = {
 };
 const AFTER = { ST15: ['ST10'], ST16: ['ST15'], ST17: ['ST15'], ST18: ['ST16', 'ST17'], ST19: ['ST18'], ST20: ['ST19'] };
 const OUT = {
-  ST15: ['data_class.md'], ST16: ['vouchers.md'], ST17: ['boundary_negative.md'], ST18: ['validation_report.md'],
-  ST19: ['vouchers.csv', 'vouchers.sql', 'vouchers.json', 'boundary_negative.csv'], ST20: ['traceability.md'],
+  ST15: ['data_class.md'], ST16: ['dataset.md'], ST17: ['boundary_negative.md'], ST18: ['validation_report.md'],
+  ST19: ['dataset.csv', 'dataset.sql', 'dataset.json', 'boundary_negative.csv'], ST20: ['traceability.md'],
 };
 const CLASSES = ['VALID', 'BOUNDARY', 'INVALID', 'NULL_EMPTY', 'SPECIAL'];
 
@@ -57,11 +57,38 @@ function table(text, need) {
 }
 const csvRows = (rel) => (read(rel) || '').split('\n').filter((l) => l.trim() !== '');
 
-check('M01', 'Có knowledge/test-data-conventions.md, đủ field quy ước', () => {
-  const t = read('knowledge/test-data-conventions.md');
-  if (!t) return 'Chưa có file';
-  const miss = ['Mã voucher', 'Loại giảm giá', 'Giá trị giảm', 'Trần giảm', 'Đơn hàng tối thiểu', 'Ngày hết hạn', 'Giới hạn lượt dùng', 'Lượt đã dùng', 'Trạng thái'].filter((k) => !t.includes(k));
-  return miss.length ? 'Thiếu field: ' + miss.join(', ') : '';
+// Quy ước của feature đang test: field, tên cột xuất, kiểu, giá trị danh sách, bảng SQL.
+// Không gắn với dự án nào: mọi kiểm dữ liệu bên dưới lấy field từ file này.
+const CONV_FILE = 'knowledge/test-data-conventions.md';
+function conventions() {
+  const text = read(CONV_FILE);
+  if (!text) throw new Error(`Chưa có ${CONV_FILE}`);
+  const t = table(text, ['Field', 'Tên cột xuất', 'Kiểu', 'Quy ước']);
+  if (!t || !t.rows.length) throw new Error(`${CONV_FILE} thiếu bảng Field, Tên cột xuất, Kiểu, Quy ước`);
+  const col = (k) => t.head.indexOf(k);
+  const fields = t.rows.map((r) => ({
+    name: r[col('Field')], col: r[col('Tên cột xuất')], type: r[col('Kiểu')], rule: r[col('Quy ước')] || '',
+  }));
+  fields.forEach((f) => {
+    f.values = f.type === 'Danh sách' ? f.rule.split('.')[0].split(',').map((v) => v.trim()).filter(Boolean) : [];
+  });
+  const sql = (text.match(/^\|\s*Bảng SQL\s*\|\s*([A-Za-z_][A-Za-z0-9_]*)\s*\|/m) || [])[1] || '';
+  return { text, fields, sql };
+}
+
+check('M01', 'Có knowledge/test-data-conventions.md: bảng field có tên cột xuất, kiểu hợp lệ, đủ các mục', () => {
+  const c = conventions();
+  const bad = [];
+  const TYPES = ['Chuỗi', 'Danh sách', 'Số', 'Số nguyên', 'Ngày'];
+  c.fields.forEach((f) => {
+    if (!/^[a-z][a-z0-9_]*$/.test(f.col || '')) bad.push(`${f.name}: Tên cột xuất "${f.col}" cần chữ thường, số, gạch dưới`);
+    if (!TYPES.includes(f.type)) bad.push(`${f.name}: Kiểu "${f.type}" không thuộc ${TYPES.join(', ')}`);
+    if (f.type === 'Danh sách' && f.values.length < 2) bad.push(`${f.name}: Danh sách cần ghi các giá trị, cách nhau dấu phẩy`);
+  });
+  if (new Set(c.fields.map((f) => f.col)).size !== c.fields.length) bad.push('Tên cột xuất bị trùng');
+  if (!c.sql) bad.push('thiếu dòng "| Bảng SQL | <tên bảng> |" ở mục Xuất file');
+  ['## Dataset thực tế bắt buộc có', '## Dataset biên bắt buộc có'].forEach((h) => { if (!c.text.includes(h)) bad.push(`thiếu mục ${h}`); });
+  return bad.slice(0, 5).join('; ');
 });
 
 check('M02', 'Đủ 6 skill, frontmatter có name trùng thư mục và description', () => {
@@ -88,17 +115,24 @@ check('M03', 'Khuôn đã tách ra assets/, SKILL.md trỏ tới khuôn, đã b�
   return bad.join('; ');
 });
 
-check('M04', 'Quy ước nằm 1 chỗ: skill data-class-analysis trỏ knowledge/test-data-conventions.md', () => {
+check('M04', 'Không gắn cứng dự án: quy ước nằm ở knowledge/test-data-conventions.md, agent và skill không ghi đường dẫn riêng của 1 feature', () => {
+  const bad = [];
   const t = read(`${AGENT}/skills/data-class-analysis/SKILL.md`) || '';
-  if (!t.includes('knowledge/test-data-conventions.md')) return 'SKILL.md chưa trỏ knowledge/test-data-conventions.md';
-  return /^\|\s*Giới hạn lượt dùng\s*\|/m.test(t) ? 'SKILL.md còn chép lại bảng quy ước' : '';
+  if (!t.includes('knowledge/test-data-conventions.md')) bad.push('data-class-analysis chưa trỏ knowledge/test-data-conventions.md');
+  const files = [`${AGENT}/AGENTS.md`].concat(Object.entries(SKILLS).flatMap(([s, f]) => [`${AGENT}/skills/${s}/SKILL.md`, `${AGENT}/skills/${s}/assets/${f}`]));
+  files.forEach((f) => {
+    const x = read(f) || '';
+    if (/knowledge\/features\/(?!<feature>)[\w-]+\.md/.test(x)) bad.push(`${f}: ghi thẳng file rule của 1 feature, cần knowledge/features/<feature>.md`);
+    if (/^\|\s*Field\s*\|\s*Tên cột xuất\s*\|/m.test(x)) bad.push(`${f}: chép lại bảng quy ước`);
+  });
+  return bad.slice(0, 4).join('; ');
 });
 
 check('M05', 'AGENTS.md của qa-test-data: đủ 6 skill, đúng đầu vào, có điểm dừng', () => {
   const t = read(`${AGENT}/AGENTS.md`);
   if (!t) return 'Chưa có file';
   const miss = Object.keys(SKILLS).map((s) => `skills/${s}/SKILL.md`)
-    .concat(['knowledge/features/voucher.md', 'knowledge/test-data-conventions.md', 'OUTPUT/test_cases.md', 'OUTPUT/test_data/'])
+    .concat(['knowledge/features/<feature>.md', 'features_inventory', 'knowledge/test-data-conventions.md', 'OUTPUT/test_cases.md', 'OUTPUT/test_data/'])
     .filter((k) => !t.includes(k));
   if (t.includes('project_knowledge')) miss.push('còn nhắc project_knowledge.md (file không còn)');
   if (!/chờ người duyệt/i.test(t)) miss.push('điểm dừng chờ người duyệt');
@@ -148,10 +182,12 @@ check('M09', 'Không có emoji', () => {
   return bad.length ? 'Có emoji ở: ' + bad.join(', ') : '';
 });
 
-check('M10', 'data_class.md: đủ 5 lớp, dòng nào cũng có Nguồn', () => {
+check('M10', 'data_class.md: đủ field của quy ước, đủ 5 lớp, dòng nào cũng có Nguồn', () => {
   const t = table(read(`${DATA}/data_class.md`), ['Field'].concat(CLASSES, ['Nguồn']));
   if (!t) return 'Chưa có file hoặc bảng thiếu cột Field, 5 lớp, Nguồn';
-  if (t.rows.length < 9) return `Mới có ${t.rows.length} field trong bảng đầu tiên, cần từ 9 (gộp mọi field vào 1 bảng)`;
+  const names = t.rows.map((r) => r[t.head.indexOf('Field')]);
+  const missF = conventions().fields.map((f) => f.name).filter((n) => !names.includes(n));
+  if (missF.length) return `Bảng đầu tiên thiếu field (đúng tên ở quy ước, gộp vào 1 bảng): ${missF.join(', ')}`;
   const i = t.head.indexOf('Nguồn');
   const n = t.rows.filter((r) => !(r[i] || '').trim()).length;
   if (n) return `${n} dòng thiếu Nguồn`;
@@ -159,23 +195,26 @@ check('M10', 'data_class.md: đủ 5 lớp, dòng nào cũng có Nguồn', () =>
   return empty ? `${empty} field còn ô lớp để trống (không áp dụng thì ghi KHONG_AP_DUNG)` : '';
 }, true);
 
-check('M11', 'vouchers.md: từ 20 bản ghi, có cột Trần giảm và Đã dùng, mã không trùng', () => {
-  const t = table(read(`${DATA}/vouchers.md`), ['Mã', 'Loại', 'Trần giảm', 'Đã dùng', 'Trạng thái']);
-  if (!t) return 'Chưa có file hoặc bảng thiếu cột Mã, Loại, Trần giảm, Đã dùng, Trạng thái';
+check('M11', 'dataset.md: cột đúng field quy ước, từ 20 bản ghi, khóa không trùng, đủ mọi giá trị Danh sách', () => {
+  const c = conventions();
+  const names = c.fields.map((f) => f.name);
+  const t = table(read(`${DATA}/dataset.md`), names.concat(['Ghi chú']));
+  if (!t) return `Chưa có file hoặc bảng thiếu cột: ${names.join(', ')}, Ghi chú`;
   if (t.rows.length < 20) return `Mới có ${t.rows.length} bản ghi, cần từ 20`;
-  const codes = t.rows.map((r) => r[t.head.indexOf('Mã')]);
-  if (new Set(codes).size !== codes.length) return 'Có mã trùng';
-  const count = (col, v) => t.rows.filter((r) => (r[t.head.indexOf(col)] || '').toLowerCase() === v).length;
+  const keys = t.rows.map((r) => r[t.head.indexOf(names[0])]);
+  if (new Set(keys).size !== keys.length) return `Có ${names[0]} trùng`;
   const miss = [];
-  if (count('Loại', 'freeship') < 2) miss.push('từ 2 mã Freeship');
-  if (count('Trạng thái', 'expired') < 1) miss.push('1 mã Expired');
-  if (count('Trạng thái', 'disabled') < 1) miss.push('1 mã Disabled');
-  return miss.length ? 'Thiếu: ' + miss.join(', ') : '';
+  c.fields.filter((f) => f.values.length).forEach((f) => {
+    const got = t.rows.map((r) => (r[t.head.indexOf(f.name)] || '').toLowerCase());
+    f.values.filter((v) => !got.includes(v.toLowerCase())).forEach((v) => miss.push(`${f.name} = ${v}`));
+  });
+  return miss.length ? 'Chưa có bản ghi nào: ' + miss.join(', ') : '';
 }, true);
 
-check('M12', 'boundary_negative.md: từ 12 bản ghi, đủ # B-xx, Lớp hợp lệ, Test Purpose', () => {
-  const t = table(read(`${DATA}/boundary_negative.md`), ['#', 'Lớp', 'Test Purpose']);
-  if (!t) return 'Chưa có file hoặc bảng thiếu cột #, Lớp, Test Purpose';
+check('M12', 'boundary_negative.md: cột đúng field quy ước, từ 12 bản ghi, đủ # B-xx, Lớp hợp lệ, Test Purpose', () => {
+  const names = conventions().fields.map((f) => f.name);
+  const t = table(read(`${DATA}/boundary_negative.md`), ['#'].concat(names, ['Lớp', 'Test Purpose']));
+  if (!t) return `Chưa có file hoặc bảng thiếu cột: #, ${names.join(', ')}, Lớp, Test Purpose`;
   if (t.rows.length < 12) return `Mới có ${t.rows.length} bản ghi, cần từ 12`;
   const [iId, iC, iP] = ['#', 'Lớp', 'Test Purpose'].map((k) => t.head.indexOf(k));
   const bad = [];
@@ -194,30 +233,34 @@ check('M13', 'validation_report.md: có Kết luận và đã duyệt (Duyệt: 
   return /^\**Duyệt:\**\s*DA_DUYET\b/m.test(t) ? '' : 'Dòng Duyệt chưa là DA_DUYET';
 }, true);
 
-check('M14', 'Xuất file: CSV, SQL, JSON cùng số bản ghi với vouchers.md; boundary_negative.csv khớp bảng biên', () => {
-  const v = table(read(`${DATA}/vouchers.md`), ['Mã', 'Loại']);
+check('M14', 'Xuất file: CSV, SQL, JSON đúng tên cột quy ước, cùng số bản ghi với dataset.md; boundary_negative.csv khớp bảng biên', () => {
+  const c = conventions();
+  const cols = c.fields.map((f) => f.col);
+  const v = table(read(`${DATA}/dataset.md`), [c.fields[0].name, 'Ghi chú']);
   const b = table(read(`${DATA}/boundary_negative.md`), ['#', 'Lớp']);
-  if (!v || !b) return 'Chưa có vouchers.md hoặc boundary_negative.md';
+  if (!v || !b) return 'Chưa có dataset.md hoặc boundary_negative.md';
   const bad = [];
-  const csv = csvRows(`${DATA}/vouchers.csv`);
-  const want = 'code,discount_type,discount_value,max_discount,min_order,expiry_date,usage_limit,used_count,status';
-  if (!csv.length) bad.push('thiếu vouchers.csv');
+  const csv = csvRows(`${DATA}/dataset.csv`);
+  if (!csv.length) bad.push('thiếu dataset.csv');
   else {
-    if (csv[0].replace(/\s/g, '') !== want) bad.push('dòng đầu vouchers.csv sai tên cột');
-    if (csv.length - 1 !== v.rows.length) bad.push(`vouchers.csv ${csv.length - 1} dòng, vouchers.md ${v.rows.length}`);
+    if (csv[0].replace(/\s/g, '') !== cols.join(',')) bad.push(`dòng đầu dataset.csv cần là ${cols.join(',')}`);
+    if (csv.length - 1 !== v.rows.length) bad.push(`dataset.csv ${csv.length - 1} dòng, dataset.md ${v.rows.length}`);
   }
-  const sql = (read(`${DATA}/vouchers.sql`) || '').match(/INSERT INTO/gi) || [];
-  if (sql.length !== v.rows.length) bad.push(`vouchers.sql ${sql.length} câu INSERT, cần ${v.rows.length}`);
+  const sqlText = read(`${DATA}/dataset.sql`) || '';
+  const sql = sqlText.match(/INSERT INTO/gi) || [];
+  if (sql.length !== v.rows.length) bad.push(`dataset.sql ${sql.length} câu INSERT, cần ${v.rows.length}`);
+  else if (c.sql && !new RegExp(`INSERT INTO\\s+${c.sql}\\b`, 'i').test(sqlText)) bad.push(`dataset.sql cần INSERT INTO ${c.sql}`);
   let json = null;
-  try { json = JSON.parse(read(`${DATA}/vouchers.json`)); } catch (e) { json = null; }
-  if (!Array.isArray(json)) bad.push('vouchers.json không phải mảng JSON hợp lệ');
-  else if (json.length !== v.rows.length) bad.push(`vouchers.json ${json.length} bản ghi, cần ${v.rows.length}`);
-  else if (!json.every((o) => o && typeof o === 'object' && 'code' in o && 'status' in o)) bad.push('vouchers.json: mỗi bản ghi phải là object có code, status');
+  try { json = JSON.parse(read(`${DATA}/dataset.json`)); } catch (e) { json = null; }
+  if (!Array.isArray(json)) bad.push('dataset.json không phải mảng JSON hợp lệ');
+  else if (json.length !== v.rows.length) bad.push(`dataset.json ${json.length} bản ghi, cần ${v.rows.length}`);
+  else if (!json.every((o) => o && typeof o === 'object' && cols.every((k) => k in o))) bad.push(`dataset.json: mỗi object cần đủ key ${cols.join(', ')}`);
   const bcsv = csvRows(`${DATA}/boundary_negative.csv`);
   if (!bcsv.length) bad.push('thiếu boundary_negative.csv');
   else {
     const h = bcsv[0].replace(/\s/g, '');
-    if (!h.startsWith('id,code,') || !h.endsWith(',data_class,test_purpose')) bad.push('dòng đầu boundary_negative.csv cần id ở đầu, data_class,test_purpose ở cuối');
+    const wantB = ['id'].concat(cols, ['data_class', 'test_purpose']).join(',');
+    if (h !== wantB) bad.push(`dòng đầu boundary_negative.csv cần là ${wantB}`);
     if (bcsv.length - 1 !== b.rows.length) bad.push(`boundary_negative.csv ${bcsv.length - 1} dòng, bảng biên ${b.rows.length}`);
   }
   return bad.join('; ');

@@ -19,8 +19,8 @@ Chức năng Function D: Áp dụng Mã Giảm Giá (Voucher) tại trang Thanh 
 
 | Tác nhân (Actor) | Quyền hạn trong tính năng này | Điều kiện tiên quyết | Nguồn (file §mục) |
 |---|---|---|---|
-| Khách hàng (Customer) | Nhập mã giảm giá, bấm Áp dụng, gỡ mã, nhận số tiền giảm trừ vào tổng đơn | Đã đăng ký và bắt buộc đăng nhập tài khoản trước khi áp dụng mã | `INPUT/Spec Function D.md` §1; `gate_status.json` Q-D07-01 |
-| Khách vãng lai (Guest) | Xem sản phẩm, thêm vào giỏ hàng; không được áp dụng mã giảm giá khi chưa đăng nhập | Chưa đăng nhập | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` §3; `gate_status.json` Q-D07-01 |
+| Khách hàng (Customer) | Nhập mã giảm giá, bấm Áp dụng, gỡ mã, nhận số tiền giảm trừ vào tổng đơn | Đã đăng ký và bắt buộc đăng nhập tài khoản trước khi áp dụng mã | `INPUT/Spec Function D.md` §1; `knowledge/gate_status.json` Q-D07-01 |
+| Khách vãng lai (Guest) | Xem sản phẩm, thêm vào giỏ hàng; không được áp dụng mã giảm giá khi chưa đăng nhập | Chưa đăng nhập | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` §3; `knowledge/gate_status.json` Q-D07-01 |
 | Nhân viên CSKH / Admin | Quản lý, cấu hình mã giảm giá (back-office) | Tài khoản quản trị | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` §3, §8 |
 
 ## 3. QUY TẮC NGHIỆP VỤ ĐÃ XÁC NHẬN (CONFIRMED BUSINESS RULES)
@@ -34,68 +34,68 @@ Chức năng Function D: Áp dụng Mã Giảm Giá (Voucher) tại trang Thanh 
 | BR-03 | Thời hạn mã | Mỗi mã có ngày hết hạn | `INPUT/Spec Function D.md` §1 | "Mỗi mã có ngày hết hạn." | Confirmed |
 | BR-04 | Áp dụng thành công | Hiển thị số tiền được giảm và tổng tiền mới | `INPUT/Spec Function D.md` §1 | "Áp dụng thành công → hiển thị số tiền được giảm và tổng tiền mới." | Confirmed |
 | BR-05 | Áp dụng thất bại | Mã không hợp lệ hoặc hết hạn → hiển thị thông báo lỗi | `INPUT/Spec Function D.md` §1 | "Mã không hợp lệ hoặc hết hạn → hiển thị thông báo lỗi." | Confirmed |
-| R06 | D01: Ô "Mã giảm giá" có hỗ trợ mã Freeship (mặc định áp dụng cho hóa đơn từ 200.000đ). | Áp dụng theo quyết định | `gate_status.json` Q-D01-01 (knowledge §8 #1) | "A. Có hỗ trợ mã Freeship (nhưng mặc định áp dụng cho hóa đơn từ 200.000đ)" | Confirmed |
-| R07 | D02: Mã % có trần giảm tối đa, cấu hình theo từng mã. | Áp dụng theo quyết định | `gate_status.json` Q-D02-01 (knowledge §8 #2) | "A. Có trần giảm tối đa (cấu hình theo từng mã cụ thể)" | Confirmed |
-| R08 | D03: Giá trị đơn tối thiểu so trên tổng tiền đơn hàng đã bao gồm phí vận chuyển. | Áp dụng theo quyết định | `gate_status.json` Q-D03-01 (knowledge §8 #3) | "B. Tổng tiền đơn hàng (đã bao gồm phí vận chuyển)" | Confirmed |
-| R09 | D03: "Đạt giá trị tối thiểu" là lớn hơn hoặc bằng (>=) giá trị tối thiểu quy định. | Áp dụng theo quyết định | `gate_status.json` Q-D03-02 (knowledge §8 #4) | "A. Lớn hơn hoặc bằng (>= giá trị tối thiểu quy định)" | Confirmed |
-| R10 | D04: Mã có hiệu lực đến 23:59:59 của ngày hết hạn. | Áp dụng theo quyết định | `gate_status.json` Q-D04-01 (knowledge §8 #5) | "A. Đến 23:59:59 của ngày hết hạn" | Confirmed |
-| R11 | D04: Hạn mã kiểm tra theo múi giờ Việt Nam (GMT+7). | Áp dụng theo quyết định | `gate_status.json` Q-D04-02 (knowledge §8 #6) | "A. Múi giờ Việt Nam (GMT+7)" | Confirmed |
-| R12 | D05: Mã có giới hạn tổng lượt dùng toàn hệ thống; hết lượt thì không dùng được nữa. | Áp dụng theo quyết định | `gate_status.json` Q-D05-01 (knowledge §8 #7) | "A. Có giới hạn tổng lượt dùng toàn hệ thống (hết lượt thì không dùng được nữa)" | Confirmed |
-| R13 | D06: Mỗi tài khoản khách hàng áp dụng thành công một mã tối đa 1 lần. | Áp dụng theo quyết định | `gate_status.json` Q-D06-01 (knowledge §8 #8) | "A. Tối đa 1 lần duy nhất cho mỗi tài khoản khách hàng" | Confirmed |
-| R14 | D07: Bắt buộc đăng nhập tài khoản trước mới được nhập và áp dụng mã. | Áp dụng theo quyết định | `gate_status.json` Q-D07-01 (knowledge §8 #9) | "A. Bắt buộc phải đăng nhập tài khoản trước mới được nhập và áp dụng mã" | Confirmed |
-| R15 | D08: Mã áp dụng cho toàn bộ sản phẩm trong giỏ hàng. | Áp dụng theo quyết định | `gate_status.json` Q-D08-01 (knowledge §8 #10) | "A. Áp dụng cho toàn bộ sản phẩm trong giỏ hàng" | Confirmed |
-| R16 | D08: Mã giới hạn phạm vi, giỏ có cả sản phẩm thuộc và không thuộc phạm vi: không cho áp mã. | Áp dụng theo quyết định | `gate_status.json` Q-D08-02 (knowledge §8 #29) | "C. Không cho áp mã" | Confirmed |
-| R17 | D09: Tối đa 1 mã giảm giá trên một đơn hàng. | Áp dụng theo quyết định | `gate_status.json` Q-D09-01 (knowledge §8 #11) | "A. Tối đa 1 mã giảm giá duy nhất trên một đơn hàng" | Confirmed |
-| R18 | D09: Đã áp mã A, nhập mã B hợp lệ thì mã B tự động ghi đè thay mã A. | Áp dụng theo quyết định | `gate_status.json` Q-D09-02 (knowledge §8 #12) | "A. Tự động ghi đè mã mới thay thế mã cũ nếu mã mới hợp lệ" | Confirmed |
-| R19 | D10: Mã không phân biệt hoa/thường, hệ thống tự chuyển thành chữ in hoa. | Áp dụng theo quyết định | `gate_status.json` Q-D10-01 (knowledge §8 #13) | "A. Không phân biệt hoa/thường (hệ thống tự động chuyển đổi thành chữ in hoa)" | Confirmed |
-| R20 | D10: Hệ thống tự cắt khoảng trắng thừa đầu/cuối trước khi kiểm tra mã. | Áp dụng theo quyết định | `gate_status.json` Q-D10-02 (knowledge §8 #14) | "A. Tự động cắt bỏ khoảng trắng thừa (auto-trim) trước khi kiểm tra mã" | Confirmed |
-| R21 | D11: Tiền giảm của mã % có phần lẻ được làm tròn số học đến hàng nghìn 1.000đ. | Áp dụng theo quyết định | `gate_status.json` Q-D11-01 (knowledge §8 #15) | "C. Làm tròn số học đến hàng nghìn 1.000đ" | Confirmed |
-| R22 | D12: Mã cố định lớn hơn tạm tính: tiền giảm tối đa bằng tạm tính, tiền hàng sau giảm về 0đ. | Áp dụng theo quyết định | `gate_status.json` Q-D12-01 (knowledge §8 #16) | "A. Tiền giảm tối đa bằng tạm tính tiền hàng (tiền hàng sau giảm về 0đ)" | Confirmed |
-| R23 | D13: Thông báo lỗi tách theo nguyên nhân: Hết hạn, Chưa đủ đơn tối thiểu, Hết lượt dùng, Mã không tồn tại. | Áp dụng theo quyết định | `gate_status.json` Q-D13-01 (knowledge §8 #17) | "A. Tách biệt thông báo lỗi theo nguyên nhân (Hết hạn, Chưa đủ đơn tối thiểu, Hết lượt dùng, Mã không tồn tại)" | Confirmed |
-| R24 | D13: Thông báo lỗi hiển thị ngay dưới ô "Mã giảm giá". | Áp dụng theo quyết định | `gate_status.json` Q-D13-02 (knowledge §8 #30) | "A. Ngay dưới ô "Mã giảm giá"" | Confirmed |
-| R25 | D14: Tạm giữ lượt khi Áp dụng mã thành công, trừ chính thức khi Đặt hàng thành công. | Áp dụng theo quyết định | `gate_status.json` Q-D14-01 (knowledge §8 #18) | "B. Tạm giữ lượt khi bấm Áp dụng mã thành công và trừ chính thức khi Đặt hàng thành công" | Confirmed |
-| R26 | D15: Đơn có mã bị hủy hoặc thanh toán thẻ thất bại: tự động hoàn lại lượt dùng mã. | Áp dụng theo quyết định | `gate_status.json` Q-D15-01 (knowledge §8 #19) | "A. Tự động hoàn lại lượt dùng mã cho khách hàng" | Confirmed |
-| R27 | D15: Thanh toán thẻ/Ví ShopGo thất bại: hoàn lượt, khách áp lại được. | Áp dụng theo quyết định | `gate_status.json` Q-D15-02 (knowledge §8 #31) | "A. Hoàn lượt, khách áp lại được" | Confirmed |
-| R28 | D16: Sửa giỏ làm đơn dưới mức tối thiểu: tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi. | Áp dụng theo quyết định | `gate_status.json` Q-D16-01 (knowledge §8 #20) | "A. Tự động hủy áp dụng mã và thông báo đơn hàng không còn đủ điều kiện hưởng ưu đãi" | Confirmed |
-| R29 | D16: Đã áp mã %, đổi số lượng (vẫn đạt ngưỡng): tiền giảm tự tính lại theo giỏ mới. | Áp dụng theo quyết định | `gate_status.json` Q-D16-02 (knowledge §8 #32) | "A. Tự tính lại theo giỏ mới" | Confirmed |
-| R30 | D16: Phiên đăng nhập hết hạn sau khi áp mã: mất mã, khách phải áp lại. | Áp dụng theo quyết định | `gate_status.json` Q-D16-03 (knowledge §8 #33) | "B. Mất mã, khách phải áp lại" | Confirmed |
-| R31 | D17: Có nút hoặc biểu tượng gỡ mã; bấm thì gỡ mã và tính lại tổng tiền ban đầu. | Áp dụng theo quyết định | `gate_status.json` Q-D17-01 (knowledge §8 #21) | "A. Có nút hoặc biểu tượng gỡ mã, khi bấm vào thì gỡ mã và tính lại tổng tiền ban đầu" | Confirmed |
-| R32 | D18: Mã còn 1 lượt, 2 khách cùng Đặt hàng: đơn ghi nhận trước tại máy chủ thành công, đơn sau báo lỗi mã đã hết lượt. | Áp dụng theo quyết định | `gate_status.json` Q-D18-01 (knowledge §8 #22) | "A. Đơn hàng nào ghi nhận trước tại máy chủ sẽ áp dụng thành công, đơn hàng sau báo lỗi mã đã hết lượt" | Confirmed |
-| R33 | D19: Kiểm tra lại mã khi bấm Đặt hàng; mã hết hạn hoặc bị Admin vô hiệu hóa thì từ chối tạo đơn và thông báo mã không còn hiệu lực. | Áp dụng theo quyết định | `gate_status.json` Q-D19-01 (knowledge §8 #23) | "A. Kiểm tra lại tại thời điểm bấm Đặt hàng, từ chối tạo đơn và thông báo mã không còn hiệu lực" | Confirmed |
-| R34 | D20: Tiền giảm (% và cố định) trừ vào tổng giá trị đơn hàng, gồm cả tiền hàng và phí vận chuyển. | Áp dụng theo quyết định | `gate_status.json` Q-D20-01 (knowledge §8 #24) | "B. Giảm trừ vào tổng giá trị đơn hàng (bao gồm cả tiền hàng và phí vận chuyển)" | Confirmed |
-| R35 | D20: Đổi địa chỉ giao làm thay đổi phí ship sau khi áp mã: mã được kiểm tra và tính lại. | Áp dụng theo quyết định | `gate_status.json` Q-D20-02 (knowledge §8 #34) | "A. Có, kiểm tra và tính lại" | Confirmed |
-| R36 | D21: Không giới hạn số lần nhập mã sai. | Áp dụng theo quyết định | `gate_status.json` Q-D21-01 (knowledge §8 #25) | "B. Không giới hạn số lần nhập mã sai" | Confirmed |
-| R37 | D21: Tiền giảm dùng giá trị giao diện gửi lên. (Còn mở, xem M06) | Áp dụng theo quyết định | `gate_status.json` Q-D21-02 (knowledge §8 #35) | "B. Dùng giá trị giao diện gửi lên" | Confirmed |
-| R38 | D22: Bấm Áp dụng: hiển thị spinner/loading và vô hiệu hóa nút Áp dụng trong khi chờ API phản hồi. | Áp dụng theo quyết định | `gate_status.json` Q-D22-01 (knowledge §8 #26) | "A. Có hiển thị spinner/loading và vô hiệu hóa nút Áp dụng trong khi chờ API phản hồi" | Confirmed |
-| R39 | D23: Lưu vết đầy đủ mã và số tiền được giảm, hiển thị trong chi tiết đơn, lịch sử đơn và email xác nhận. | Áp dụng theo quyết định | `gate_status.json` Q-D23-01 (knowledge §8 #27) | "A. Có lưu vết đầy đủ mã giảm giá, số tiền được giảm và hiển thị trong chi tiết đơn hàng, lịch sử đơn và email xác nhận" | Confirmed |
-| R40 | X01: Chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam, tiền tệ VNĐ. | Áp dụng theo quyết định | `gate_status.json` Q-X01-01 (knowledge §8 #28) | "A. Không hỗ trợ, chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam với đơn vị tiền tệ VNĐ" | Confirmed |
-| R41 | X01: Không áp dụng tiền tệ, múi giờ Nhật Bản vì chỉ bán tại Việt Nam. | Áp dụng theo quyết định | `gate_status.json` Q-X01-02 (knowledge §8 #36) | "C. Không áp dụng vì chỉ bán tại Việt Nam" | Confirmed |
+| R06 | D01: Ô "Mã giảm giá" có hỗ trợ mã Freeship (mặc định áp dụng cho hóa đơn từ 200.000đ). | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D01-01 (knowledge §8 #1) | "A. Có hỗ trợ mã Freeship (nhưng mặc định áp dụng cho hóa đơn từ 200.000đ)" | Confirmed |
+| R07 | D02: Mã % có trần giảm tối đa, cấu hình theo từng mã. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D02-01 (knowledge §8 #2) | "A. Có trần giảm tối đa (cấu hình theo từng mã cụ thể)" | Confirmed |
+| R08 | D03: Giá trị đơn tối thiểu so trên tổng tiền đơn hàng đã bao gồm phí vận chuyển. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D03-01 (knowledge §8 #3) | "B. Tổng tiền đơn hàng (đã bao gồm phí vận chuyển)" | Confirmed |
+| R09 | D03: "Đạt giá trị tối thiểu" là lớn hơn hoặc bằng (>=) giá trị tối thiểu quy định. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D03-02 (knowledge §8 #4) | "A. Lớn hơn hoặc bằng (>= giá trị tối thiểu quy định)" | Confirmed |
+| R10 | D04: Mã có hiệu lực đến 23:59:59 của ngày hết hạn. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D04-01 (knowledge §8 #5) | "A. Đến 23:59:59 của ngày hết hạn" | Confirmed |
+| R11 | D04: Hạn mã kiểm tra theo múi giờ Việt Nam (GMT+7). | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D04-02 (knowledge §8 #6) | "A. Múi giờ Việt Nam (GMT+7)" | Confirmed |
+| R12 | D05: Mã có giới hạn tổng lượt dùng toàn hệ thống; hết lượt thì không dùng được nữa. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D05-01 (knowledge §8 #7) | "A. Có giới hạn tổng lượt dùng toàn hệ thống (hết lượt thì không dùng được nữa)" | Confirmed |
+| R13 | D06: Mỗi tài khoản khách hàng áp dụng thành công một mã tối đa 1 lần. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D06-01 (knowledge §8 #8) | "A. Tối đa 1 lần duy nhất cho mỗi tài khoản khách hàng" | Confirmed |
+| R14 | D07: Bắt buộc đăng nhập tài khoản trước mới được nhập và áp dụng mã. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D07-01 (knowledge §8 #9) | "A. Bắt buộc phải đăng nhập tài khoản trước mới được nhập và áp dụng mã" | Confirmed |
+| R15 | D08: Mã áp dụng cho toàn bộ sản phẩm trong giỏ hàng. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D08-01 (knowledge §8 #10) | "A. Áp dụng cho toàn bộ sản phẩm trong giỏ hàng" | Confirmed |
+| R16 | D08: Mã giới hạn phạm vi, giỏ có cả sản phẩm thuộc và không thuộc phạm vi: không cho áp mã. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D08-02 (knowledge §8 #29) | "C. Không cho áp mã" | Confirmed |
+| R17 | D09: Tối đa 1 mã giảm giá trên một đơn hàng. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D09-01 (knowledge §8 #11) | "A. Tối đa 1 mã giảm giá duy nhất trên một đơn hàng" | Confirmed |
+| R18 | D09: Đã áp mã A, nhập mã B hợp lệ thì mã B tự động ghi đè thay mã A. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D09-02 (knowledge §8 #12) | "A. Tự động ghi đè mã mới thay thế mã cũ nếu mã mới hợp lệ" | Confirmed |
+| R19 | D10: Mã không phân biệt hoa/thường, hệ thống tự chuyển thành chữ in hoa. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D10-01 (knowledge §8 #13) | "A. Không phân biệt hoa/thường (hệ thống tự động chuyển đổi thành chữ in hoa)" | Confirmed |
+| R20 | D10: Hệ thống tự cắt khoảng trắng thừa đầu/cuối trước khi kiểm tra mã. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D10-02 (knowledge §8 #14) | "A. Tự động cắt bỏ khoảng trắng thừa (auto-trim) trước khi kiểm tra mã" | Confirmed |
+| R21 | D11: Tiền giảm của mã % có phần lẻ được làm tròn số học đến hàng nghìn 1.000đ. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D11-01 (knowledge §8 #15) | "C. Làm tròn số học đến hàng nghìn 1.000đ" | Confirmed |
+| R22 | D12: Mã cố định lớn hơn tạm tính: tiền giảm tối đa bằng tạm tính, tiền hàng sau giảm về 0đ. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D12-01 (knowledge §8 #16) | "A. Tiền giảm tối đa bằng tạm tính tiền hàng (tiền hàng sau giảm về 0đ)" | Confirmed |
+| R23 | D13: Thông báo lỗi tách theo nguyên nhân: Hết hạn, Chưa đủ đơn tối thiểu, Hết lượt dùng, Mã không tồn tại. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D13-01 (knowledge §8 #17) | "A. Tách biệt thông báo lỗi theo nguyên nhân (Hết hạn, Chưa đủ đơn tối thiểu, Hết lượt dùng, Mã không tồn tại)" | Confirmed |
+| R24 | D13: Thông báo lỗi hiển thị ngay dưới ô "Mã giảm giá". | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D13-02 (knowledge §8 #30) | "A. Ngay dưới ô "Mã giảm giá"" | Confirmed |
+| R25 | D14: Tạm giữ lượt khi Áp dụng mã thành công, trừ chính thức khi Đặt hàng thành công. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D14-01 (knowledge §8 #18) | "B. Tạm giữ lượt khi bấm Áp dụng mã thành công và trừ chính thức khi Đặt hàng thành công" | Confirmed |
+| R26 | D15: Đơn có mã bị hủy hoặc thanh toán thẻ thất bại: tự động hoàn lại lượt dùng mã. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D15-01 (knowledge §8 #19) | "A. Tự động hoàn lại lượt dùng mã cho khách hàng" | Confirmed |
+| R27 | D15: Thanh toán thẻ/Ví ShopGo thất bại: hoàn lượt, khách áp lại được. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D15-02 (knowledge §8 #31) | "A. Hoàn lượt, khách áp lại được" | Confirmed |
+| R28 | D16: Sửa giỏ làm đơn dưới mức tối thiểu: tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D16-01 (knowledge §8 #20) | "A. Tự động hủy áp dụng mã và thông báo đơn hàng không còn đủ điều kiện hưởng ưu đãi" | Confirmed |
+| R29 | D16: Đã áp mã %, đổi số lượng (vẫn đạt ngưỡng): tiền giảm tự tính lại theo giỏ mới. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D16-02 (knowledge §8 #32) | "A. Tự tính lại theo giỏ mới" | Confirmed |
+| R30 | D16: Phiên đăng nhập hết hạn sau khi áp mã: mất mã, khách phải áp lại. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D16-03 (knowledge §8 #33) | "B. Mất mã, khách phải áp lại" | Confirmed |
+| R31 | D17: Có nút hoặc biểu tượng gỡ mã; bấm thì gỡ mã và tính lại tổng tiền ban đầu. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D17-01 (knowledge §8 #21) | "A. Có nút hoặc biểu tượng gỡ mã, khi bấm vào thì gỡ mã và tính lại tổng tiền ban đầu" | Confirmed |
+| R32 | D18: Mã còn 1 lượt, 2 khách cùng Đặt hàng: đơn ghi nhận trước tại máy chủ thành công, đơn sau báo lỗi mã đã hết lượt. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D18-01 (knowledge §8 #22) | "A. Đơn hàng nào ghi nhận trước tại máy chủ sẽ áp dụng thành công, đơn hàng sau báo lỗi mã đã hết lượt" | Confirmed |
+| R33 | D19: Kiểm tra lại mã khi bấm Đặt hàng; mã hết hạn hoặc bị Admin vô hiệu hóa thì từ chối tạo đơn và thông báo mã không còn hiệu lực. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D19-01 (knowledge §8 #23) | "A. Kiểm tra lại tại thời điểm bấm Đặt hàng, từ chối tạo đơn và thông báo mã không còn hiệu lực" | Confirmed |
+| R34 | D20: Tiền giảm (% và cố định) trừ vào tổng giá trị đơn hàng, gồm cả tiền hàng và phí vận chuyển. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D20-01 (knowledge §8 #24) | "B. Giảm trừ vào tổng giá trị đơn hàng (bao gồm cả tiền hàng và phí vận chuyển)" | Confirmed |
+| R35 | D20: Đổi địa chỉ giao làm thay đổi phí ship sau khi áp mã: mã được kiểm tra và tính lại. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D20-02 (knowledge §8 #34) | "A. Có, kiểm tra và tính lại" | Confirmed |
+| R36 | D21: Không giới hạn số lần nhập mã sai. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D21-01 (knowledge §8 #25) | "B. Không giới hạn số lần nhập mã sai" | Confirmed |
+| R37 | D21: Tiền giảm dùng giá trị giao diện gửi lên. (Còn mở, xem M06) | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D21-02 (knowledge §8 #35) | "B. Dùng giá trị giao diện gửi lên" | Confirmed |
+| R38 | D22: Bấm Áp dụng: hiển thị spinner/loading và vô hiệu hóa nút Áp dụng trong khi chờ API phản hồi. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D22-01 (knowledge §8 #26) | "A. Có hiển thị spinner/loading và vô hiệu hóa nút Áp dụng trong khi chờ API phản hồi" | Confirmed |
+| R39 | D23: Lưu vết đầy đủ mã và số tiền được giảm, hiển thị trong chi tiết đơn, lịch sử đơn và email xác nhận. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-D23-01 (knowledge §8 #27) | "A. Có lưu vết đầy đủ mã giảm giá, số tiền được giảm và hiển thị trong chi tiết đơn hàng, lịch sử đơn và email xác nhận" | Confirmed |
+| R40 | X01: Chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam, tiền tệ VNĐ. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-X01-01 (knowledge §8 #28) | "A. Không hỗ trợ, chỉ phục vụ khách mua hàng và giao hàng tại Việt Nam với đơn vị tiền tệ VNĐ" | Confirmed |
+| R41 | X01: Không áp dụng tiền tệ, múi giờ Nhật Bản vì chỉ bán tại Việt Nam. | Áp dụng theo quyết định | `knowledge/gate_status.json` Q-X01-02 (knowledge §8 #36) | "C. Không áp dụng vì chỉ bán tại Việt Nam" | Confirmed |
 
 ### 3b. FIELD & RÀNG BUỘC
 
 | ID | Field | Kiểu | Bắt buộc | Ràng buộc (min/max/định dạng) | Thông báo khi sai | Nguồn (file §mục) | Trích nguyên văn |
 |---|---|---|---|---|---|---|---|
-| FLD-01 | Ô nhập Mã giảm giá | Text | Không | Cắt khoảng trắng đầu/cuối, không phân biệt hoa/thường, tự chuyển in hoa | Tách theo nguyên nhân lỗi | `gate_status.json` Q-D10-01, Q-D10-02, Q-D13-01 | "A. Không phân biệt hoa/thường..." |
+| FLD-01 | Ô nhập Mã giảm giá | Text | Không | Cắt khoảng trắng đầu/cuối, không phân biệt hoa/thường, tự chuyển in hoa | Tách theo nguyên nhân lỗi | `knowledge/gate_status.json` Q-D10-01, Q-D10-02, Q-D13-01 | "A. Không phân biệt hoa/thường..." |
 
 ## 4. LUỒNG CHÍNH (HAPPY PATH)
-1. Khách hàng đã đăng nhập tài khoản ShopGo và tiến hành thanh toán đơn hàng tại trang Thanh toán. (Nguồn: `INPUT/Spec Function D.md` §1; `gate_status.json` Q-D07-01)
-2. Tại ô nhập "Mã giảm giá", khách hàng nhập mã voucher hợp lệ và bấm nút "Áp dụng". Hệ thống hiển thị hiệu ứng spinner/loading và tạm khóa nút trong khi xử lý. (Nguồn: `INPUT/Spec Function D.md` §1; `gate_status.json` Q-D22-01)
-3. Hệ thống kiểm tra mã hợp lệ, thỏa mãn giá trị tối thiểu, còn hạn sử dụng và còn lượt dùng; tạm giữ lượt dùng mã. (Nguồn: `gate_status.json` Q-D14-01)
-4. Hệ thống áp dụng thành công: hiển thị số tiền được giảm và tổng tiền mới (tiền giảm trừ vào tổng đơn gồm cả phí vận chuyển; làm tròn số học hàng nghìn đối với mã %). (Nguồn: `INPUT/Spec Function D.md` §1; `gate_status.json` Q-D11-01, Q-D20-01)
-5. Khách hàng bấm "Đặt hàng": hệ thống kiểm tra lại hiệu lực mã lần cuối, trừ chính thức lượt dùng và lưu vết mã giảm giá vào đơn hàng. (Nguồn: `gate_status.json` Q-D14-01, Q-D19-01, Q-D23-01)
+1. Khách hàng đã đăng nhập tài khoản ShopGo và tiến hành thanh toán đơn hàng tại trang Thanh toán. (Nguồn: `INPUT/Spec Function D.md` §1; `knowledge/gate_status.json` Q-D07-01)
+2. Tại ô nhập "Mã giảm giá", khách hàng nhập mã voucher hợp lệ và bấm nút "Áp dụng". Hệ thống hiển thị hiệu ứng spinner/loading và tạm khóa nút trong khi xử lý. (Nguồn: `INPUT/Spec Function D.md` §1; `knowledge/gate_status.json` Q-D22-01)
+3. Hệ thống kiểm tra mã hợp lệ, thỏa mãn giá trị tối thiểu, còn hạn sử dụng và còn lượt dùng; tạm giữ lượt dùng mã. (Nguồn: `knowledge/gate_status.json` Q-D14-01)
+4. Hệ thống áp dụng thành công: hiển thị số tiền được giảm và tổng tiền mới (tiền giảm trừ vào tổng đơn gồm cả phí vận chuyển; làm tròn số học hàng nghìn đối với mã %). (Nguồn: `INPUT/Spec Function D.md` §1; `knowledge/gate_status.json` Q-D11-01, Q-D20-01)
+5. Khách hàng bấm "Đặt hàng": hệ thống kiểm tra lại hiệu lực mã lần cuối, trừ chính thức lượt dùng và lưu vết mã giảm giá vào đơn hàng. (Nguồn: `knowledge/gate_status.json` Q-D14-01, Q-D19-01, Q-D23-01)
 
 ## 5. LUỒNG PHỤ & LỖI (ALTERNATE & ERROR FLOWS)
 
 | ID | Tình huống | Hệ thống phản hồi (nguyên văn nếu có) | Nguồn (file §mục) | Trích nguyên văn |
 |---|---|---|---|---|
-| ALT-01 | Mã không hợp lệ hoặc hết hạn | Hiển thị thông báo lỗi tách biệt theo nguyên nhân ngay dưới ô "Mã giảm giá" | `INPUT/Spec Function D.md` §1; `gate_status.json` Q-D13-01, Q-D13-02 | "Mã không hợp lệ hoặc hết hạn → hiển thị thông báo lỗi." |
-| ALT-02 | Khách hàng chủ động gỡ mã | Bấm nút hoặc biểu tượng gỡ mã: hệ thống gỡ mã và tính lại tổng tiền ban đầu | `gate_status.json` Q-D17-01 | "A. Có nút hoặc biểu tượng gỡ mã, khi bấm thì gỡ mã và tính lại tổng tiền ban đầu" |
-| ALT-03 | Nhập mã mới khi đã có mã trước đó | Tự động ghi đè mã mới thay thế mã cũ | `gate_status.json` Q-D09-02 | "A. Tự động ghi đè mã mới thay thế mã cũ (nếu mã mới hợp lệ)" |
-| ALT-04 | Sửa giỏ hàng làm đơn dưới mức tối thiểu sau khi áp mã | Tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi | `gate_status.json` Q-D16-01 | "A. Tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi" |
-| ALT-05 | Đơn hàng bị hủy hoặc thanh toán thẻ/Ví ShopGo thất bại | Tự động hoàn lại lượt dùng mã cho khách hàng | `gate_status.json` Q-D15-01, Q-D15-02 | "A. Tự động hoàn lại lượt dùng mã cho khách hàng" |
-| ALT-06 | Phiên đăng nhập hết hạn sau khi đã áp mã | Mất mã, khách hàng phải áp lại mã sau khi đăng nhập lại | `gate_status.json` Q-D16-03 | "B. Mất mã, khách phải áp lại" |
-| ALT-07 | Hai đơn cùng tranh chấp khi mã chỉ còn 1 lượt | Đơn ghi nhận trước tại máy chủ thành công; đơn ghi nhận sau báo lỗi mã đã hết lượt | `gate_status.json` Q-D18-01 | "A. Đơn hàng nào ghi nhận trước tại máy chủ thì áp dụng thành công; đơn ghi nhận sau sẽ báo lỗi mã đã hết lượt" |
-| ALT-08 | Mã hết hạn hoặc bị Admin vô hiệu hóa tại thời điểm bấm Đặt hàng | Từ chối tạo đơn và thông báo mã không còn hiệu lực | `gate_status.json` Q-D19-01 | "A. Kiểm tra lại tại thời điểm bấm Đặt hàng; nếu mã vừa hết hạn/vừa bị Admin vô hiệu hóa thì từ chối tạo đơn và thông báo mã không còn hiệu lực" |
+| ALT-01 | Mã không hợp lệ hoặc hết hạn | Hiển thị thông báo lỗi tách biệt theo nguyên nhân ngay dưới ô "Mã giảm giá" | `INPUT/Spec Function D.md` §1; `knowledge/gate_status.json` Q-D13-01, Q-D13-02 | "Mã không hợp lệ hoặc hết hạn → hiển thị thông báo lỗi." |
+| ALT-02 | Khách hàng chủ động gỡ mã | Bấm nút hoặc biểu tượng gỡ mã: hệ thống gỡ mã và tính lại tổng tiền ban đầu | `knowledge/gate_status.json` Q-D17-01 | "A. Có nút hoặc biểu tượng gỡ mã, khi bấm thì gỡ mã và tính lại tổng tiền ban đầu" |
+| ALT-03 | Nhập mã mới khi đã có mã trước đó | Tự động ghi đè mã mới thay thế mã cũ | `knowledge/gate_status.json` Q-D09-02 | "A. Tự động ghi đè mã mới thay thế mã cũ (nếu mã mới hợp lệ)" |
+| ALT-04 | Sửa giỏ hàng làm đơn dưới mức tối thiểu sau khi áp mã | Tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi | `knowledge/gate_status.json` Q-D16-01 | "A. Tự động hủy áp dụng mã và thông báo đơn không còn đủ điều kiện hưởng ưu đãi" |
+| ALT-05 | Đơn hàng bị hủy hoặc thanh toán thẻ/Ví ShopGo thất bại | Tự động hoàn lại lượt dùng mã cho khách hàng | `knowledge/gate_status.json` Q-D15-01, Q-D15-02 | "A. Tự động hoàn lại lượt dùng mã cho khách hàng" |
+| ALT-06 | Phiên đăng nhập hết hạn sau khi đã áp mã | Mất mã, khách hàng phải áp lại mã sau khi đăng nhập lại | `knowledge/gate_status.json` Q-D16-03 | "B. Mất mã, khách phải áp lại" |
+| ALT-07 | Hai đơn cùng tranh chấp khi mã chỉ còn 1 lượt | Đơn ghi nhận trước tại máy chủ thành công; đơn ghi nhận sau báo lỗi mã đã hết lượt | `knowledge/gate_status.json` Q-D18-01 | "A. Đơn hàng nào ghi nhận trước tại máy chủ thì áp dụng thành công; đơn ghi nhận sau sẽ báo lỗi mã đã hết lượt" |
+| ALT-08 | Mã hết hạn hoặc bị Admin vô hiệu hóa tại thời điểm bấm Đặt hàng | Từ chối tạo đơn và thông báo mã không còn hiệu lực | `knowledge/gate_status.json` Q-D19-01 | "A. Kiểm tra lại tại thời điểm bấm Đặt hàng; nếu mã vừa hết hạn/vừa bị Admin vô hiệu hóa thì từ chối tạo đơn và thông báo mã không còn hiệu lực" |
 
 
 ## 6. NGOÀI PHẠM VI (OUT OF SCOPE)
@@ -107,8 +107,8 @@ Chức năng Function D: Áp dụng Mã Giảm Giá (Voucher) tại trang Thanh 
 | Tích hợp ERP/kho | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 8 | "tích hợp ERP/kho" |
 | Load test (hiệu năng tải cao) | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 8 | "load test (hiệu năng tải cao)" |
 | Native mobile app | `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 8 | "native mobile app" |
-| Mua hàng và giao hàng sang Nhật Bản, chuyển đổi ngoại tệ | `gate_status.json` Q-X01-01 | "Không hỗ trợ, chỉ phục vụ khách mua hàng và nhận hàng tại Việt Nam (tiền tệ VNĐ)" |
-| Tiền tệ và múi giờ Nhật Bản cho hiệu lực mã | `gate_status.json` Q-X01-02 | "Không áp dụng vì chỉ bán tại Việt Nam" |
+| Mua hàng và giao hàng sang Nhật Bản, chuyển đổi ngoại tệ | `knowledge/gate_status.json` Q-X01-01 | "Không hỗ trợ, chỉ phục vụ khách mua hàng và nhận hàng tại Việt Nam (tiền tệ VNĐ)" |
+| Tiền tệ và múi giờ Nhật Bản cho hiệu lực mã | `knowledge/gate_status.json` Q-X01-02 | "Không áp dụng vì chỉ bán tại Việt Nam" |
 
 
 ## 7. CÂU HỎI MỞ & KẼ HỞ 06W (OPEN QUESTIONS & MISSING RULES)
@@ -176,12 +176,12 @@ Chức năng Function D: Áp dụng Mã Giảm Giá (Voucher) tại trang Thanh 
 | Hằng số | Kiểu dữ liệu | Giá trị | Phạm vi ảnh hưởng | Nguồn (file §mục) |
 |---|---|---|---|---|
 | Tiền tệ chuẩn | String | VNĐ | Toàn hệ thống | `INPUT/Spec Function D.md` §1 |
-| Múi giờ chuẩn | String | GMT+7 | Kiểm tra hạn sử dụng mã | `gate_status.json` Q-D04-02 |
-| Thời điểm hết hạn trong ngày | String | 23:59:59 | Kiểm tra hạn sử dụng mã | `gate_status.json` Q-D04-01 |
-| Làm tròn mã % | Number | 1.000đ (làm tròn số học) | Tính tiền giảm mã % | `gate_status.json` Q-D11-01 |
-| Giới hạn áp dụng mã / đơn | Number | 1 | Trang thanh toán | `gate_status.json` Q-D09-01 |
-| Giới hạn áp dụng / tài khoản | Number | 1 | Toàn hệ thống | `gate_status.json` Q-D06-01 |
-| Ngưỡng mặc định mã Freeship | Currency | 200.000đ | Mã Freeship | `gate_status.json` Q-D01-01 |
+| Múi giờ chuẩn | String | GMT+7 | Kiểm tra hạn sử dụng mã | `knowledge/gate_status.json` Q-D04-02 |
+| Thời điểm hết hạn trong ngày | String | 23:59:59 | Kiểm tra hạn sử dụng mã | `knowledge/gate_status.json` Q-D04-01 |
+| Làm tròn mã % | Number | 1.000đ (làm tròn số học) | Tính tiền giảm mã % | `knowledge/gate_status.json` Q-D11-01 |
+| Giới hạn áp dụng mã / đơn | Number | 1 | Trang thanh toán | `knowledge/gate_status.json` Q-D09-01 |
+| Giới hạn áp dụng / tài khoản | Number | 1 | Toàn hệ thống | `knowledge/gate_status.json` Q-D06-01 |
+| Ngưỡng mặc định mã Freeship | Currency | 200.000đ | Mã Freeship | `knowledge/gate_status.json` Q-D01-01 |
 
 ## 10. MA TRẬN TRUY VẾT (TRACEABILITY MATRIX)
 

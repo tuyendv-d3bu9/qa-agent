@@ -2,7 +2,7 @@
 
 - Pha: 2 (Phân tích chi tiết và viết Expected Result)
 - Cổng chặn: `node tools/gate.js check` trả về exit 0, 36/36 câu hỏi RESOLVED (kiểm tra lúc 2026-11-14T13:58:53.765Z).
-- Nguồn sự thật: `INPUT/Spec Function D.md`, `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md`, `INPUT/chat.md`, câu trả lời đã xác nhận trong `gate_status.json`.
+- Nguồn sự thật: `INPUT/Spec Function D.md`, `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md`, `INPUT/chat.md`, câu trả lời đã xác nhận trong `knowledge/gate_status.json`.
 - Quy ước Test Data: không tự đặt mã giảm giá hay giá tiền. Giá trị chưa có trong `INPUT/` hoặc câu trả lời đã xác nhận được ghi `[CAN_DU_LIEU]`.
 
 ## Phần A: Bảng mổ xẻ yêu cầu (Requirement Autopsy)
@@ -36,7 +36,7 @@
 
 ## Phần B: Bảng phân tích Missing Rule và Câu hỏi BA
 
-Câu hỏi, phương án và câu trả lời lấy nguyên văn từ `gate_status.json`. Dòng có ghi chú "xem M0x" là điểm còn mâu thuẫn, ghi tại `OUTPUT/project_knowledge.md` mục 2, cần hỏi lại BA.
+Câu hỏi, phương án và câu trả lời lấy nguyên văn từ `knowledge/gate_status.json`. Dòng có ghi chú "xem M0x" là điểm còn mâu thuẫn, ghi tại `OUTPUT/project_knowledge.md` mục 2, cần hỏi lại BA.
 
 | Mã D-code | Nhóm Missing Rule | Mức độ rủi ro | Điều tài liệu chưa nói | Câu hỏi đóng cho BA | Câu trả lời đã xác nhận (từ gate) | Expected Result tương ứng |
 |---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Câu hỏi, phương án và câu trả lời lấy nguyên văn từ `gate_stat
 | Mã | Tiêu chí | Kết quả | Dẫn chứng |
 |---|---|---|---|
 | F1 | Trích dẫn trung thực | DAT | 9 dòng `MO_HO` và dòng `MAU_THUAN` X01 ở Phần A đều có trích dẫn nguyên văn kèm tên file. Không có dòng `RO`. |
-| F2 | Không bịa đặt quy tắc | DAT | Expected Result Phần B chỉ lấy từ câu trả lời trong `gate_status.json`; không dùng `knowledge/voucher-domain.md` làm quy tắc. Giá trị chưa có ghi `[CAN_DU_LIEU]`. |
+| F2 | Không bịa đặt quy tắc | DAT | Expected Result Phần B chỉ lấy từ câu trả lời trong `knowledge/gate_status.json`; không dùng `knowledge/voucher-domain.md` làm quy tắc. Giá trị chưa có ghi `[CAN_DU_LIEU]`. |
 | F3 | Bằng chứng nguyên bản | DAT | Cột bằng chứng Phần A trích sát câu chữ, phần diễn giải tách sang cột Đánh giá chi tiết. |
 | A1 | Thuật ngữ chuẩn xác | DAT | Dùng "Mã giảm giá", "Áp dụng", "Thanh toán", "Đặt hàng", "VNĐ/VND" theo INPUT. |
 | A2 | Định dạng số tiền | DAT | Mọi số tiền dạng `200.000đ`, `1.000đ`, `500đ`, `0đ`, `1đ`. |

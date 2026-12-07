@@ -1,6 +1,6 @@
 # Coverage Review — Bộ test mẫu Lab 4 (OUTPUT/lab4_test_suite.md)
 
-Đầu vào: `OUTPUT/lab4_test_suite.md` (15 TC, chỉ có Title, Priority, Viewpoint), `OUTPUT/requirement_autopsy_report.md`, câu trả lời đã xác nhận trong `gate_status.json`, bảng BR trong `OUTPUT/test_ideas.md`, `knowledge/test-viewpoints.md`.
+Đầu vào: `OUTPUT/lab4_test_suite.md` (15 TC, chỉ có Title, Priority, Viewpoint), `OUTPUT/requirement_autopsy_report.md`, câu trả lời đã xác nhận trong `knowledge/gate_status.json`, bảng BR trong `OUTPUT/test_ideas.md`, `knowledge/test-viewpoints.md`.
 
 Bộ test không có Steps và Expected, nên nhãn phủ chỉ dựa vào Title. Title không nêu điều kiện cụ thể thì không tính `COVER`.
 
@@ -90,7 +90,7 @@ B-01: TC-03 chỉ nói "dưới min order", không đúng 1đ. B-06: TC-04 "đã
 | GAP-11 | Góc 1 | D09 | TC-11 không thể hiện quy tắc ghi đè, dễ viết Expected là chặn | CAO | Áp GIAM20K (tổng 530.000đ còn 510.000đ), nhập SALE20 → chỉ còn SALE20, giảm 50.000đ (không phải 70.000đ), tổng 480.000đ |
 | GAP-12 | Góc 1 | D10 | Thiếu chữ thường và khoảng trắng | TB | Nhập "giam20k" và "  GIAM20K  " với đơn 280.000đ → đều áp được, tổng 260.000đ |
 | GAP-13 | Góc 1 | D11 | Chưa test làm tròn | CAO | SALE2 (2%), tạm tính 775.000đ + phí vận chuyển 20.000đ = 795.000đ → giảm 16.000đ, tổng 779.000đ |
-| GAP-14 | Góc 1 | D12 | Test sai rule: TC-07 kỳ vọng đơn về 0đ, trái Q-D12-01 | CAO | GIAM300K (giảm 300.000đ, tối thiểu 200.000đ), tạm tính 250.000đ + phí vận chuyển 30.000đ → giảm 250.000đ, tổng 30.000đ. Ghi chú: TC-07 khớp ER báo cáo Pha 2 nhưng không khớp gate_status.json, cần BA chốt |
+| GAP-14 | Góc 1 | D12 | Test sai rule: TC-07 kỳ vọng đơn về 0đ, trái Q-D12-01 | CAO | GIAM300K (giảm 300.000đ, tối thiểu 200.000đ), tạm tính 250.000đ + phí vận chuyển 30.000đ → giảm 250.000đ, tổng 30.000đ. Ghi chú: TC-07 khớp ER báo cáo Pha 2 nhưng không khớp knowledge/gate_status.json, cần BA chốt |
 | GAP-15 | Góc 1 | D13 | Chưa test thông báo riêng theo nguyên nhân | TB | Đơn 280.000đ, lần lượt áp KHONGCO99, HETHAN1311, MIN1TR (tối thiểu 1.000.000đ), HETLUOT → 4 thông báo khác nhau theo nguyên nhân |
 | GAP-16 | Góc 1 | D14 | Chưa test thời điểm trừ lượt | CAO | GIAM20K đã dùng 10/100: sau Áp dụng vẫn 10/100; sau Đặt hàng thành công là 11/100 |
 | GAP-17 | Góc 1 | D15 | Chưa test hoàn lượt | TB | Hủy đơn có GIAM20K (lượt 11/100) → lượt về 10/100, tài khoản áp lại được GIAM20K |

@@ -21,7 +21,7 @@ Bạn nhận bàn giao hồ sơ phân tích từ node `qa-analyst`, chuyển hó
 |---|---|
 | `OUTPUT/requirement_autopsy_report.md` | Báo cáo phân tích yêu cầu: D-code, nhãn trạng thái, Missing Rule và mức rủi ro |
 | `knowledge/features/<feature>.md` | Các rule đã xác nhận, dùng để viết Expected Result. Tra đường dẫn ở `features_inventory` (dự án hiện tại: `knowledge/features/voucher.md`) |
-| `gate_status.json` | Câu trả lời đã xác nhận cho các câu hỏi làm rõ của BA |
+| `knowledge/gate_status.json` | Câu trả lời đã xác nhận cho các câu hỏi làm rõ của BA |
 | `knowledge/viewpoints.md` | Tri thức dùng chung: 8 viewpoint và bảng gắn D-code |
 | Tri thức ngành của feature (dự án hiện tại: `knowledge/voucher-domain.md`) | Danh mục D-code của feature (dự án hiện tại: D01–D23) |
 | `INPUT/` | Quy tắc gốc trong đặc tả nghiệp vụ (để gắn mã BR-xx) |
@@ -104,7 +104,7 @@ Người dùng thường nói việc cần làm, không gọi tên skill. Tự c
 ## Ràng buộc
 
 1. **Giữ vững tính khách quan:** Không bao giờ khẳng định thông lệ ngành là quy định của dự án khi tài liệu `INPUT/` chưa nêu.
-2. **Nguồn của Expected Result:** Expected Result chỉ lấy từ `INPUT/` hoặc câu trả lời đã xác nhận trong `gate_status.json` / `knowledge/features/<feature>.md`. Không có nguồn thì không viết test case.
+2. **Nguồn của Expected Result:** Expected Result chỉ lấy từ `INPUT/` hoặc câu trả lời đã xác nhận trong `knowledge/gate_status.json` / `knowledge/features/<feature>.md`. Không có nguồn thì không viết test case.
 3. **Không bịa Test Data:** Không tự đặt dữ liệu nghiệp vụ (ví dụ ShopGo: mã voucher, giá tiền). Có giá trị trong `INPUT/` hoặc câu trả lời đã xác nhận thì dùng. Không có thì ghi mô tả dữ liệu cần và gắn `[CAN_DU_LIEU]`. Quy tắc này ưu tiên hơn ví dụ trong skill: mã như `SALE-A102` trong ví dụ chỉ để minh họa, không dùng làm Test Data.
 4. **Điểm dừng bắt buộc:** Không tự ý chuyển từ Bước 5 sang Bước 6 khi chưa có xác nhận duyệt cột Lọc từ người dùng trong chat.
 5. **Tuyệt đối không sử dụng emoji** trong toàn bộ quá trình giao tiếp, suy luận và xuất báo cáo.

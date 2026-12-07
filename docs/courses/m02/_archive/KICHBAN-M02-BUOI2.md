@@ -21,7 +21,7 @@ Dành cho trainer. Buổi này dạy mục 1–2 của phần còn lại Module 
 | Kiểm | Lệnh / chỗ xem | Phải thấy |
 |---|---|---|
 | Bản tách buổi trước còn nguyên | `node tools/check-m02.js` | `Kết quả: 12/12 PASS` |
-| Cổng chặn Pha 1 | `gate_status.json` | `resolved_count: 28`, `gate_passed: true` |
+| Cổng chặn Pha 1 | `knowledge/gate_status.json` | `resolved_count: 28`, `gate_passed: true` |
 | Báo cáo Pha 2 | `OUTPUT/requirement_autopsy_report.md` | Có Phần A (24 mục, 0 `RO`), Phần B (28 Q-ID có cột Câu trả lời đã xác nhận) |
 | Đáp án của trainer | `docs/courses/m02/thuc-hanh/dap-an-mau-02/OUTPUT/viewpoints.md`, `test_ideas.md` | Mở sẵn tab, không chiếu trước khi lab xong |
 
@@ -208,7 +208,7 @@ Bẫy phụ nếu còn giờ: Q-D12-01 giảm cố định vượt tiền hàng 
 | Mục | Nội dung |
 |---|---|
 | Đề bài | Hoàn thiện Pha 3 cho agent `qa-analyst` theo chuẩn AGENTS.md + SKILL.md, chạy agent cho Function D đến hết Coverage Review, có điểm dừng người lọc |
-| Đầu vào | `INPUT/`, `OUTPUT/requirement_autopsy_report.md`, `gate_status.json` (28/28), `qa-analyst/` sau buổi 1, `OUTPUT/lab4_test_suite.md`, `viewpoints.md` và `test_ideas.md` từ Lab 2–3 |
+| Đầu vào | `INPUT/`, `OUTPUT/requirement_autopsy_report.md`, `knowledge/gate_status.json` (28/28), `qa-analyst/` sau buổi 1, `OUTPUT/lab4_test_suite.md`, `viewpoints.md` và `test_ideas.md` từ Lab 2–3 |
 | Đầu ra | 1. `qa-analyst/`: 4 skill Pha 3 + `knowledge/test-viewpoints.md` + `_archive/prompt_qa_analyst_v2.md`<br>2. `OUTPUT/`: `viewpoints.md`, `test_ideas.md` (DA_DUYET, có tên người lọc), `test_cases.md`, `test_cases.csv`, `coverage_review.md`<br>3. Ghi chú ≤ 1 trang: các nhãn lọc đã sửa so với đề xuất AI và lý do; câu hỏi bổ sung cho BA về cơ sở tính giảm % |
 
 | Tiêu chí chấm | Điểm |

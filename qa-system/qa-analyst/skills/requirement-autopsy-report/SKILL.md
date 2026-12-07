@@ -12,7 +12,7 @@ Chỉ làm khi `node qa-system/tools/gate.js check` trả về exit 0. Exit 1 th
 ## Cách làm
 
 1. Phần A: với từng D-code trong danh mục tri thức ngành của feature đang test (dự án hiện tại: D01 đến D23 trong `knowledge/voucher-domain.md`), đối chiếu `INPUT/`, gán nhãn trạng thái theo AGENTS.md. Thêm các mã X nếu có.
-2. Phần B: mỗi dòng không phải `RO` dùng skill `missing-rule-classification`. Câu trả lời lấy từ `gate_status.json`. Expected Result chỉ viết từ câu trả lời đã xác nhận.
+2. Phần B: mỗi dòng không phải `RO` dùng skill `missing-rule-classification`. Câu trả lời lấy từ `knowledge/gate_status.json`. Expected Result chỉ viết từ câu trả lời đã xác nhận.
 3. Phần C: dùng skill `fact-self-check`.
 4. Phần D: đếm từ Phần A và Phần B.
 

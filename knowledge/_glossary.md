@@ -13,8 +13,8 @@ Dự án: `<điền>` · Cập nhật: `<điền>`
 
 | Thuật ngữ | Tiếng Anh tương đương | Định nghĩa chính xác | Ranh giới / Lưu ý |
 |---|---|---|---|
-| Khách vãng lai | Guest | Xem sản phẩm, thêm vào giỏ; phải đăng nhập khi thanh toán | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `gate_status.json` Q-D07-01 |
-| Khách hàng | Customer | Đã đăng ký; có hồ sơ, sổ địa chỉ, Ví ShopGo, lịch sử đơn; được áp dụng mã giảm giá | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `gate_status.json` Q-D07-01 |
+| Khách vãng lai | Guest | Xem sản phẩm, thêm vào giỏ; phải đăng nhập khi thanh toán | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `knowledge/gate_status.json` Q-D07-01 |
+| Khách hàng | Customer | Đã đăng ký; có hồ sơ, sổ địa chỉ, Ví ShopGo, lịch sử đơn; được áp dụng mã giảm giá | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3; `knowledge/gate_status.json` Q-D07-01 |
 | Nhân viên CSKH / Admin | Customer Support / Admin | Quản lý đơn, mã giảm giá, sản phẩm (back-office) | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 3, 8 |
 
 ---
@@ -47,5 +47,5 @@ Dự án: `<điền>` · Cập nhật: `<điền>`
 
 | Thuật ngữ | Tiếng Anh tương đương | Định nghĩa & Công thức | Đơn vị / Định dạng |
 |---|---|---|---|
-| Giá trị đơn tối thiểu | Min order value | Giá trị đơn hàng tối thiểu quy định để mã có hiệu lực | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 6; `INPUT/Spec Function D.md` mục 1; `gate_status.json` Q-D03-01, Q-D03-02 |
-| Trần giảm tối đa | Max discount cap | Mức giảm tối đa áp dụng cho mã % | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 6; `gate_status.json` Q-D02-01 |
+| Giá trị đơn tối thiểu | Min order value | Giá trị đơn hàng tối thiểu quy định để mã có hiệu lực | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 6; `INPUT/Spec Function D.md` mục 1; `knowledge/gate_status.json` Q-D03-01, Q-D03-02 |
+| Trần giảm tối đa | Max discount cap | Mức giảm tối đa áp dụng cho mã % | Nguồn: `INPUT/Hệ thống Thương mại điện tử “ShopGo”.md` mục 6; `knowledge/gate_status.json` Q-D02-01 |

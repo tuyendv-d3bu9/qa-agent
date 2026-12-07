@@ -67,6 +67,19 @@
         "screenshot-analysis"
       ],
       "role": "Tự mở website bằng Playwright MCP, chụp ảnh màn hình các trạng thái và phân tích lỗi giao diện (UI), accessibility, UX bằng AI Vision"
+    },
+    "qa_test_data": {
+      "path": "qa-system/qa-test-data/AGENTS.md",
+      "skills_path": "qa-system/qa-test-data/skills/",
+      "skills": [
+        "data-class-analysis",
+        "realistic-dataset",
+        "boundary-negative-dataset",
+        "data-validation",
+        "structured-export",
+        "data-traceability"
+      ],
+      "role": "Sinh dữ liệu test, kiểm, xuất CSV SQL JSON, truy vết"
     }
   },
   "du_kien": {
@@ -132,11 +145,6 @@
       "ids_assign_command": "npm run ids -- <slug> --assign <file>"
     },
     "specialized_agents": {
-      "qa_test_data": {
-        "path": "qa-system/qa-test-data/AGENT.md",
-        "skills_path": "qa-system/qa-test-data/skills/",
-        "role": "09->12: Sinh data class, dataset thực tế, boundary dataset, traceability"
-      },
       "qa_reporter": {
         "path": "qa-system/qa-reporter/AGENT.md",
         "skills_path": "qa-system/qa-reporter/skills/",

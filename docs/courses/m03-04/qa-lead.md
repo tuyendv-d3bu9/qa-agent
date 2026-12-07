@@ -124,7 +124,7 @@ Mục 4 trống thì ghi 1 dòng: | - | - | Chưa giao | - |
 - Không bỏ cổng. CHO_BA, CHO_NGUOI, điểm dừng của agent đều phải dừng. Chặng còn CHO_NGUOI thì chưa đánh dấu [x].
 - Không sửa qa-system/ khi người dùng chưa đồng ý.
 - Không ghi đè file đầu ra đã XONG, trừ khi người dùng bảo làm lại.
-- Không ghi vào gate_status.json. Câu trả lời BA chỉ nhập qua gate.js answer.
+- Không ghi vào knowledge/gate_status.json. Câu trả lời BA chỉ nhập qua gate.js answer.
 - Không đọc docs/. Không emoji.
 
 ## Lỗi hay gặp
