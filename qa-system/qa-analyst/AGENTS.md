@@ -74,6 +74,7 @@ Sau khi hoàn tất Pha 2, `qa-analyst` hoàn thành nhiệm vụ và bàn giao 
 |---|---|---|
 | `OUTPUT/requirement_autopsy_report.md` | qa-test-design | Báo cáo mổ xẻ yêu cầu: D-code, nhãn trạng thái, missing rule và rủi ro |
 | `knowledge/features/<feature>.md` | qa-test-design | Tập hợp quy tắc đã xác nhận của feature đang test để viết Expected Results |
+| `knowledge/_data_spec.json` | qa-test-data | Spec cấu trúc trường dữ liệu, kiểu, enum, min/max, pattern, hằng số và ràng buộc liên-field (gắn `source: "qa-analyst"`) |
 | `knowledge/gate_status.json` | qa-test-design | Câu trả lời chính thức của BA cho các câu hỏi làm rõ |
 
 `<feature>` tra `knowledge/_system_map.json` mục `features_inventory` (dự án hiện tại: voucher -> `knowledge/features/voucher.md`).
@@ -91,7 +92,7 @@ Báo cáo kết quả phải được xuất ra thư mục `OUTPUT/` theo từng
 | Pha 2 | `skills/missing-rule-classification/SKILL.md` | Xếp mỗi điểm có trạng thái MO_HO, KHONG_DE_CAP hoặc MAU_THUAN vào 1 trong 5 nhóm Missing Rule và gán mức rủi ro CAO, TB, THAP. Dùng ở Pha 2. |
 | Pha 2 | `skills/requirement-autopsy-report/SKILL.md` | Viết báo cáo Requirement Autopsy 4 phần A–D ra OUTPUT/requirement_autopsy_report.md. Chỉ dùng ở Pha 2, sau khi node qa-system/tools/gate.js check trả về exit 0. |
 | Pha 2 | `skills/fact-self-check/SKILL.md` | Tự kiểm báo cáo Pha 2 theo 10 tiêu chí FACT, ghi DAT hoặc KHONG_DAT kèm dẫn chứng. Dùng ở Pha 2, trước khi xuất báo cáo. |
-| Pha 2 | `skills/project-knowledge/SKILL.md` | Gom rule đã xác nhận của dự án từ INPUT/ và knowledge/gate_status.json thành knowledge/features/<feature>.md. Dùng cuối Pha 2, sau requirement-autopsy-report. |
+| Pha 2 | `skills/project-knowledge/SKILL.md` | Gom rule đã xác nhận của dự án từ INPUT/ và knowledge/gate_status.json thành knowledge/features/<feature>.md và cập nhật spec dữ liệu vào knowledge/_data_spec.json. Dùng cuối Pha 2, sau requirement-autopsy-report. |
 | Đứng riêng | `skills/sut-profile/SKILL.md` | Khảo sát môi trường từ INPUT/moi-truong.md bằng Playwright MCP, xuất knowledge/_sut.json và OUTPUT/sut_profile.md để người duyệt. Chạy độc lập, không nằm trong Pha 1, cổng gate, Pha 2. |
 
 Tri thức dùng chung:

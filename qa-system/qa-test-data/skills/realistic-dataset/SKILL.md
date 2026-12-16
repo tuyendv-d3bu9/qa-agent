@@ -14,8 +14,9 @@ Sinh bộ dữ liệu giống thật để test luồng bình thường. Dữ li
 | | File | Lấy gì |
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp VALID của từng field |
+| Đầu vào | knowledge/_data_spec.json | Cấu hình field, variants, constraints để dùng `spec:` |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset thực tế bắt buộc có", mục "Thế nào là sát nghiệp vụ" |
-| Đầu vào | OUTPUT/test_cases.md | Các ô [CAN_DU_LIEU] mô tả dữ liệu cần có |
+| Đầu vào | OUTPUT/test_cases.json, OUTPUT/test_design_index.json | Tra cứu nhanh `needs_data_ids`, vùng rủi ro `P1`, Top 3 Viewpoint, kỹ thuật DT/ST |
 | Đầu ra | OUTPUT/test_data/dataset.md | Bảng dữ liệu, từ 20 bản ghi trở lên |
 
 ## Thế nào là sát nghiệp vụ
@@ -39,8 +40,9 @@ Mức cụ thể của dự án đang test nằm ở mục "Thế nào là sát 
 5. Mỗi giá trị của field Danh sách có ít nhất 1 bản ghi.
 6. Làm đủ mục "Dataset thực tế bắt buộc có" trong knowledge/test-data-conventions.md.
 7. Mọi giá trị nằm trong khoảng hợp lệ ở cột Rule của data_class.md.
-8. Đọc các ô [CAN_DU_LIEU] trong test_cases.md. Mỗi điều kiện về dữ liệu có ít nhất 1 bản ghi hợp.
-9. Số tiền viết có dấu chấm phân cách nghìn: 200.000. Ô không có giá trị để trống.
+8. Đọc `needs_data_ids` trong `OUTPUT/test_cases.json` (hoặc dùng `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`) và vùng `P1` trong `OUTPUT/test_design_index.json`. Mỗi điều kiện về dữ liệu có ít nhất 1 bản ghi hợp, ưu tiên nhiều biến thể cho vùng `P1`.
+9. Dùng `node qa-system/qa-test-data/tools/data-gen.js` (kết hợp `spec:` và `gen:`) để sinh dữ liệu nền, sau đó rà soát và bổ sung tình huống nghiệp vụ đặc thù vào `OUTPUT/test_data/dataset.md`.
+10. Số tiền viết có dấu chấm phân cách nghìn: 200.000. Ô không có giá trị để trống.
 
 ## Khuôn đầu ra
 

@@ -1,0 +1,1194 @@
+{
+  "schema_version": "1.0.0",
+  "source_file": "OUTPUT/test_cases.md",
+  "generated_at": "2026-12-07T14:01:57.900Z",
+  "meta": {
+    "total": 33,
+    "needs_data_count": 33,
+    "pending_ideas_count": 15
+  },
+  "needs_data_ids": [
+    "VOUCHER-001",
+    "VOUCHER-002",
+    "VOUCHER-003",
+    "VOUCHER-004",
+    "VOUCHER-005",
+    "VOUCHER-006",
+    "VOUCHER-007",
+    "VOUCHER-008",
+    "VOUCHER-009",
+    "VOUCHER-010",
+    "VOUCHER-011",
+    "VOUCHER-012",
+    "VOUCHER-013",
+    "VOUCHER-014",
+    "VOUCHER-015",
+    "VOUCHER-016",
+    "VOUCHER-017",
+    "VOUCHER-018",
+    "VOUCHER-019",
+    "VOUCHER-020",
+    "VOUCHER-021",
+    "VOUCHER-022",
+    "VOUCHER-023",
+    "VOUCHER-024",
+    "VOUCHER-025",
+    "VOUCHER-026",
+    "VOUCHER-027",
+    "VOUCHER-028",
+    "VOUCHER-029",
+    "VOUCHER-030",
+    "VOUCHER-031",
+    "VOUCHER-032",
+    "VOUCHER-033"
+  ],
+  "by_priority": {
+    "CRITICAL": [
+      "VOUCHER-001",
+      "VOUCHER-004",
+      "VOUCHER-015",
+      "VOUCHER-016",
+      "VOUCHER-018",
+      "VOUCHER-031"
+    ],
+    "HIGH": [
+      "VOUCHER-003",
+      "VOUCHER-007",
+      "VOUCHER-009",
+      "VOUCHER-010",
+      "VOUCHER-011",
+      "VOUCHER-012",
+      "VOUCHER-013",
+      "VOUCHER-014",
+      "VOUCHER-017",
+      "VOUCHER-023",
+      "VOUCHER-024",
+      "VOUCHER-025",
+      "VOUCHER-026",
+      "VOUCHER-027",
+      "VOUCHER-028",
+      "VOUCHER-029",
+      "VOUCHER-030"
+    ],
+    "MEDIUM": [
+      "VOUCHER-002",
+      "VOUCHER-005",
+      "VOUCHER-006",
+      "VOUCHER-008",
+      "VOUCHER-019"
+    ],
+    "LOW": [
+      "VOUCHER-020",
+      "VOUCHER-021",
+      "VOUCHER-022",
+      "VOUCHER-032",
+      "VOUCHER-033"
+    ]
+  },
+  "by_tag": {
+    "@checkout": [
+      "VOUCHER-001",
+      "VOUCHER-002",
+      "VOUCHER-003",
+      "VOUCHER-004",
+      "VOUCHER-005",
+      "VOUCHER-006",
+      "VOUCHER-007",
+      "VOUCHER-008",
+      "VOUCHER-009",
+      "VOUCHER-010",
+      "VOUCHER-011",
+      "VOUCHER-012",
+      "VOUCHER-013",
+      "VOUCHER-014",
+      "VOUCHER-015",
+      "VOUCHER-016",
+      "VOUCHER-017",
+      "VOUCHER-018",
+      "VOUCHER-019",
+      "VOUCHER-020",
+      "VOUCHER-021",
+      "VOUCHER-022",
+      "VOUCHER-023",
+      "VOUCHER-024",
+      "VOUCHER-025",
+      "VOUCHER-026",
+      "VOUCHER-027",
+      "VOUCHER-028",
+      "VOUCHER-029",
+      "VOUCHER-030",
+      "VOUCHER-031",
+      "VOUCHER-032",
+      "VOUCHER-033"
+    ],
+    "@voucher": [
+      "VOUCHER-001",
+      "VOUCHER-002",
+      "VOUCHER-003",
+      "VOUCHER-004",
+      "VOUCHER-005",
+      "VOUCHER-006",
+      "VOUCHER-007",
+      "VOUCHER-008",
+      "VOUCHER-009",
+      "VOUCHER-010",
+      "VOUCHER-011",
+      "VOUCHER-012",
+      "VOUCHER-013",
+      "VOUCHER-014",
+      "VOUCHER-015",
+      "VOUCHER-016",
+      "VOUCHER-017",
+      "VOUCHER-018",
+      "VOUCHER-019",
+      "VOUCHER-020",
+      "VOUCHER-021",
+      "VOUCHER-022",
+      "VOUCHER-023",
+      "VOUCHER-024",
+      "VOUCHER-025",
+      "VOUCHER-026",
+      "VOUCHER-027",
+      "VOUCHER-028",
+      "VOUCHER-029",
+      "VOUCHER-030",
+      "VOUCHER-031",
+      "VOUCHER-032",
+      "VOUCHER-033"
+    ],
+    "@happy": [
+      "VOUCHER-001"
+    ],
+    "@negative": [
+      "VOUCHER-002",
+      "VOUCHER-003",
+      "VOUCHER-004",
+      "VOUCHER-005",
+      "VOUCHER-006",
+      "VOUCHER-007",
+      "VOUCHER-008"
+    ],
+    "@boundary": [
+      "VOUCHER-009",
+      "VOUCHER-010",
+      "VOUCHER-011",
+      "VOUCHER-012",
+      "VOUCHER-013",
+      "VOUCHER-014",
+      "VOUCHER-015",
+      "VOUCHER-016"
+    ],
+    "@security": [
+      "VOUCHER-017"
+    ],
+    "@ux": [
+      "VOUCHER-018",
+      "VOUCHER-019"
+    ],
+    "@performance": [
+      "VOUCHER-020",
+      "VOUCHER-021"
+    ],
+    "@a11y": [
+      "VOUCHER-022"
+    ],
+    "@integration": [
+      "VOUCHER-023",
+      "VOUCHER-024",
+      "VOUCHER-025",
+      "VOUCHER-026",
+      "VOUCHER-027",
+      "VOUCHER-028",
+      "VOUCHER-029",
+      "VOUCHER-030",
+      "VOUCHER-031",
+      "VOUCHER-032",
+      "VOUCHER-033"
+    ]
+  },
+  "by_id": {
+    "VOUCHER-001": {
+      "id": "VOUCHER-001",
+      "title": "Verify mã cố định hợp lệ áp thành công và tổng tiền mới đúng",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm phí ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định, còn hạn, còn lượt, giá trị mã nhỏ hơn tạm tính, giá trị tối thiểu nhỏ hơn hoặc bằng tổng đơn gồm ship",
+      "needs_data": true,
+      "expected_result": "Mã được áp, không hiện thông báo lỗi. Số tiền được giảm bằng giá trị mã. Tổng tiền mới bằng tổng đơn gồm phí ship trừ số tiền được giảm (Q-D20-01)",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@happy"
+      ],
+      "sources": [
+        "TI-01",
+        "D20",
+        "BR-01",
+        "BR-04",
+        "BR-05",
+        "Q-D20-01"
+      ]
+    },
+    "VOUCHER-002": {
+      "id": "VOUCHER-002",
+      "title": "Validate mã không tồn tại bị từ chối với thông báo đúng nguyên nhân",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Chuỗi mã không có trong hệ thống",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Mã không tồn tại\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "MEDIUM",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-04",
+        "D13",
+        "BR-05",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-003": {
+      "id": "VOUCHER-003",
+      "title": "Validate mã đã hết tổng lượt dùng toàn hệ thống bị từ chối",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã còn hạn, đã dùng hết tổng lượt toàn hệ thống",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Hết lượt dùng\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-05",
+        "D05",
+        "D13",
+        "Q-D05-01",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-004": {
+      "id": "VOUCHER-004",
+      "title": "Verify mã B hợp lệ tự động ghi đè mã A đang áp",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU], tổng đơn đạt tối thiểu của cả 2 mã. Đang ở trang Thanh toán, đã áp mã A",
+      "steps": [
+        "1. Xóa nội dung ô \"Mã giảm giá\"",
+        "2. Nhập mã B theo Test Data",
+        "3. Bấm Áp dụng",
+        "4. Xem mã đang áp, số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] 2 mã giảm cố định hợp lệ A và B có giá trị khác nhau, cùng nhỏ hơn tạm tính",
+      "needs_data": true,
+      "expected_result": "Mã B thay thế mã A, đơn chỉ còn 1 mã là B. Số tiền được giảm bằng giá trị mã B, tổng tiền mới bằng tổng đơn gồm ship trừ giá trị mã B",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-06",
+        "D09",
+        "Q-D09-01",
+        "Q-D09-02"
+      ]
+    },
+    "VOUCHER-005": {
+      "id": "VOUCHER-005",
+      "title": "Verify mã nhập chữ thường được chuyển in hoa và áp thành công",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data dạng chữ thường vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem mã hiển thị và số tiền được giảm"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ còn hạn, còn lượt, viết dạng chữ thường hoặc lẫn hoa/thường",
+      "needs_data": true,
+      "expected_result": "Mã được chuyển thành chữ in hoa và áp thành công, hiển thị số tiền được giảm và tổng tiền mới, không hiện thông báo lỗi",
+      "priority": "MEDIUM",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-07",
+        "D10",
+        "Q-D10-01"
+      ]
+    },
+    "VOUCHER-006": {
+      "id": "VOUCHER-006",
+      "title": "Verify mã có khoảng trắng đầu cuối được cắt và áp thành công",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data kèm khoảng trắng ở đầu và cuối vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem mã hiển thị và số tiền được giảm"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ còn hạn, còn lượt; thêm khoảng trắng ở đầu và cuối chuỗi",
+      "needs_data": true,
+      "expected_result": "Khoảng trắng thừa bị cắt, mã được áp thành công, hiển thị số tiền được giảm và tổng tiền mới, không hiện thông báo lỗi",
+      "priority": "MEDIUM",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-08",
+        "D10",
+        "Q-D10-02"
+      ]
+    },
+    "VOUCHER-007": {
+      "id": "VOUCHER-007",
+      "title": "Validate mã % bị từ chối khi tổng đơn gồm ship dưới tối thiểu",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship nhỏ hơn giá trị tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm % còn hạn, còn lượt, giá trị tối thiểu lớn hơn tổng đơn gồm ship",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Chưa đủ đơn tối thiểu\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-11",
+        "D03",
+        "D13",
+        "BR-01",
+        "BR-02",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-008": {
+      "id": "VOUCHER-008",
+      "title": "Validate áp mã thất bại không hiển thị tiền giảm và tổng tiền mới",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã. Ghi lại tổng tiền trước khi áp",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Chuỗi mã không có trong hệ thống",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Mã không tồn tại\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới. Tổng tiền giữ nguyên như trước khi áp",
+      "priority": "MEDIUM",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@negative"
+      ],
+      "sources": [
+        "TI-12",
+        "D13",
+        "BR-04",
+        "BR-05",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-009": {
+      "id": "VOUCHER-009",
+      "title": "Verify mã áp được khi tổng đơn gồm ship đúng bằng tối thiểu",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đúng bằng giá trị tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định còn hạn, còn lượt, giá trị nhỏ hơn tạm tính, giá trị tối thiểu bằng tổng đơn gồm ship",
+      "needs_data": true,
+      "expected_result": "Mã được áp (đạt tối thiểu là lớn hơn hoặc bằng). Số tiền được giảm bằng giá trị mã, tổng tiền mới bằng tổng đơn gồm ship trừ giá trị mã",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-14",
+        "D03",
+        "BR-02",
+        "Q-D03-02"
+      ]
+    },
+    "VOUCHER-010": {
+      "id": "VOUCHER-010",
+      "title": "Validate mã bị từ chối khi tổng đơn thấp hơn tối thiểu 1đ",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship thấp hơn giá trị tối thiểu của mã đúng 1đ",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định còn hạn, còn lượt, giá trị tối thiểu bằng tổng đơn gồm ship cộng 1đ",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Chưa đủ đơn tối thiểu\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-15",
+        "D03",
+        "D13",
+        "BR-02",
+        "Q-D03-02",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-011": {
+      "id": "VOUCHER-011",
+      "title": "Verify tối thiểu so trên tổng gồm ship khi tạm tính chưa đạt",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tạm tính dưới tối thiểu nhưng tạm tính cộng phí ship đạt tối thiểu",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định còn hạn, còn lượt, giá trị nhỏ hơn tạm tính; giỏ và phí ship sao cho tạm tính < tối thiểu <= tạm tính + ship",
+      "needs_data": true,
+      "expected_result": "Mã được áp. Số tiền được giảm bằng giá trị mã, tổng tiền mới bằng tổng đơn gồm ship trừ giá trị mã",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-16",
+        "D03",
+        "Q-D03-01"
+      ]
+    },
+    "VOUCHER-012": {
+      "id": "VOUCHER-012",
+      "title": "Verify mã áp được lúc 23:59:59 ngày hết hạn theo GMT+7",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu. Thời điểm thử là 23:59:59 ngày hết hạn của mã theo GMT+7",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã còn lượt, có ngày hết hạn xác định trùng ngày thử",
+      "needs_data": true,
+      "expected_result": "Mã được áp thành công, hiển thị số tiền được giảm và tổng tiền mới, không hiện thông báo lỗi",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-17",
+        "D04",
+        "BR-03",
+        "Q-D04-01"
+      ]
+    },
+    "VOUCHER-013": {
+      "id": "VOUCHER-013",
+      "title": "Validate mã bị từ chối lúc 00:00:00 ngày sau hạn theo GMT+7",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu. Thời điểm thử là 00:00:00 ngày kế tiếp sau ngày hết hạn theo GMT+7",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã còn lượt, có ngày hết hạn là ngày liền trước ngày thử",
+      "needs_data": true,
+      "expected_result": "Mã không được áp. Hiển thị thông báo lỗi theo nguyên nhân \"Hết hạn\" ngay dưới ô \"Mã giảm giá\" (Q-D13-02). Nội dung chữ chính xác của thông báo chưa được xác nhận (Q-D13-01 chỉ xác nhận tách theo nguyên nhân). Không hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-18",
+        "D04",
+        "D13",
+        "BR-03",
+        "BR-05",
+        "Q-D04-01",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-014": {
+      "id": "VOUCHER-014",
+      "title": "Verify hạn mã kiểm theo GMT+7 khi máy khách khác múi giờ",
+      "precondition": "Đã đăng nhập. Máy khách đặt múi giờ khác GMT+7, giờ máy đã sang ngày sau nhưng theo GMT+7 vẫn trong ngày hết hạn. Giỏ có sản phẩm theo [CAN_DU_LIEU], tổng đơn gồm ship đạt tối thiểu. Đang ở trang Thanh toán, chưa áp mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã còn lượt, ngày hết hạn là ngày hiện tại theo GMT+7; múi giờ máy khách cụ thể",
+      "needs_data": true,
+      "expected_result": "Mã được áp thành công vì hạn mã kiểm theo GMT+7, không theo giờ máy khách. Hiển thị số tiền được giảm và tổng tiền mới",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-19",
+        "D04",
+        "Q-D04-02",
+        "Q-X01-02"
+      ]
+    },
+    "VOUCHER-015": {
+      "id": "VOUCHER-015",
+      "title": "Verify tiền giảm của mã % bằng đúng trần khi vượt trần",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm % có trần cấu hình; giỏ sao cho tỷ lệ % nhân với tạm tính đã lớn hơn trần (để kết quả không phụ thuộc cơ sở tính % còn mở ở M04)",
+      "needs_data": true,
+      "expected_result": "Số tiền được giảm bằng đúng trần giảm tối đa của mã. Tổng tiền mới bằng tổng đơn gồm ship trừ trần",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-20",
+        "D02",
+        "Q-D02-01",
+        "Q-D20-01"
+      ]
+    },
+    "VOUCHER-016": {
+      "id": "VOUCHER-016",
+      "title": "Verify mã cố định bằng tạm tính đưa tiền hàng về 0đ",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định còn hạn, còn lượt, giá trị đúng bằng tạm tính, giá trị tối thiểu không vượt tổng đơn gồm ship",
+      "needs_data": true,
+      "expected_result": "Mã được áp. Số tiền được giảm bằng tạm tính, tiền hàng sau giảm 0đ. Tổng tiền mới bằng phí ship, không âm",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@boundary"
+      ],
+      "sources": [
+        "TI-24",
+        "D12",
+        "D20",
+        "Q-D12-01",
+        "Q-D20-01"
+      ]
+    },
+    "VOUCHER-017": {
+      "id": "VOUCHER-017",
+      "title": "Validate tài khoản đã dùng mã X không áp lại được ở đơn mới",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã. Tài khoản đã đặt hàng thành công với mã X ở đơn trước, đơn đó không bị hủy",
+      "steps": [
+        "1. Nhập mã X vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem khu vực dưới ô \"Mã giảm giá\""
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã X còn hạn, còn tổng lượt, đã được tài khoản này dùng 1 lần",
+      "needs_data": true,
+      "expected_result": "Mã X không được áp, không hiển thị số tiền được giảm. Nội dung thông báo cho trường hợp đã dùng mã chưa được xác nhận (Q-D13-01 không liệt kê nguyên nhân này)",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@security"
+      ],
+      "sources": [
+        "TI-25",
+        "D06",
+        "Q-D06-01",
+        "Q-D13-01"
+      ]
+    },
+    "VOUCHER-018": {
+      "id": "VOUCHER-018",
+      "title": "Verify gỡ mã đã áp đưa tổng tiền về giá trị ban đầu",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, ghi lại tổng tiền ban đầu, sau đó đã áp mã hợp lệ",
+      "steps": [
+        "1. Bấm nút hoặc biểu tượng gỡ mã",
+        "2. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ đang áp trên đơn",
+      "needs_data": true,
+      "expected_result": "Mã bị gỡ, không còn hiển thị số tiền được giảm. Tổng tiền trở về đúng giá trị ban đầu trước khi áp mã",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@ux"
+      ],
+      "sources": [
+        "TI-29",
+        "D17",
+        "Q-D17-01"
+      ]
+    },
+    "VOUCHER-019": {
+      "id": "VOUCHER-019",
+      "title": "Verify thông báo lỗi tách theo từng nguyên nhân dưới ô nhập mã",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship nhỏ hơn tối thiểu của mã chưa đủ đơn và đạt tối thiểu của các mã còn lại",
+      "steps": [
+        "1. Nhập mã hết hạn vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Thay nội dung ô bằng mã chưa đủ đơn tối thiểu",
+        "4. Bấm Áp dụng",
+        "5. Thay nội dung ô bằng mã hết lượt",
+        "6. Bấm Áp dụng",
+        "7. Thay nội dung ô bằng mã không tồn tại",
+        "8. Bấm Áp dụng"
+      ],
+      "test_data": "[CAN_DU_LIEU] 1 mã hết hạn, 1 mã có tối thiểu lớn hơn tổng đơn gồm ship, 1 mã hết tổng lượt, 1 chuỗi mã không tồn tại",
+      "needs_data": true,
+      "expected_result": "Mỗi lần hiển thị thông báo riêng theo đúng nguyên nhân (Hết hạn, Chưa đủ đơn tối thiểu, Hết lượt dùng, Mã không tồn tại) ngay dưới ô \"Mã giảm giá\". Nội dung chữ chính xác chưa được xác nhận (Q-D13-01, Q-D13-02)",
+      "priority": "MEDIUM",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@ux"
+      ],
+      "sources": [
+        "TI-31",
+        "D13",
+        "Q-D13-01",
+        "Q-D13-02"
+      ]
+    },
+    "VOUCHER-020": {
+      "id": "VOUCHER-020",
+      "title": "Verify hiển thị loading và vô hiệu hóa nút Áp dụng khi chờ API",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Quan sát nút Áp dụng trong lúc chờ phản hồi"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ bất kỳ; môi trường có thể làm chậm phản hồi API",
+      "needs_data": true,
+      "expected_result": "Hiển thị spinner/loading và nút Áp dụng bị vô hiệu hóa cho đến khi API phản hồi; sau phản hồi hiển thị kết quả áp mã",
+      "priority": "LOW",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@performance"
+      ],
+      "sources": [
+        "TI-32",
+        "D22",
+        "Q-D22-01"
+      ]
+    },
+    "VOUCHER-021": {
+      "id": "VOUCHER-021",
+      "title": "Validate bấm Áp dụng nhiều lần khi chờ API không có tác dụng",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Bấm Áp dụng thêm 2 lần liên tiếp khi đang chờ phản hồi",
+        "4. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định hợp lệ, giá trị nhỏ hơn tạm tính; môi trường có thể làm chậm phản hồi API",
+      "needs_data": true,
+      "expected_result": "Các lần bấm sau không có tác dụng do nút đang bị vô hiệu hóa. Kết quả chỉ có 1 lần áp: số tiền được giảm bằng giá trị mã, tổng tiền mới bằng tổng đơn gồm ship trừ giá trị mã",
+      "priority": "LOW",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@performance"
+      ],
+      "sources": [
+        "TI-33",
+        "D22",
+        "Q-D22-01"
+      ]
+    },
+    "VOUCHER-022": {
+      "id": "VOUCHER-022",
+      "title": "Verify áp mã được chỉ bằng bàn phím",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhấn Tab tới ô \"Mã giảm giá\"",
+        "2. Gõ mã theo Test Data",
+        "3. Nhấn Tab tới nút Áp dụng",
+        "4. Nhấn Enter",
+        "5. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ còn hạn, còn lượt",
+      "needs_data": true,
+      "expected_result": "Mã được áp thành công, hiển thị số tiền được giảm và tổng tiền mới (BR-04)",
+      "priority": "LOW",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@a11y"
+      ],
+      "sources": [
+        "TI-34",
+        "VP-07",
+        "BR-04"
+      ]
+    },
+    "VOUCHER-023": {
+      "id": "VOUCHER-023",
+      "title": "Validate khách vãng lai chưa đăng nhập không áp được mã",
+      "precondition": "Chưa đăng nhập (khách vãng lai). Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán",
+      "steps": [
+        "1. Thử nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Thử bấm Áp dụng",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ còn hạn, còn lượt",
+      "needs_data": true,
+      "expected_result": "Không nhập và áp dụng được mã, không hiển thị số tiền được giảm. Cách chặn cụ thể trên giao diện chưa được xác nhận (Q-D07-01 chỉ xác nhận bắt buộc đăng nhập)",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-35",
+        "D07",
+        "Q-D07-01"
+      ]
+    },
+    "VOUCHER-024": {
+      "id": "VOUCHER-024",
+      "title": "Verify hủy đơn có mã thì lượt dùng mã được hoàn lại",
+      "precondition": "Đã đăng nhập. Đã đặt hàng thành công 1 đơn có áp mã theo Test Data. Đơn ở trạng thái hủy được",
+      "steps": [
+        "1. Hủy đơn đã đặt",
+        "2. Tạo giỏ mới theo [CAN_DU_LIEU] và vào trang Thanh toán",
+        "3. Nhập lại mã đó vào ô \"Mã giảm giá\"",
+        "4. Bấm Áp dụng"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giới hạn 1 lần/tài khoản, còn hạn",
+      "needs_data": true,
+      "expected_result": "Lượt dùng mã được tự động hoàn lại sau khi hủy đơn. Mã áp lại thành công ở đơn mới, hiển thị số tiền được giảm",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-37",
+        "D15",
+        "Q-D15-01",
+        "Q-D06-01"
+      ]
+    },
+    "VOUCHER-025": {
+      "id": "VOUCHER-025",
+      "title": "Verify thanh toán thẻ thất bại thì lượt mã được hoàn lại",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, đã áp mã hợp lệ, chọn thanh toán bằng thẻ",
+      "steps": [
+        "1. Bấm Đặt hàng",
+        "2. Thực hiện thanh toán thẻ bị thất bại",
+        "3. Quay lại trang Thanh toán",
+        "4. Nhập lại mã vào ô \"Mã giảm giá\"",
+        "5. Bấm Áp dụng"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giới hạn 1 lần/tài khoản, còn hạn; thẻ thử nghiệm cho kết quả thất bại",
+      "needs_data": true,
+      "expected_result": "Lượt dùng mã được hoàn lại. Mã áp lại thành công, hiển thị số tiền được giảm",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-38",
+        "D15",
+        "Q-D15-01",
+        "Q-D15-02"
+      ]
+    },
+    "VOUCHER-026": {
+      "id": "VOUCHER-026",
+      "title": "Verify thanh toán Ví ShopGo thất bại thì lượt mã được hoàn lại",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, đã áp mã hợp lệ, chọn Ví ShopGo",
+      "steps": [
+        "1. Bấm Đặt hàng",
+        "2. Thực hiện thanh toán Ví ShopGo bị thất bại",
+        "3. Quay lại trang Thanh toán",
+        "4. Nhập lại mã vào ô \"Mã giảm giá\"",
+        "5. Bấm Áp dụng"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giới hạn 1 lần/tài khoản, còn hạn; tài khoản ví cho kết quả thanh toán thất bại",
+      "needs_data": true,
+      "expected_result": "Lượt dùng mã được hoàn lại. Mã áp lại thành công, hiển thị số tiền được giảm",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-39",
+        "D15",
+        "Q-D15-02"
+      ]
+    },
+    "VOUCHER-027": {
+      "id": "VOUCHER-027",
+      "title": "Verify giảm số lượng làm đơn dưới tối thiểu thì mã tự hủy",
+      "precondition": "Đã đăng nhập. Đã áp mã hợp lệ, tổng đơn gồm ship vừa đạt tối thiểu của mã",
+      "steps": [
+        "1. Giảm số lượng sản phẩm trong giỏ để tổng đơn dưới tối thiểu",
+        "2. Quay lại trang Thanh toán",
+        "3. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định có giá trị tối thiểu; giỏ và số lượng giảm sao cho tổng đơn mới dưới tối thiểu",
+      "needs_data": true,
+      "expected_result": "Mã tự động bị hủy áp dụng, không còn số tiền được giảm. Hiển thị thông báo đơn không còn đủ điều kiện hưởng ưu đãi; nội dung chữ và vị trí chính xác chưa được xác nhận (Q-D16-01)",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-40",
+        "D16",
+        "Q-D16-01"
+      ]
+    },
+    "VOUCHER-028": {
+      "id": "VOUCHER-028",
+      "title": "Verify phiên đăng nhập hết hạn thì mã đã áp bị mất",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, đã áp mã hợp lệ",
+      "steps": [
+        "1. Chờ phiên đăng nhập hết hạn",
+        "2. Đăng nhập lại",
+        "3. Mở trang Thanh toán",
+        "4. Xem ô \"Mã giảm giá\" và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ; thời lượng phiên đăng nhập của môi trường thử",
+      "needs_data": true,
+      "expected_result": "Mã không còn được áp, không hiển thị số tiền được giảm; khách phải áp lại mã",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-42",
+        "D16",
+        "Q-D16-03"
+      ]
+    },
+    "VOUCHER-029": {
+      "id": "VOUCHER-029",
+      "title": "Validate mã hết hạn sau khi áp thì bị từ chối khi Đặt hàng",
+      "precondition": "Đã đăng nhập. Đã áp mã hợp lệ ở trang Thanh toán. Mã đã qua thời điểm hết hạn (GMT+7) trước khi bấm Đặt hàng",
+      "steps": [
+        "1. Bấm Đặt hàng",
+        "2. Xem thông báo và trạng thái đơn"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã có ngày hết hạn gần thời điểm thử",
+      "needs_data": true,
+      "expected_result": "Hệ thống kiểm tra lại mã khi bấm Đặt hàng, từ chối tạo đơn và thông báo mã không còn hiệu lực; nội dung chữ chính xác chưa được xác nhận (Q-D19-01)",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-45",
+        "D19",
+        "Q-D19-01"
+      ]
+    },
+    "VOUCHER-030": {
+      "id": "VOUCHER-030",
+      "title": "Validate mã bị Admin vô hiệu hóa sau khi áp thì từ chối Đặt hàng",
+      "precondition": "Đã đăng nhập. Đã áp mã hợp lệ ở trang Thanh toán. Admin đã vô hiệu hóa mã này trước khi khách bấm Đặt hàng",
+      "steps": [
+        "1. Bấm Đặt hàng",
+        "2. Xem thông báo và trạng thái đơn"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ; tài khoản Admin có quyền vô hiệu hóa mã",
+      "needs_data": true,
+      "expected_result": "Hệ thống từ chối tạo đơn và thông báo mã không còn hiệu lực; nội dung chữ chính xác chưa được xác nhận (Q-D19-01)",
+      "priority": "HIGH",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-46",
+        "D19",
+        "Q-D19-01"
+      ]
+    },
+    "VOUCHER-031": {
+      "id": "VOUCHER-031",
+      "title": "Verify đổi địa chỉ làm đổi phí ship thì tổng tiền được tính lại",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, đã áp mã giảm cố định hợp lệ",
+      "steps": [
+        "1. Đổi địa chỉ giao sang địa chỉ có phí ship khác",
+        "2. Xem số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã giảm cố định, giá trị nhỏ hơn tạm tính, tối thiểu đạt ở cả 2 địa chỉ; 2 địa chỉ có phí ship khác nhau",
+      "needs_data": true,
+      "expected_result": "Mã được kiểm tra lại và vẫn áp. Số tiền được giảm bằng giá trị mã, tổng tiền mới bằng tổng đơn gồm phí ship mới trừ giá trị mã",
+      "priority": "CRITICAL",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-47",
+        "D20",
+        "Q-D20-02",
+        "Q-D20-01"
+      ]
+    },
+    "VOUCHER-032": {
+      "id": "VOUCHER-032",
+      "title": "Verify mã và tiền giảm hiển thị ở chi tiết đơn, lịch sử, email",
+      "precondition": "Đã đăng nhập. Đã áp mã hợp lệ ở trang Thanh toán",
+      "steps": [
+        "1. Bấm Đặt hàng",
+        "2. Mở chi tiết đơn vừa đặt",
+        "3. Mở lịch sử đơn hàng",
+        "4. Mở email xác nhận đơn"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ; hộp thư của tài khoản thử",
+      "needs_data": true,
+      "expected_result": "Mã đã dùng và số tiền được giảm hiển thị trong chi tiết đơn, lịch sử đơn và email xác nhận, khớp với số tiền giảm lúc áp",
+      "priority": "LOW",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-48",
+        "D23",
+        "Q-D23-01"
+      ]
+    },
+    "VOUCHER-033": {
+      "id": "VOUCHER-033",
+      "title": "Verify tiền giảm và tổng tiền hiển thị bằng VNĐ",
+      "precondition": "Đã đăng nhập. Giỏ có sản phẩm theo [CAN_DU_LIEU]. Đang ở trang Thanh toán, chưa áp mã, tổng đơn gồm ship đạt tối thiểu của mã",
+      "steps": [
+        "1. Nhập mã theo Test Data vào ô \"Mã giảm giá\"",
+        "2. Bấm Áp dụng",
+        "3. Xem đơn vị tiền của số tiền được giảm và tổng tiền"
+      ],
+      "test_data": "[CAN_DU_LIEU] Mã hợp lệ còn hạn, còn lượt",
+      "needs_data": true,
+      "expected_result": "Số tiền được giảm và tổng tiền mới hiển thị bằng VNĐ, không có tùy chọn ngoại tệ",
+      "priority": "LOW",
+      "tags": [
+        "@checkout",
+        "@voucher",
+        "@integration"
+      ],
+      "sources": [
+        "TI-49",
+        "Q-X01-01"
+      ]
+    }
+  },
+  "pending_ideas": [
+    {
+      "ti_id": "TI-02",
+      "conflict": "M04",
+      "q_ids": [
+        "Q-D02-01",
+        "Q-D20-01"
+      ],
+      "note": "Chưa rõ % tính trên tạm tính hay tổng gồm ship"
+    },
+    {
+      "ti_id": "TI-03",
+      "conflict": "M03",
+      "q_ids": [
+        "Q-D01-01",
+        "Q-D03-01",
+        "Q-D03-02"
+      ],
+      "note": "Điều kiện Freeship 200.000đ chưa rõ cơ sở, toán tử, quan hệ với tối thiểu riêng"
+    },
+    {
+      "ti_id": "TI-09",
+      "conflict": "M05",
+      "q_ids": [
+        "Q-D08-01",
+        "Q-D08-02"
+      ],
+      "note": "Phạm vi mã mâu thuẫn"
+    },
+    {
+      "ti_id": "TI-10",
+      "conflict": "M05",
+      "q_ids": [
+        "Q-D08-01",
+        "Q-D08-02"
+      ],
+      "note": "Phạm vi mã mâu thuẫn"
+    },
+    {
+      "ti_id": "TI-21",
+      "conflict": "M04",
+      "q_ids": [
+        "Q-D11-01",
+        "Q-D02-01",
+        "Q-D20-01"
+      ],
+      "note": "Số tiền trước làm tròn phụ thuộc cơ sở tính %"
+    },
+    {
+      "ti_id": "TI-22",
+      "conflict": "M04",
+      "q_ids": [
+        "Q-D11-01",
+        "Q-D02-01",
+        "Q-D20-01"
+      ],
+      "note": "Số tiền trước làm tròn phụ thuộc cơ sở tính %"
+    },
+    {
+      "ti_id": "TI-23",
+      "conflict": "M01",
+      "q_ids": [
+        "Q-D12-01",
+        "Q-D20-01"
+      ],
+      "note": "Phần giá trị mã dư có trừ tiếp vào phí ship không"
+    },
+    {
+      "ti_id": "TI-26",
+      "conflict": "M02",
+      "q_ids": [
+        "Q-D14-01",
+        "Q-D18-01"
+      ],
+      "note": "Thời điểm giữ lượt mâu thuẫn"
+    },
+    {
+      "ti_id": "TI-27",
+      "conflict": "M06",
+      "q_ids": [
+        "Q-D21-01",
+        "Q-D21-02"
+      ],
+      "note": "Rủi ro lạm dụng, cần BA/PO xác nhận lại"
+    },
+    {
+      "ti_id": "TI-28",
+      "conflict": "M06",
+      "q_ids": [
+        "Q-D21-02"
+      ],
+      "note": "Dùng giá trị giao diện gửi lên là rủi ro bảo mật, cần xác nhận lại"
+    },
+    {
+      "ti_id": "TI-30",
+      "conflict": "M07",
+      "q_ids": [
+        "Q-D17-01",
+        "Q-D14-01",
+        "Q-D06-01"
+      ],
+      "note": "Lượt tạm giữ có được nhả khi gỡ mã không"
+    },
+    {
+      "ti_id": "TI-36",
+      "conflict": "M02",
+      "q_ids": [
+        "Q-D14-01",
+        "Q-D18-01"
+      ],
+      "note": "Thời điểm giữ lượt mâu thuẫn"
+    },
+    {
+      "ti_id": "TI-41",
+      "conflict": "M04",
+      "q_ids": [
+        "Q-D16-02",
+        "Q-D02-01",
+        "Q-D20-01"
+      ],
+      "note": "Số tiền giảm tính lại phụ thuộc cơ sở tính %"
+    },
+    {
+      "ti_id": "TI-43",
+      "conflict": "M07",
+      "q_ids": [
+        "Q-D16-03",
+        "Q-D14-01",
+        "Q-D06-01",
+        "Q-D05-01"
+      ],
+      "note": "Lượt tạm giữ có được nhả khi mất phiên không"
+    },
+    {
+      "ti_id": "TI-44",
+      "conflict": "M07",
+      "q_ids": [
+        "Q-D09-02",
+        "Q-D16-01",
+        "Q-D14-01"
+      ],
+      "note": "Lượt tạm giữ của mã bị ghi đè hoặc tự hủy có được nhả không"
+    }
+  ]
+}

@@ -19,6 +19,7 @@ Dự án đang kiểm thử: tên ở knowledge/_system_map.json (project_conven
 | knowledge/_system_map.json | Bản đồ hệ thống |
 | knowledge/gate_status.json | Câu hỏi làm rõ và câu trả lời BA đã chốt. Chỉ ghi qua node qa-system/tools/gate.js answer |
 | knowledge/_sut.json | Hồ sơ hệ thống đang kiểm thử (URL, loại web, routing, storage_keys, ràng buộc) |
+| knowledge/_data_spec.json | Spec cấu trúc dữ liệu dự án (đa nguồn: qa-analyst, qa, dev, exploratory) |
 | knowledge/features/voucher.md | Rule đã chốt, mâu thuẫn còn mở, quyết định BA của Function D |
 | knowledge/voucher-domain.md | Tri thức ngành voucher, D01–D23 |
 | knowledge/viewpoints.md | 8 viewpoint |
@@ -45,6 +46,6 @@ Người dùng -> qa-lead (đo node qa-system/tools/status.js, ghi OUTPUT/00_pla
 
 ## Quy tắc chung
 - Không đọc docs/.
-- Chỉ ghi vào OUTPUT/, knowledge/features/ và knowledge/_sut.json (qua skill sut-profile). Không sửa INPUT/.
+- Chỉ ghi vào OUTPUT/, knowledge/features/, knowledge/_sut.json (qua skill sut-profile) và knowledge/_data_spec.json (qua qa-analyst hoặc nguồn QA/DEV/exploratory). Không sửa INPUT/.
 - Câu trả lời BA chỉ nhập qua node qa-system/tools/gate.js answer.
 - Không emoji. Nhãn trạng thái viết bằng chữ.

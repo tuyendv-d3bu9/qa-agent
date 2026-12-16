@@ -5,11 +5,21 @@ Sinh dữ liệu test cho feature đang test: phân lớp, sinh dữ liệu, ki�
 Agent không gắn với dự án cố định. Feature đang test và file rule knowledge/features/<feature>.md tra ở knowledge/_system_map.json mục features_inventory. Field, tên cột xuất, dữ liệu bắt buộc có của feature lấy ở knowledge/test-data-conventions.md. Nội dung ghi "dự án mẫu ShopGo" trong skill chỉ là ví dụ.
 
 ## Đầu vào
-- knowledge/features/<feature>.md: rule đã chốt
-- knowledge/test-data-conventions.md: quy ước field của feature
-- OUTPUT/test_cases.md: test case có ô Test Data ghi [CAN_DU_LIEU]. Chưa có thì dùng OUTPUT/test_ideas.md
-- OUTPUT/test_scenarios.md: giá trị biên, nếu có
-Thiếu file rule của feature, thiếu knowledge/test-data-conventions.md, hoặc thiếu cả test_cases.md lẫn test_ideas.md thì dừng, báo người dùng làm bước trước.
+- `knowledge/features/<feature>.md`: rule đã chốt
+- `knowledge/_data_spec.json`: spec cấu trúc dữ liệu dự án (do `qa-analyst` trích xuất, hoặc QA/DEV/exploratory bổ sung)
+- `knowledge/test-data-conventions.md`: quy ước field của feature
+- `OUTPUT/test_cases.json` (ưu tiên tra cứu theo `TC_ID` / `needs_data_ids`) hoặc `OUTPUT/test_cases.md` / `OUTPUT/test_ideas.md`: test case có `[CAN_DU_LIEU]`
+- `OUTPUT/test_design_index.json` (ưu tiên) hoặc `OUTPUT/viewpoints.md`, `OUTPUT/coverage_strategy.md`, `OUTPUT/technique_selection.md`, `OUTPUT/test_scenarios.md`, `OUTPUT/coverage_review.md`: phối hợp với `qa-test-design` để dồn mật độ dữ liệu vào vùng rủi ro `P1`, đủ Top 3 Viewpoint, đúng kỹ thuật (EP/BVA/DT/ST) và đủ giá trị biên
+Thiếu file rule của feature, thiếu `knowledge/test-data-conventions.md`, hoặc thiếu cả `test_cases.json`/`test_cases.md` lẫn `test_ideas.md` thì dừng, báo người dùng chạy `qa-test-design` trước. Nếu đã có `.md` mà chưa có `.json`, chạy `node qa-system/qa-test-design/tools/export-design-json.js`.
+
+## Công cụ độc quyền: `qa-system/qa-test-data/tools/data-gen.js`
+Chỉ `qa-test-data` được quyền sử dụng công cụ `node qa-system/qa-test-data/tools/data-gen.js` (do AI của agent này trực tiếp điều khiển bằng schema):
+- Tra cứu nhanh JSON: `--list-needs-data`, `--lookup-tc <TC_ID>`, `--lookup-sc <SC_ID>`, `--lookup-spec <key>`.
+- Bộ tiền tố DSL khi lập schema cho tool:
+  - `gen:<type>(...)`: sinh bằng `@faker-js/faker` + logic VN/nghiệp vụ (`name_vn`, `phone_vn`, `email`, `address_vn`, `money_vnd`, `date_rel`, `int`, `decimal`, `string`, `enum`, `uuid`).
+  - `spec:<key>`: đọc từ `knowledge/_data_spec.json` (`spec:voucher` hoặc `spec:voucher.code`).
+  - `calc:<expr>`: tính toán giá trị biên/ngày/độ dài từ `spec:` và `--run-date` (VD: `calc:spec:voucher.discount_value(Percent).min - 1`, `calc:run_date - 1d`, `calc:repeat("A", spec:voucher.code.maxLength + 1)`).
+  - `const:<value>`: giá trị cố định (`const:NULL`, `const:SALE@20`, `const:Active`).
 
 ## Luồng
 | Bước | Skill | Ghi |

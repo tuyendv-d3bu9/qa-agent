@@ -1,0 +1,1228 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-07T14:01:57.901Z",
+  "viewpoints": {
+    "top3": [
+      "VP-03",
+      "VP-08",
+      "VP-02"
+    ],
+    "by_id": {
+      "VP-01": {
+        "id": "VP-01",
+        "name": "Happy Path",
+        "goal": "Kiểm tra mã hợp lệ trên đơn đủ điều kiện được giảm đúng và tổng tiền đúng",
+        "d_codes": [
+          "D01"
+        ],
+        "risk": "Chưa rõ hệ thống hỗ trợ loại mã nào (% hay số tiền cố định hay Freeship), mã hợp lệ có thể bị tính sai số tiền giảm ngay trên luồng chính, ví dụ đơn 500.000đ áp mã giảm 50.000đ nhưng bị tính giảm sai thành 0đ hoặc trừ sai tổng tiền thanh toán"
+      },
+      "VP-02": {
+        "id": "VP-02",
+        "name": "Negative",
+        "goal": "Kiểm tra input hoặc luồng sai bị chặn đúng",
+        "d_codes": [
+          "D05",
+          "D08",
+          "D09",
+          "D10"
+        ],
+        "risk": "Mã đã hết tổng lượt dùng hoặc cho phép áp nhiều mã trên một đơn, ví dụ khách áp đồng thời 2 mã giảm 50.000đ làm thất thoát 100.000đ trên mỗi đơn hàng"
+      },
+      "VP-03": {
+        "id": "VP-03",
+        "name": "Boundary",
+        "goal": "Kiểm tra giá trị ở biên được tính đúng",
+        "d_codes": [
+          "D02",
+          "D03",
+          "D04",
+          "D11",
+          "D12"
+        ],
+        "risk": "Mã phần trăm không có trần giảm hoặc đơn sát ngưỡng tối thiểu vẫn được giảm, ví dụ đơn 199.999đ (thiếu 1đ) vẫn được giảm 20% làm mất 40.000đ mỗi đơn, hoặc tiền giảm vượt tiền hàng làm tổng tiền âm"
+      },
+      "VP-04": {
+        "id": "VP-04",
+        "name": "Security",
+        "goal": "Kiểm tra mã không bị lạm dụng",
+        "d_codes": [
+          "D06",
+          "D18",
+          "D21"
+        ],
+        "risk": "Kẻ gian lạm dụng mã vượt lượt quy định hoặc dò quét mã liên tục, ví dụ một tài khoản áp dụng lại mã 100.000đ nhiều lần gây thất thoát ngân sách khuyến mãi"
+      },
+      "VP-05": {
+        "id": "VP-05",
+        "name": "UX/Usability",
+        "goal": "Kiểm tra người dùng hiểu và dùng được chức năng mã giảm giá",
+        "d_codes": [
+          "D13",
+          "D17"
+        ],
+        "risk": "Mọi lỗi chỉ hiển thị một thông báo chung khiến khách không biết nguyên nhân bị từ chối, hoặc không có nút gỡ mã dẫn đến khách bỏ giỏ hàng không thanh toán"
+      },
+      "VP-06": {
+        "id": "VP-06",
+        "name": "Performance",
+        "goal": "Kiểm tra việc kiểm tra mã đủ nhanh và có trạng thái chờ",
+        "d_codes": [
+          "D22"
+        ],
+        "risk": "Thao tác kiểm tra mã chậm và không có trạng thái loading, khách bấm liên tiếp nhiều lần làm gửi trùng yêu cầu gây nghẽn máy chủ hoặc treo phiên thanh toán"
+      },
+      "VP-07": {
+        "id": "VP-07",
+        "name": "Accessibility",
+        "goal": "Kiểm tra người dùng đặc biệt dùng được ô nhập mã và nút Áp dụng",
+        "d_codes": [
+          "KHONG_CO_DIEM"
+        ],
+        "risk": "Danh mục D-code chưa có chủ đề cho góc này; nếu bỏ qua, người dùng bàn phím hoặc trình đọc màn hình không thể tiếp cận và áp dụng mã giảm giá"
+      },
+      "VP-08": {
+        "id": "VP-08",
+        "name": "Integration",
+        "goal": "Kiểm tra mã giảm giá khớp với tài khoản, giỏ hàng, đơn hàng, thanh toán, vận chuyển, admin, email",
+        "d_codes": [
+          "D07",
+          "D14",
+          "D15",
+          "D16",
+          "D19",
+          "D20",
+          "D23",
+          "X01"
+        ],
+        "risk": "Lượt dùng bị trừ khi mới bấm áp dụng dù chưa đặt hàng, hoặc sửa giỏ hàng xuống dưới ngưỡng tối thiểu mà không hủy mã, ví dụ đơn giảm xuống dưới 200.000đ vẫn được giảm 50.000đ làm thất thoát tiền hàng"
+      }
+    }
+  },
+  "coverage_strategy": {
+    "by_priority": {
+      "P1": [
+        {
+          "area": "Tính toán tiền giảm & Trần giảm",
+          "d_codes": [
+            "D02",
+            "D11",
+            "D12",
+            "D20"
+          ],
+          "likelihood": "CAO",
+          "impact": "CAO",
+          "priority": "P1"
+        },
+        {
+          "area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+          "d_codes": [
+            "D05",
+            "D06",
+            "D14",
+            "D15",
+            "D17",
+            "D18"
+          ],
+          "likelihood": "CAO",
+          "impact": "CAO",
+          "priority": "P1"
+        },
+        {
+          "area": "Toàn vẹn dữ liệu & Phòng chống gian lận",
+          "d_codes": [
+            "D21"
+          ],
+          "likelihood": "CAO",
+          "impact": "CAO",
+          "priority": "P1"
+        },
+        {
+          "area": "Điều kiện đơn tối thiểu & Biến động giỏ hàng",
+          "d_codes": [
+            "D03",
+            "D16"
+          ],
+          "likelihood": "CAO",
+          "impact": "CAO",
+          "priority": "P1"
+        },
+        {
+          "area": "Hiệu lực thời gian & Chặn hết hạn giữa luồng",
+          "d_codes": [
+            "D04",
+            "D19"
+          ],
+          "likelihood": "TB",
+          "impact": "CAO",
+          "priority": "P1"
+        },
+        {
+          "area": "Phạm vi áp dụng sản phẩm & Quy tắc cộng dồn",
+          "d_codes": [
+            "D08",
+            "D09"
+          ],
+          "likelihood": "CAO",
+          "impact": "TB",
+          "priority": "P1"
+        }
+      ],
+      "P2": [
+        {
+          "area": "Định dạng mã, Phân loại & Quyền áp dụng",
+          "d_codes": [
+            "D01",
+            "D07",
+            "D10",
+            "X01"
+          ],
+          "likelihood": "TB",
+          "impact": "TB",
+          "priority": "P2"
+        }
+      ],
+      "P3": [
+        {
+          "area": "Trải nghiệm người dùng, Trạng thái chờ & Lưu vết",
+          "d_codes": [
+            "D13",
+            "D22",
+            "D23"
+          ],
+          "likelihood": "THAP",
+          "impact": "THAP",
+          "priority": "P3"
+        }
+      ]
+    },
+    "p1_details": [
+      {
+        "area": "Tính toán tiền giảm & Trần giảm",
+        "test_types": [
+          "Functional",
+          "Boundary",
+          "Calculation"
+        ],
+        "techniques": [
+          "BVA",
+          "EP",
+          "Decision Table"
+        ],
+        "viewpoints": [
+          "VP-03 Boundary",
+          "VP-01 Happy Path"
+        ],
+        "depth": "Kỹ lưỡng (Thử toàn bộ điểm biên trần giảm, làm tròn số học hàng nghìn, tiền giảm bằng tạm tính)"
+      },
+      {
+        "area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "test_types": [
+          "Concurrency",
+          "Functional",
+          "Rollback"
+        ],
+        "techniques": [
+          "State Transition",
+          "Concurrency Testing"
+        ],
+        "viewpoints": [
+          "VP-04 Security",
+          "VP-08 Integration",
+          "VP-02 Negative"
+        ],
+        "depth": "Kỹ lưỡng (Thử nghiệm 2 user đặt hàng đồng thời ở lượt cuối, chu trình tạm giữ - trừ - hoàn lượt)"
+      },
+      {
+        "area": "Toàn vẹn dữ liệu & Phòng chống gian lận",
+        "test_types": [
+          "Security",
+          "Penetration",
+          "Integrity"
+        ],
+        "techniques": [
+          "Parameter Tampering",
+          "Brute-force / Rate-limit test"
+        ],
+        "viewpoints": [
+          "VP-04 Security"
+        ],
+        "depth": "Sâu (Kiểm tra sửa đổi request số tiền giảm, tự động hóa script thử mã liên tục)"
+      },
+      {
+        "area": "Điều kiện đơn tối thiểu & Biến động giỏ hàng",
+        "test_types": [
+          "Functional",
+          "Boundary",
+          "State Transition"
+        ],
+        "techniques": [
+          "BVA (Ngưỡng tối thiểu -1đ",
+          "đúng bằng",
+          "+1đ)",
+          "State Transition"
+        ],
+        "viewpoints": [
+          "VP-03 Boundary",
+          "VP-08 Integration"
+        ],
+        "depth": "Kỹ lưỡng (Thay đổi số lượng giỏ hàng sau khi áp mã, kiểm tra tính lại tiền và tự hủy mã)"
+      },
+      {
+        "area": "Hiệu lực thời gian & Chặn hết hạn giữa luồng",
+        "test_types": [
+          "Functional",
+          "Boundary",
+          "Edge Case"
+        ],
+        "techniques": [
+          "BVA (23:59:59 GMT+7 và 00:00:00 ngày hôm sau)",
+          "Time-shift / Interception"
+        ],
+        "viewpoints": [
+          "VP-03 Boundary",
+          "VP-08 Integration"
+        ],
+        "depth": "Kỹ lưỡng (Tắt mã từ Admin hoặc đợi hết hạn trong lúc đang ở trang Checkout trước khi bấm Đặt hàng)"
+      },
+      {
+        "area": "Phạm vi áp dụng sản phẩm & Quy tắc cộng dồn",
+        "test_types": [
+          "Functional",
+          "Negative"
+        ],
+        "techniques": [
+          "EP",
+          "Decision Table (Giỏ đơn thuần vs Giỏ lẫn lộn",
+          "Mã A vs Mã B)"
+        ],
+        "viewpoints": [
+          "VP-02 Negative",
+          "VP-08 Integration"
+        ],
+        "depth": "Trung bình (Thử các tổ hợp giỏ hàng và chuỗi áp đè mã mới)"
+      }
+    ],
+    "open_conflicts": [
+      {
+        "area": "Tính toán tiền giảm & Trần giảm",
+        "conflicts": "M01 (Trần giảm là tạm tính hay tổng gồm ship), M04 (Cơ sở tính % là tạm tính hay tổng gồm ship)",
+        "source": "knowledge/features/voucher.md mục 7 (Q-D12-01, Q-D20-01, Q-D02-01)"
+      },
+      {
+        "area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "conflicts": "M02 (Giữ chỗ lượt tại bước Áp dụng hay tranh chấp tại bước Đặt hàng), M07 (Giải phóng lượt tạm giữ khi mất phiên/gỡ mã)",
+        "source": "knowledge/features/voucher.md mục 7 (Q-D14-01, Q-D18-01, Q-D16-03)"
+      },
+      {
+        "area": "Toàn vẹn dữ liệu & Phòng chống gian lận",
+        "conflicts": "M06 (Xác thực tiền giảm tại máy chủ hay tin tưởng giao diện gửi lên)",
+        "source": "knowledge/features/voucher.md mục 7 (Q-D21-02)"
+      },
+      {
+        "area": "Phạm vi áp dụng sản phẩm & Quy tắc cộng dồn",
+        "conflicts": "M05 (Hệ thống có hỗ trợ mã giới hạn phạm vi danh mục hay chỉ áp dụng toàn sàn)",
+        "source": "knowledge/features/voucher.md mục 7 (Q-D08-01, Q-D08-02)"
+      },
+      {
+        "area": "Định dạng mã, Phân loại & Quyền áp dụng",
+        "conflicts": "M03 (Ngưỡng 200.000đ của mã Freeship tính trên tiền hàng hay tổng gồm ship)",
+        "source": "knowledge/features/voucher.md mục 7 (Q-D01-01, Q-D03-01)"
+      }
+    ]
+  },
+  "technique_selection": {
+    "by_field": {
+      "Trần giảm của mã %": {
+        "field_or_rule": "Trần giảm của mã %",
+        "risk_area": "Tính toán tiền giảm & Trần giảm",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có ngưỡng: tiền giảm tính ra nhỏ hơn, bằng, lớn hơn trần. Giá trị trần do từng mã cấu hình nên ghi `[CAN_DU_LIEU]`. Expected cơ sở tính % chờ BA chốt M04",
+        "rule_refs": [
+          "R07"
+        ]
+      },
+      "Làm tròn tiền giảm mã %": {
+        "field_or_rule": "Làm tròn tiền giảm mã %",
+        "risk_area": "Tính toán tiền giảm & Trần giảm",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có ngưỡng làm tròn ở phần lẻ 500đ khi làm tròn số học đến 1.000đ",
+        "rule_refs": [
+          "R21"
+        ]
+      },
+      "Mã cố định lớn hơn tạm tính": {
+        "field_or_rule": "Mã cố định lớn hơn tạm tính",
+        "risk_area": "Tính toán tiền giảm & Trần giảm",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có ngưỡng: giá trị mã nhỏ hơn, bằng, lớn hơn tạm tính. Phần dư có trừ tiếp vào phí ship không chờ BA chốt M01",
+        "rule_refs": [
+          "R22"
+        ]
+      },
+      "Loại mã": {
+        "field_or_rule": "Loại mã",
+        "risk_area": "Tính toán tiền giảm & Trần giảm",
+        "priority": "P1",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "3 nhóm xử lý khác nhau: mã %, mã cố định, mã Freeship",
+        "rule_refs": [
+          "BR-01",
+          "R06"
+        ]
+      },
+      "Thành phần bị trừ tiền giảm": {
+        "field_or_rule": "Thành phần bị trừ tiền giảm",
+        "risk_area": "Tính toán tiền giảm & Trần giảm",
+        "priority": "P1",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "2 nhóm: tiền hàng và phí vận chuyển. Expected chờ BA chốt M01, M04",
+        "rule_refs": [
+          "R34"
+        ]
+      },
+      "Mã trong đơn (vòng đời)": {
+        "field_or_rule": "Mã trong đơn (vòng đời)",
+        "risk_area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "priority": "P1",
+        "techniques": [
+          "ST"
+        ],
+        "reason": "Mã trong đơn có vòng đời: chưa áp, đã áp (tạm giữ lượt), đã gỡ, bị hủy tự động, đã dùng, đã hoàn lượt. Xem mục 3",
+        "rule_refs": [
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R30",
+          "R31",
+          "R33"
+        ]
+      },
+      "Lượt dùng toàn sàn": {
+        "field_or_rule": "Lượt dùng toàn sàn",
+        "risk_area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có ngưỡng: còn 1 lượt và còn 0 lượt. Tổng lượt của mã test ghi `[CAN_DU_LIEU]`",
+        "rule_refs": [
+          "R12"
+        ]
+      },
+      "Lượt dùng mỗi tài khoản": {
+        "field_or_rule": "Lượt dùng mỗi tài khoản",
+        "risk_area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Ngưỡng có số: tối đa 1 lần. Biên là đã dùng 0 lần và đã dùng 1 lần",
+        "rule_refs": [
+          "R13"
+        ]
+      },
+      "Hai khách tranh lượt cuối": {
+        "field_or_rule": "Hai khách tranh lượt cuối",
+        "risk_area": "Quản lý vòng đời & Tranh chấp lượt dùng",
+        "priority": "P1",
+        "techniques": [
+          "ST"
+        ],
+        "reason": "Lượt chuyển từ còn 1 sang hết khi đơn đầu tiên ghi nhận tại máy chủ. Cần kiểm thêm theo kiểu đồng thời (2 phiên bấm Đặt hàng cùng lúc). Mâu thuẫn với R25 về thời điểm giữ lượt, chờ BA chốt M02",
+        "rule_refs": [
+          "R32"
+        ]
+      },
+      "Số lần nhập mã sai": {
+        "field_or_rule": "Số lần nhập mã sai",
+        "risk_area": "Toàn vẹn dữ liệu & Phòng chống gian lận",
+        "priority": "P1",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "2 nhóm: nhập sai ít lần và nhập sai liên tục nhiều lần, cả hai đều không bị khóa theo rule. Loại test bảo mật (dò mã)",
+        "rule_refs": [
+          "R36"
+        ]
+      },
+      "Tiền giảm gửi từ giao diện": {
+        "field_or_rule": "Tiền giảm gửi từ giao diện",
+        "risk_area": "Toàn vẹn dữ liệu & Phòng chống gian lận",
+        "priority": "P1",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "2 nhóm: giá trị gửi lên khớp với giá trị đúng và giá trị bị sửa trong request. Loại test bảo mật (sửa request). Expected chờ BA chốt M06",
+        "rule_refs": [
+          "R37"
+        ]
+      },
+      "Tổng đơn so với đơn tối thiểu": {
+        "field_or_rule": "Tổng đơn so với đơn tối thiểu",
+        "risk_area": "Điều kiện đơn tối thiểu & Biến động giỏ hàng",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có ngưỡng một phía, so sánh >= trên tổng đơn gồm phí ship. Giá trị tối thiểu do từng mã cấu hình nên ghi `[CAN_DU_LIEU]`",
+        "rule_refs": [
+          "BR-02",
+          "R08",
+          "R09"
+        ]
+      },
+      "Sửa giỏ sau khi áp mã": {
+        "field_or_rule": "Sửa giỏ sau khi áp mã",
+        "risk_area": "Điều kiện đơn tối thiểu & Biến động giỏ hàng",
+        "priority": "P1",
+        "techniques": [
+          "BVA",
+          "EP"
+        ],
+        "reason": "BVA: tổng đơn sau khi sửa tụt xuống tối thiểu - 1đ hoặc vẫn bằng tối thiểu. EP: nhóm vẫn đạt ngưỡng (tính lại tiền giảm) và nhóm dưới ngưỡng (tự hủy mã)",
+        "rule_refs": [
+          "R28",
+          "R29"
+        ]
+      },
+      "Đổi địa chỉ giao làm đổi phí ship": {
+        "field_or_rule": "Đổi địa chỉ giao làm đổi phí ship",
+        "risk_area": "Điều kiện đơn tối thiểu & Biến động giỏ hàng",
+        "priority": "P1",
+        "techniques": [
+          "BVA",
+          "EP"
+        ],
+        "reason": "Phí ship nằm trong tổng đơn (R08) nên đổi địa chỉ có thể kéo tổng đơn qua ngưỡng tối thiểu. EP: phí ship tăng, phí ship giảm",
+        "rule_refs": [
+          "R35",
+          "R08"
+        ]
+      },
+      "Giờ hết hạn của mã": {
+        "field_or_rule": "Giờ hết hạn của mã",
+        "risk_area": "Hiệu lực thời gian & Chặn hết hạn giữa luồng",
+        "priority": "P1",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có mốc: 23:59:59 ngày hết hạn, GMT+7. Biên là 23:59:58, 23:59:59, 00:00:00 ngày hôm sau",
+        "rule_refs": [
+          "R10",
+          "R11"
+        ]
+      },
+      "Mã hết hạn hoặc bị vô hiệu giữa luồng": {
+        "field_or_rule": "Mã hết hạn hoặc bị vô hiệu giữa luồng",
+        "risk_area": "Hiệu lực thời gian & Chặn hết hạn giữa luồng",
+        "priority": "P1",
+        "techniques": [
+          "ST"
+        ],
+        "reason": "Mã đang ở trạng thái đã áp thì chuyển sang không còn hiệu lực trước khi bấm Đặt hàng",
+        "rule_refs": [
+          "R33"
+        ]
+      },
+      "Phạm vi sản phẩm trong giỏ": {
+        "field_or_rule": "Phạm vi sản phẩm trong giỏ",
+        "risk_area": "Phạm vi áp dụng sản phẩm & Quy tắc cộng dồn",
+        "priority": "P1",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "2 nhóm giỏ: toàn sản phẩm trong phạm vi và giỏ lẫn sản phẩm ngoài phạm vi. Expected chờ BA chốt M05",
+        "rule_refs": [
+          "R15",
+          "R16"
+        ]
+      },
+      "Áp mã thứ hai khi đã có mã": {
+        "field_or_rule": "Áp mã thứ hai khi đã có mã",
+        "risk_area": "Phạm vi áp dụng sản phẩm & Quy tắc cộng dồn",
+        "priority": "P1",
+        "techniques": [
+          "DT"
+        ],
+        "reason": "2 điều kiện kết hợp: đơn đã có mã A hay chưa, mã B hợp lệ hay không. Xem mục 2b",
+        "rule_refs": [
+          "R17",
+          "R18"
+        ]
+      },
+      "Điều kiện áp mã thành công": {
+        "field_or_rule": "Điều kiện áp mã thành công",
+        "risk_area": "Điều kiện đơn tối thiểu, Hiệu lực thời gian, Vòng đời",
+        "priority": "P1",
+        "techniques": [
+          "DT"
+        ],
+        "reason": "Kết quả phụ thuộc từ 3 điều kiện trở lên: đủ tối thiểu, còn hạn, còn lượt. Xem mục 2a",
+        "rule_refs": [
+          "BR-02",
+          "BR-03",
+          "R12",
+          "R23"
+        ]
+      },
+      "Ô nhập Mã giảm giá": {
+        "field_or_rule": "Ô nhập Mã giảm giá",
+        "risk_area": "Định dạng mã, Phân loại & Quyền áp dụng",
+        "priority": "P2",
+        "techniques": [
+          "EP",
+          "BVA"
+        ],
+        "reason": "EP: chữ thường, có khoảng trắng đầu cuối, mã không tồn tại. BVA độ dài và định dạng: chưa có rule, ghi `[CAN_DU_LIEU]`",
+        "rule_refs": [
+          "FLD-01",
+          "R19",
+          "R20",
+          "R23"
+        ]
+      },
+      "Trạng thái đăng nhập": {
+        "field_or_rule": "Trạng thái đăng nhập",
+        "risk_area": "Định dạng mã, Phân loại & Quyền áp dụng",
+        "priority": "P2",
+        "techniques": [
+          "EP"
+        ],
+        "reason": "2 nhóm: đã đăng nhập và khách vãng lai",
+        "rule_refs": [
+          "R14"
+        ]
+      },
+      "Ngưỡng hóa đơn mã Freeship": {
+        "field_or_rule": "Ngưỡng hóa đơn mã Freeship",
+        "risk_area": "Định dạng mã, Phân loại & Quyền áp dụng",
+        "priority": "P2",
+        "techniques": [
+          "BVA"
+        ],
+        "reason": "Có số từ nguồn: 200.000đ. Cơ sở tính (tiền hàng hay tổng gồm ship), toán tử \"từ\" và việc bị ghi đè chờ BA chốt M03",
+        "rule_refs": [
+          "R06"
+        ]
+      }
+    }
+  },
+  "test_scenarios": {
+    "boundaries": [
+      {
+        "field": "Tổng đơn (gồm phí ship) so với đơn tối thiểu",
+        "partition": "Dưới ngưỡng",
+        "test_value": "Tối thiểu - 1đ `[CAN_DU_LIEU]`",
+        "expected": "Không áp được, báo \"Chưa đủ đơn tối thiểu\" dưới ô mã",
+        "sources": [
+          "R08",
+          "R09",
+          "R23",
+          "R24"
+        ]
+      },
+      {
+        "field": "Tổng đơn (gồm phí ship) so với đơn tối thiểu",
+        "partition": "Đạt ngưỡng",
+        "test_value": "Đúng bằng tối thiểu `[CAN_DU_LIEU]`",
+        "expected": "Áp được, hiển thị tiền giảm và tổng mới",
+        "sources": [
+          "R09",
+          "BR-04"
+        ]
+      },
+      {
+        "field": "Tổng đơn (gồm phí ship) so với đơn tối thiểu",
+        "partition": "Đạt ngưỡng",
+        "test_value": "Tối thiểu + 1đ `[CAN_DU_LIEU]`",
+        "expected": "Áp được",
+        "sources": [
+          "R09"
+        ]
+      },
+      {
+        "field": "Tổng đơn (gồm phí ship) so với đơn tối thiểu",
+        "partition": "Không có max",
+        "test_value": "Không áp dụng",
+        "expected": "Rule chỉ có ngưỡng dưới, không có điểm max, max+1",
+        "sources": [
+          "BR-02"
+        ]
+      },
+      {
+        "field": "Tiền giảm mã % so với trần",
+        "partition": "Dưới trần",
+        "test_value": "Tiền giảm tính ra = Trần - 1.000đ `[CAN_DU_LIEU]`",
+        "expected": "Giảm đúng số tính ra",
+        "sources": [
+          "R07"
+        ]
+      },
+      {
+        "field": "Tiền giảm mã % so với trần",
+        "partition": "Đúng trần",
+        "test_value": "Tiền giảm tính ra = Trần `[CAN_DU_LIEU]`",
+        "expected": "Giảm bằng trần",
+        "sources": [
+          "R07"
+        ]
+      },
+      {
+        "field": "Tiền giảm mã % so với trần",
+        "partition": "Vượt trần",
+        "test_value": "Tiền giảm tính ra = Trần + 1.000đ `[CAN_DU_LIEU]`",
+        "expected": "Chỉ giảm bằng trần",
+        "sources": [
+          "R07"
+        ]
+      },
+      {
+        "field": "Làm tròn tiền giảm mã %",
+        "partition": "Không có phần lẻ",
+        "test_value": "Phần lẻ 0đ",
+        "expected": "Giữ nguyên",
+        "sources": [
+          "R21"
+        ]
+      },
+      {
+        "field": "Làm tròn tiền giảm mã %",
+        "partition": "Làm tròn xuống",
+        "test_value": "Phần lẻ 499đ",
+        "expected": "Làm tròn xuống hàng nghìn",
+        "sources": [
+          "R21"
+        ]
+      },
+      {
+        "field": "Làm tròn tiền giảm mã %",
+        "partition": "Làm tròn lên",
+        "test_value": "Phần lẻ 500đ",
+        "expected": "Làm tròn lên hàng nghìn",
+        "sources": [
+          "R21"
+        ]
+      },
+      {
+        "field": "Làm tròn tiền giảm mã %",
+        "partition": "Làm tròn lên",
+        "test_value": "Phần lẻ 999đ",
+        "expected": "Làm tròn lên hàng nghìn",
+        "sources": [
+          "R21"
+        ]
+      },
+      {
+        "field": "Mã cố định so với tạm tính",
+        "partition": "Nhỏ hơn",
+        "test_value": "Giá trị mã = Tạm tính - 1đ `[CAN_DU_LIEU]`",
+        "expected": "Giảm đủ giá trị mã, tiền hàng còn 1đ",
+        "sources": [
+          "R22"
+        ]
+      },
+      {
+        "field": "Mã cố định so với tạm tính",
+        "partition": "Bằng",
+        "test_value": "Giá trị mã = Tạm tính `[CAN_DU_LIEU]`",
+        "expected": "Tiền hàng sau giảm về 0đ",
+        "sources": [
+          "R22"
+        ]
+      },
+      {
+        "field": "Mã cố định so với tạm tính",
+        "partition": "Lớn hơn",
+        "test_value": "Giá trị mã = Tạm tính + 1đ `[CAN_DU_LIEU]`",
+        "expected": "Tiền giảm bằng tạm tính, tiền hàng về 0đ. Phần dư 1đ có trừ vào phí ship không: chờ BA chốt M01",
+        "sources": [
+          "R22",
+          "M01"
+        ]
+      },
+      {
+        "field": "Giờ hết hạn (GMT+7)",
+        "partition": "Còn hiệu lực",
+        "test_value": "23:59:58 ngày hết hạn",
+        "expected": "Áp được",
+        "sources": [
+          "R10",
+          "R11"
+        ]
+      },
+      {
+        "field": "Giờ hết hạn (GMT+7)",
+        "partition": "Còn hiệu lực",
+        "test_value": "23:59:59 ngày hết hạn",
+        "expected": "Áp được",
+        "sources": [
+          "R10",
+          "R11"
+        ]
+      },
+      {
+        "field": "Giờ hết hạn (GMT+7)",
+        "partition": "Hết hạn",
+        "test_value": "00:00:00 ngày hôm sau",
+        "expected": "Không áp được, báo \"Hết hạn\"",
+        "sources": [
+          "R10",
+          "R11",
+          "R23"
+        ]
+      },
+      {
+        "field": "Lượt dùng toàn sàn còn lại",
+        "partition": "Còn lượt",
+        "test_value": "1",
+        "expected": "Áp được",
+        "sources": [
+          "R12"
+        ]
+      },
+      {
+        "field": "Lượt dùng toàn sàn còn lại",
+        "partition": "Hết lượt",
+        "test_value": "0",
+        "expected": "Không áp được, báo \"Hết lượt dùng\"",
+        "sources": [
+          "R12",
+          "R23"
+        ]
+      },
+      {
+        "field": "Số lần tài khoản đã dùng mã",
+        "partition": "Chưa dùng",
+        "test_value": "0",
+        "expected": "Áp được",
+        "sources": [
+          "R13"
+        ]
+      },
+      {
+        "field": "Số lần tài khoản đã dùng mã",
+        "partition": "Đã dùng",
+        "test_value": "1",
+        "expected": "Bị chặn. Nội dung thông báo chưa có rule",
+        "sources": [
+          "R13"
+        ]
+      },
+      {
+        "field": "Hóa đơn với mã Freeship",
+        "partition": "Dưới ngưỡng",
+        "test_value": "199.999đ",
+        "expected": "Chờ BA chốt M03",
+        "sources": [
+          "R06",
+          "M03"
+        ]
+      },
+      {
+        "field": "Hóa đơn với mã Freeship",
+        "partition": "Đúng ngưỡng",
+        "test_value": "200.000đ",
+        "expected": "Chờ BA chốt M03 (toán tử \"từ\")",
+        "sources": [
+          "R06",
+          "M03"
+        ]
+      },
+      {
+        "field": "Hóa đơn với mã Freeship",
+        "partition": "Trên ngưỡng",
+        "test_value": "200.001đ",
+        "expected": "Chờ BA chốt M03",
+        "sources": [
+          "R06",
+          "M03"
+        ]
+      },
+      {
+        "field": "Mã giảm giá (chuỗi)",
+        "partition": "Chữ thường",
+        "test_value": "Mã hợp lệ viết thường `[CAN_DU_LIEU]`",
+        "expected": "Tự chuyển in hoa, áp như mã gốc",
+        "sources": [
+          "R19"
+        ]
+      },
+      {
+        "field": "Mã giảm giá (chuỗi)",
+        "partition": "Khoảng trắng đầu cuối",
+        "test_value": "Mã hợp lệ có khoảng trắng đầu và cuối `[CAN_DU_LIEU]`",
+        "expected": "Tự cắt khoảng trắng, áp như mã gốc",
+        "sources": [
+          "R20"
+        ]
+      },
+      {
+        "field": "Mã giảm giá (chuỗi)",
+        "partition": "Không tồn tại",
+        "test_value": "Chuỗi không trùng mã nào `[CAN_DU_LIEU]`",
+        "expected": "Báo \"Mã không tồn tại\" dưới ô mã",
+        "sources": [
+          "R23",
+          "R24"
+        ]
+      },
+      {
+        "field": "Mã giảm giá (chuỗi)",
+        "partition": "Rỗng, độ dài max, max+1, ký tự đặc biệt",
+        "test_value": "`[CAN_DU_LIEU]`",
+        "expected": "Chưa có rule về độ dài và định dạng mã",
+        "sources": [
+          "FLD-01"
+        ]
+      }
+    ],
+    "by_id": {
+      "SC-01": {
+        "id": "SC-01",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Tổng đơn gồm phí ship thấp hơn tối thiểu 1đ, áp mã bị từ chối, báo chưa đủ đơn tối thiểu",
+        "technique": "BVA",
+        "sources": [
+          "Q-D03-01",
+          "Q-D03-02",
+          "Q-D13-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-02": {
+        "id": "SC-02",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Tổng đơn gồm phí ship đúng bằng tối thiểu, áp mã thành công",
+        "technique": "BVA",
+        "sources": [
+          "Q-D03-01",
+          "Q-D03-02"
+        ],
+        "priority": "P1"
+      },
+      "SC-03": {
+        "id": "SC-03",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Mã % có tiền giảm tính ra vượt trần, hệ thống chỉ giảm bằng trần",
+        "technique": "BVA",
+        "sources": [
+          "Q-D02-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-04": {
+        "id": "SC-04",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Mã % ra tiền giảm có phần lẻ 499đ và 500đ, kiểm làm tròn xuống và lên hàng nghìn",
+        "technique": "BVA",
+        "sources": [
+          "Q-D11-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-05": {
+        "id": "SC-05",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Mã cố định lớn hơn tạm tính 1đ, tiền hàng về 0đ, kiểm phần dư có trừ vào phí ship không",
+        "technique": "BVA",
+        "sources": [
+          "Q-D12-01",
+          "M01"
+        ],
+        "priority": "P1"
+      },
+      "SC-06": {
+        "id": "SC-06",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Áp mã lúc 23:59:59 ngày hết hạn được, áp lúc 00:00:00 hôm sau bị từ chối, giờ theo GMT+7",
+        "technique": "BVA",
+        "sources": [
+          "Q-D04-01",
+          "Q-D04-02"
+        ],
+        "priority": "P1"
+      },
+      "SC-07": {
+        "id": "SC-07",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Tài khoản đã đặt hàng thành công bằng mã, áp lại chính mã đó lần thứ 2 thì bị chặn",
+        "technique": "BVA",
+        "sources": [
+          "Q-D06-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-08": {
+        "id": "SC-08",
+        "step": "2",
+        "group": "BOUNDARY",
+        "scenario": "Tổng đơn đang đúng bằng tối thiểu, đổi địa chỉ giao làm phí ship giảm, tổng đơn tụt dưới tối thiểu, mã được kiểm tra lại",
+        "technique": "BVA",
+        "sources": [
+          "Q-D20-02",
+          "Q-D03-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-09": {
+        "id": "SC-09",
+        "step": "1",
+        "group": "BOUNDARY",
+        "scenario": "Mã Freeship với hóa đơn 199.999đ, 200.000đ, 200.001đ",
+        "technique": "BVA",
+        "sources": [
+          "Q-D01-01",
+          "M03"
+        ],
+        "priority": "P2"
+      },
+      "SC-10": {
+        "id": "SC-10",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Giỏ lẫn sản phẩm thuộc và không thuộc phạm vi mã, hệ thống không cho áp mã",
+        "technique": "EP",
+        "sources": [
+          "Q-D08-02",
+          "M05"
+        ],
+        "priority": "P1"
+      },
+      "SC-11": {
+        "id": "SC-11",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Sửa số tiền giảm trong request gửi lên máy chủ, kiểm hệ thống có chặn không",
+        "technique": "EP",
+        "sources": [
+          "Q-D21-02",
+          "M06"
+        ],
+        "priority": "P1"
+      },
+      "SC-12": {
+        "id": "SC-12",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Đã áp mã A, nhập mã B hợp lệ thì mã B thay mã A; nhập mã B không hợp lệ thì báo lỗi",
+        "technique": "DT",
+        "sources": [
+          "Q-D09-01",
+          "Q-D09-02",
+          "Q-D13-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-13": {
+        "id": "SC-13",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Nhập mã viết thường, có khoảng trắng đầu và cuối, hệ thống tự chuẩn hóa và áp được",
+        "technique": "EP",
+        "sources": [
+          "Q-D10-01",
+          "Q-D10-02"
+        ],
+        "priority": "P2"
+      },
+      "SC-14": {
+        "id": "SC-14",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Nhập chuỗi không trùng mã nào, báo mã không tồn tại ngay dưới ô mã",
+        "technique": "EP",
+        "sources": [
+          "Q-D13-01",
+          "Q-D13-02"
+        ],
+        "priority": "P2"
+      },
+      "SC-15": {
+        "id": "SC-15",
+        "step": "1",
+        "group": "VALIDATION",
+        "scenario": "Khách vãng lai chưa đăng nhập nhập mã, hệ thống không cho áp",
+        "technique": "EP",
+        "sources": [
+          "Q-D07-01"
+        ],
+        "priority": "P2"
+      },
+      "SC-16": {
+        "id": "SC-16",
+        "step": "1",
+        "group": "NEGATIVE",
+        "scenario": "Mã còn 1 lượt, khách khác vừa dùng lượt cuối đúng lúc khách này bấm Áp dụng, báo hết lượt dùng",
+        "technique": "ST",
+        "sources": [
+          "Q-D05-01",
+          "Q-D13-01",
+          "Q-D14-01",
+          "M02"
+        ],
+        "priority": "P1"
+      },
+      "SC-17": {
+        "id": "SC-17",
+        "step": "1",
+        "group": "NEGATIVE",
+        "scenario": "Mất mạng ngay sau khi bấm Áp dụng, đang hiện spinner, kiểm trạng thái mã và lượt tạm giữ khi có mạng lại",
+        "technique": "ST",
+        "sources": [
+          "Q-D22-01",
+          "Q-D14-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-18": {
+        "id": "SC-18",
+        "step": "3",
+        "group": "NEGATIVE",
+        "scenario": "Áp mã ở bước 1, sang bước 3 thì mã hết hạn hoặc bị Admin vô hiệu hóa, bấm Đặt hàng bị từ chối, báo mã không còn hiệu lực",
+        "technique": "ST",
+        "sources": [
+          "Q-D19-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-19": {
+        "id": "SC-19",
+        "step": "3",
+        "group": "NEGATIVE",
+        "scenario": "Mã còn 1 lượt, 2 khách cùng bấm Đặt hàng, đơn ghi nhận trước tại máy chủ thành công, đơn sau báo hết lượt",
+        "technique": "ST",
+        "sources": [
+          "Q-D18-01",
+          "M02"
+        ],
+        "priority": "P1"
+      },
+      "SC-20": {
+        "id": "SC-20",
+        "step": "1",
+        "group": "NEGATIVE",
+        "scenario": "Áp mã xong, giảm số lượng làm tổng đơn dưới tối thiểu, mã tự bị hủy và có thông báo",
+        "technique": "ST",
+        "sources": [
+          "Q-D16-01",
+          "M07"
+        ],
+        "priority": "P1"
+      },
+      "SC-21": {
+        "id": "SC-21",
+        "step": "1",
+        "group": "NEGATIVE",
+        "scenario": "Áp mã % xong, tăng số lượng (vẫn đạt ngưỡng), tiền giảm được tính lại theo giỏ mới",
+        "technique": "EP",
+        "sources": [
+          "Q-D16-02",
+          "M04"
+        ],
+        "priority": "P1"
+      },
+      "SC-22": {
+        "id": "SC-22",
+        "step": "2",
+        "group": "NEGATIVE",
+        "scenario": "Áp mã xong, phiên đăng nhập hết hạn ở bước giao hàng, đăng nhập lại thì mất mã, phải áp lại",
+        "technique": "ST",
+        "sources": [
+          "Q-D16-03",
+          "M07"
+        ],
+        "priority": "P1"
+      },
+      "SC-23": {
+        "id": "SC-23",
+        "step": "3",
+        "group": "NEGATIVE",
+        "scenario": "Đặt hàng bằng mã, thanh toán thẻ hoặc Ví ShopGo thất bại, lượt được hoàn, khách áp lại được",
+        "technique": "ST",
+        "sources": [
+          "Q-D15-01",
+          "Q-D15-02"
+        ],
+        "priority": "P1"
+      },
+      "SC-24": {
+        "id": "SC-24",
+        "step": "4",
+        "group": "NEGATIVE",
+        "scenario": "Đơn đã đặt bằng mã bị hủy sau bước xác nhận, lượt dùng mã được hoàn lại",
+        "technique": "ST",
+        "sources": [
+          "Q-D15-01"
+        ],
+        "priority": "P1"
+      },
+      "SC-25": {
+        "id": "SC-25",
+        "step": "1",
+        "group": "NEGATIVE",
+        "scenario": "Áp mã xong bấm gỡ mã, tổng tiền về ban đầu, kiểm lượt tạm giữ có được nhả không",
+        "technique": "ST",
+        "sources": [
+          "Q-D17-01",
+          "M07"
+        ],
+        "priority": "P1"
+      }
+    },
+    "by_group": {
+      "BOUNDARY": [
+        "SC-01",
+        "SC-02",
+        "SC-03",
+        "SC-04",
+        "SC-05",
+        "SC-06",
+        "SC-07",
+        "SC-08",
+        "SC-09"
+      ],
+      "VALIDATION": [
+        "SC-10",
+        "SC-11",
+        "SC-12",
+        "SC-13",
+        "SC-14",
+        "SC-15"
+      ],
+      "NEGATIVE": [
+        "SC-16",
+        "SC-17",
+        "SC-18",
+        "SC-19",
+        "SC-20",
+        "SC-21",
+        "SC-22",
+        "SC-23",
+        "SC-24",
+        "SC-25"
+      ]
+    }
+  }
+}

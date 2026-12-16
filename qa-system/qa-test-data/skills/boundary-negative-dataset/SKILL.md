@@ -14,8 +14,9 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 | | File | Lấy gì |
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp BOUNDARY, INVALID, NULL_EMPTY, SPECIAL |
+| Đầu vào | knowledge/_data_spec.json | Giá trị `min`, `max`, `minLength`, `maxLength`, `step` cho `calc:` |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset biên bắt buộc có" |
-| Đầu vào | OUTPUT/test_scenarios.md | Bảng giá trị biên (nếu đã có từ Module 3) |
+| Đầu vào | OUTPUT/test_design_index.json (hoặc OUTPUT/test_scenarios.md) | Bảng giá trị biên và 3 nhóm scenario (`BOUNDARY`, `VALIDATION`, `NEGATIVE`) |
 | Đầu ra | OUTPUT/test_data/boundary_negative.md | Bảng dữ liệu biên và sai, từ 12 bản ghi |
 
 ## Nguyên tắc bản ghi có mục đích
@@ -26,6 +27,7 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 - Cột # ghi B-01, B-02... Bảng khác gọi bản ghi biên bằng số này, vì có bản ghi không có giá trị khóa.
 - Cột Lớp ghi 1 trong 4: BOUNDARY, INVALID, NULL_EMPTY, SPECIAL.
 - Cột của bảng: #, các field theo đúng thứ tự và đúng tên ở cột Field của knowledge/test-data-conventions.md, rồi Lớp, Test Purpose.
+- Sinh bằng `node qa-system/qa-test-data/tools/data-gen.js --mode cases`: dựng schema với `base_entity` (hoặc `base_fields` dùng `spec:`) và mảng `cases`, mỗi ca chỉ ghi đè đúng 1 field bằng `calc:` (cho biên `min - 1`, `min + 1`, `max + 1`, `run_date - 1d`, độ dài chuỗi) hoặc `const:` (cho `NULL`, `SPECIAL`), rồi xuất ra bảng `OUTPUT/test_data/boundary_negative.md`.
 
 ## Bắt buộc có
 

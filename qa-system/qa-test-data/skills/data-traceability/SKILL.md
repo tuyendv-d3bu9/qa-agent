@@ -13,7 +13,7 @@ Biết test case nào dùng bản ghi nào. Khi dữ liệu đổi thì biết t
 
 | | File | Lấy gì |
 |---|---|---|
-| Đầu vào | OUTPUT/test_cases.md | Test case, ô Test Data ghi [CAN_DU_LIEU] |
+| Đầu vào | OUTPUT/test_cases.json (hoặc OUTPUT/test_cases.md) | Test case, ô Test Data ghi [CAN_DU_LIEU] |
 | Đầu vào | OUTPUT/test_ideas.md | Dùng khi chưa có test_cases.md |
 | Đầu vào | OUTPUT/test_data/dataset.md, boundary_negative.md | Bản ghi đã duyệt |
 | Đầu ra | OUTPUT/test_data/traceability.md | Bảng nối |

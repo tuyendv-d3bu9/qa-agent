@@ -22,6 +22,9 @@
     "view_project_rules": "knowledge/_project.md",
     "view_glossary_terms": "knowledge/_glossary.md",
     "sut_profile": "knowledge/_sut.json",
+    "data_spec": "knowledge/_data_spec.json",
+    "export_design_json_command": "node qa-system/qa-test-design/tools/export-design-json.js",
+    "qa_test_data_exclusive_tool": "qa-system/qa-test-data/tools/data-gen.js",
     "exploratory_charter": "qa-system/qa-test-design/skills/exploratory-charter/SKILL.md"
   },
   "specialized_agents": {

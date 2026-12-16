@@ -8,6 +8,7 @@
     "gate:init": "node qa-system/tools/gate.js init",
     "gate:check": "node qa-system/tools/gate.js check",
     "gate:status": "node qa-system/tools/gate.js status",
+    "design:json": "node qa-system/qa-test-design/tools/export-design-json.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -15,6 +16,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@faker-js/faker": "^10.6.0",
     "mammoth": "^1.13.0",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2"
