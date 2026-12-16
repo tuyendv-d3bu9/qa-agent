@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ShopGo",
+  "locale": "vi",
+  "currency": "VND",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "updated_at": "2026-12-16T19:00:00+07:00",
+  "specs": {
+    "voucher": {
+      "entity": "vouchers",
+      "description": "Mã giảm giá (Function D) tại trang Thanh toán ShopGo",
+      "source": "qa-analyst",
+      "updated_at": "2026-12-16T19:00:00+07:00",
+      "primary_key": "code",
+      "fields": {
+        "code": {
+          "label": "Mã",
+          "type": "string",
+          "required": true,
+          "unique": true,
+          "minLength": 5,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]{5,12}$",
+          "transform": ["trim", "uppercase"],
+          "examples": ["SALE15", "GIAM50K", "FREESHIP200", "TET2026"],
+          "source": "qa",
+          "rule_refs": ["Q-D10-01", "Q-D10-02"]
+        },
+        "discount_type": {
+          "label": "Loại",
+          "type": "enum",
+          "required": true,
+          "enum": ["Percent", "Fixed", "Freeship"],
+          "examples": ["Percent", "Fixed", "Freeship"],
+          "source": "qa-analyst",
+          "rule_refs": ["BR-01", "Q-D01-01"]
+        },
+        "discount_value": {
+          "label": "Giá trị giảm",
+          "type": "number",
+          "required": true,
+          "variants": {
+            "Percent": { "min": 1, "max": 100, "step": 1, "gen_min": 5, "gen_max": 30, "unit": "%" },
+            "Fixed": { "min": 1000, "max": 500000, "step": 1000, "gen_min": 10000, "gen_max": 200000, "gen_step": 10000, "unit": "VND" },
+            "Freeship": { "required": false, "value": null }
+          },
+          "examples": [10, 15, 20, 50000],
+          "source": "qa",
+          "rule_refs": ["BR-01", "Q-D02-01", "Q-D11-01"],
+          "variant_by": "discount_type"
+        },
+        "max_discount": {
+          "label": "Trần giảm",
+          "type": "number",
+          "required": false,
+          "variants": {
+            "Percent": { "required": true, "min": 10000, "max": 500000, "step": 1000, "gen_min": 20000, "gen_max": 200000, "gen_step": 10000, "unit": "VND" },
+            "Fixed": { "value": null },
+            "Freeship": { "value": null }
+          },
+          "examples": [30000, 50000, 100000],
+          "source": "qa-analyst",
+          "rule_refs": ["Q-D02-01"],
+          "variant_by": "discount_type"
+        },
+        "min_order": {
+          "label": "Đơn hàng tối thiểu",
+          "type": "number",
+          "required": true,
+          "min": 0,
+          "step": 1000,
+          "variants": {
+            "Freeship": { "default": 200000 }
+          },
+          "examples": [0, 150000, 200000, 300000, 500000],
+          "source": "qa-analyst",
+          "rule_refs": ["BR-02", "Q-D01-01", "Q-D03-01", "Q-D03-02"],
+          "gen_min": 100000,
+          "gen_max": 1000000,
+          "gen_step": 50000,
+          "variant_by": "discount_type"
+        },
+        "expiry_date": {
+          "label": "Ngày hết hạn",
+          "type": "date",
+          "format": "YYYY-MM-DD",
+          "required": true,
+          "expiry_time": "23:59:59",
+          "timezone": "GMT+7",
+          "variants": {
+            "Active": { "min_days": 0, "gen_max_days": 180 },
+            "Expired": { "max_days": -1, "gen_min_days": -60 },
+            "Disabled": { "gen_min_days": -30, "gen_max_days": 90 }
+          },
+          "source": "qa-analyst",
+          "rule_refs": ["BR-03", "Q-D04-01", "Q-D04-02"],
+          "variant_by": "status"
+        },
+        "usage_limit": {
+          "label": "Lượt dùng",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 10000,
+          "step": 1,
+          "examples": [50, 100, 200, 500, 1000],
+          "source": "qa-analyst",
+          "rule_refs": ["Q-D05-01"],
+          "gen_min": 100,
+          "gen_max": 5000,
+          "gen_step": 100
+        },
+        "used_count": {
+          "label": "Đã dùng",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max_ref": "usage_limit",
+          "step": 1,
+          "examples": [0, 10, 120, 195],
+          "source": "qa-analyst",
+          "rule_refs": ["Q-D05-01"]
+        },
+        "status": {
+          "label": "Trạng thái",
+          "type": "enum",
+          "required": true,
+          "enum": ["Active", "Expired", "Disabled"],
+          "examples": ["Active", "Expired", "Disabled"],
+          "source": "qa",
+          "rule_refs": ["BR-03", "Q-D19-01"]
+        }
+      },
+      "constraints": [
+        {
+          "id": "C-01",
+          "rule": "used_count <= usage_limit",
+          "description": "Lượt đã dùng không vượt quá giới hạn lượt dùng",
+          "source": "qa-analyst"
+        },
+        {
+          "id": "C-02",
+          "rule": "discount_type == 'Percent' => max_discount != null; else max_discount == null",
+          "description": "Chỉ mã Percent có trần giảm; Fixed và Freeship để trống trần giảm",
+          "source": "qa-analyst"
+        },
+        {
+          "id": "C-03",
+          "rule": "discount_type == 'Freeship' => discount_value == null",
+          "description": "Mã Freeship để trống giá trị giảm",
+          "source": "qa-analyst"
+        },
+        {
+          "id": "C-04",
+          "rule": "status == 'Expired' => expiry_date < run_date; status == 'Active' => expiry_date >= run_date",
+          "description": "Ngày hết hạn khớp với trạng thái Active/Expired",
+          "source": "qa-analyst"
+        }
+      ],
+      "constants": {
+        "currency": "VND",
+        "rounding_step_vnd": 1000,
+        "max_vouchers_per_order": 1,
+        "max_uses_per_account": 1,
+        "freeship_default_min_order": 200000
+      }
+    }
+  }
+}

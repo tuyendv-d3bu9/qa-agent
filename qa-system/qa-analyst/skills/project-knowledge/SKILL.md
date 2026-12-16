@@ -34,4 +34,4 @@ Chạy cuối Pha 2, sau skill `requirement-autopsy-report`.
 ## Đầu ra
 
 1. Dùng khuôn `qa-system/templates/knowledge/_template.md`, ghi `knowledge/features/<feature>.md`. `<feature>` tra `knowledge/_system_map.json` mục `features_inventory` (dự án hiện tại: voucher -> `knowledge/features/voucher.md`).
-2. Cập nhật `knowledge/_data_spec.json` mục `specs.<feature>` phục vụ `qa-test-data`.
+2. Cập nhật `knowledge/_data_spec.json` mục `specs.<feature>` phục vụ `qa-test-data`, giữ các khóa đang có (`variant_by`, `max_ref`, `default`, `min_days`, `max_days`, `gen_...`).

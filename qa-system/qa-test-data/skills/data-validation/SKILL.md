@@ -49,7 +49,15 @@ Dataset biên và sai cố ý vi phạm rule. Với bảng này chỉ kiểm: m�
 3. Kết luận: DAT nếu không có lỗi, KHONG_DAT nếu có. Không có lỗi thì bảng lỗi để 1 dòng ghi KHONG_CO_LOI ở cột Lỗi.
 4. Hai dòng Kết luận và Duyệt viết đúng mẫu, không in đậm, không thêm chữ phía sau.
 5. Dòng Duyệt ghi CHUA_DUYET. Ghi xong thì dừng, chờ người duyệt. Người duyệt xong mới xuất file.
-6. Người dùng báo đã duyệt: sửa dataset.md và boundary_negative.md theo cột Gợi ý sửa, rồi đổi dòng Duyệt thành DA_DUYET. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi kết quả vào cột Gợi ý sửa của dòng lỗi đó: thêm "Đã sửa". Dòng Kết luận giữ nguyên, vì đó là kết quả lần kiểm. Kết luận DAT thì chỉ đổi dòng Duyệt.
+6. Người dùng báo đã duyệt: sửa dataset.schema.json và boundary.schema.json theo cột Gợi ý sửa, chạy lại tool để ra dataset.md và boundary_negative.md mới, rồi đổi dòng Duyệt thành DA_DUYET. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi kết quả vào cột Gợi ý sửa của dòng lỗi đó: thêm "Đã sửa". Dòng Kết luận giữ nguyên, vì đó là kết quả lần kiểm. Kết luận DAT thì chỉ đổi dòng Duyệt.
+
+## Gọi tool
+
+Tool đã kiểm khoảng giá trị, định dạng, ngày, khóa trùng. AI kiểm phần tool không hiểu: đủ tình huống bắt buộc chưa, có giống thật không, bản ghi gắn test case có đúng điều kiện trong test case không.
+
+1. Mở test case đã gắn ở cột Ghi chú bằng `node qa-system/qa-test-data/tools/data-gen.js --lookup-tc <ID>` để đối chiếu.
+2. Cột Gợi ý sửa ghi sửa nhóm nào hoặc ca nào trong file .schema.json.
+3. Người dùng đã duyệt: sửa file .schema.json, chạy lại đúng lệnh sinh dataset.md hoặc boundary_negative.md. Không sửa file .md dữ liệu bằng tay.
 
 ## Khuôn đầu ra
 

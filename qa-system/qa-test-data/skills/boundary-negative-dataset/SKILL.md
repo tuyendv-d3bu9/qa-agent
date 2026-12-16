@@ -14,9 +14,8 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 | | File | Lấy gì |
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp BOUNDARY, INVALID, NULL_EMPTY, SPECIAL |
-| Đầu vào | knowledge/_data_spec.json | Giá trị `min`, `max`, `minLength`, `maxLength`, `step` cho `calc:` |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset biên bắt buộc có" |
-| Đầu vào | OUTPUT/test_design_index.json (hoặc OUTPUT/test_scenarios.md) | Bảng giá trị biên và 3 nhóm scenario (`BOUNDARY`, `VALIDATION`, `NEGATIVE`) |
+| Đầu vào | OUTPUT/test_scenarios.md | Bảng giá trị biên (nếu đã có từ Module 3) |
 | Đầu ra | OUTPUT/test_data/boundary_negative.md | Bảng dữ liệu biên và sai, từ 12 bản ghi |
 
 ## Nguyên tắc bản ghi có mục đích
@@ -27,7 +26,6 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 - Cột # ghi B-01, B-02... Bảng khác gọi bản ghi biên bằng số này, vì có bản ghi không có giá trị khóa.
 - Cột Lớp ghi 1 trong 4: BOUNDARY, INVALID, NULL_EMPTY, SPECIAL.
 - Cột của bảng: #, các field theo đúng thứ tự và đúng tên ở cột Field của knowledge/test-data-conventions.md, rồi Lớp, Test Purpose.
-- Sinh bằng `node qa-system/qa-test-data/tools/data-gen.js --mode cases`: dựng schema với `base_entity` (hoặc `base_fields` dùng `spec:`) và mảng `cases`, mỗi ca chỉ ghi đè đúng 1 field bằng `calc:` (cho biên `min - 1`, `min + 1`, `max + 1`, `run_date - 1d`, độ dài chuỗi) hoặc `const:` (cho `NULL`, `SPECIAL`), rồi xuất ra bảng `OUTPUT/test_data/boundary_negative.md`.
 
 ## Bắt buộc có
 
@@ -41,6 +39,28 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 | Ngày mâu thuẫn trạng thái | Field Ngày có liên quan tới trạng thái |
 
 Mục "Dataset biên bắt buộc có" trong knowledge/test-data-conventions.md là danh sách phải có: mỗi giá trị ở cột Ví dụ là 1 bản ghi. Bảng trên dùng để nghĩ thêm điểm biên cho field mà mục đó chưa nhắc; điểm nào đã có trong mục đó thì không thêm bản ghi thứ hai.
+
+## Gọi tool
+
+Bản ghi do tool sinh, AI không gõ tay. Tool tự đánh số B-xx và báo lỗi nếu 1 bản ghi sai quá 1 field.
+
+1. Xem biên: `node qa-system/qa-test-data/tools/data-gen.js --lookup-spec <entity>`. Chỉ min, max, max_ref, minLength, maxLength, min_days, max_days là biên. Các khóa bắt đầu bằng gen_ không phải biên.
+2. Viết OUTPUT/test_data/boundary.schema.json: entity, run_date giống dataset.schema.json, seed 42, base là 1 bản ghi hợp lệ dùng const:, riêng khóa dùng gen:template(BIEN{n}). cases là các ca.
+3. Mỗi ca có data_class, test_purpose, overrides đúng 1 field. Cần loại khác thì đổi các field hợp lệ trong setup.
+
+| Cần | Viết ở overrides |
+|---|---|
+| Tại biên | spec:<entity>.<field>.min |
+| Ngay ngoài biên | calc:spec:<entity>.<field>.max + 1 |
+| Biên theo loại | calc:spec:<entity>.<field>(<Loại>).min - 1 |
+| Quá độ dài | calc:repeat("A", spec:<entity>.<field>.maxLength + 1) |
+| Ngày hôm qua | calc:run_date - 1d |
+| Bỏ trống | const:NULL |
+| Sai định dạng, ký tự lạ | const:SALE@20, const:10.5 |
+
+4. Có đủ mục "Dataset biên bắt buộc có" của knowledge/test-data-conventions.md, mỗi ví dụ 1 ca.
+5. Chạy: `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/boundary.schema.json --format md --out OUTPUT/test_data/boundary_negative.md`
+6. Tool báo LOI thì sửa schema rồi chạy lại. Không sửa tool, không sửa boundary_negative.md bằng tay.
 
 ## Khuôn đầu ra
 

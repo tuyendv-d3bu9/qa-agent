@@ -14,9 +14,8 @@ Sinh bộ dữ liệu giống thật để test luồng bình thường. Dữ li
 | | File | Lấy gì |
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp VALID của từng field |
-| Đầu vào | knowledge/_data_spec.json | Cấu hình field, variants, constraints để dùng `spec:` |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset thực tế bắt buộc có", mục "Thế nào là sát nghiệp vụ" |
-| Đầu vào | OUTPUT/test_cases.json, OUTPUT/test_design_index.json | Tra cứu nhanh `needs_data_ids`, vùng rủi ro `P1`, Top 3 Viewpoint, kỹ thuật DT/ST |
+| Đầu vào | OUTPUT/test_cases.md | Các ô [CAN_DU_LIEU] mô tả dữ liệu cần có |
 | Đầu ra | OUTPUT/test_data/dataset.md | Bảng dữ liệu, từ 20 bản ghi trở lên |
 
 ## Thế nào là sát nghiệp vụ
@@ -40,9 +39,31 @@ Mức cụ thể của dự án đang test nằm ở mục "Thế nào là sát 
 5. Mỗi giá trị của field Danh sách có ít nhất 1 bản ghi.
 6. Làm đủ mục "Dataset thực tế bắt buộc có" trong knowledge/test-data-conventions.md.
 7. Mọi giá trị nằm trong khoảng hợp lệ ở cột Rule của data_class.md.
-8. Đọc `needs_data_ids` trong `OUTPUT/test_cases.json` (hoặc dùng `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`) và vùng `P1` trong `OUTPUT/test_design_index.json`. Mỗi điều kiện về dữ liệu có ít nhất 1 bản ghi hợp, ưu tiên nhiều biến thể cho vùng `P1`.
-9. Dùng `node qa-system/qa-test-data/tools/data-gen.js` (kết hợp `spec:` và `gen:`) để sinh dữ liệu nền, sau đó rà soát và bổ sung tình huống nghiệp vụ đặc thù vào `OUTPUT/test_data/dataset.md`.
-10. Số tiền viết có dấu chấm phân cách nghìn: 200.000. Ô không có giá trị để trống.
+8. Đọc các ô [CAN_DU_LIEU] trong test_cases.md. Mỗi điều kiện về dữ liệu có ít nhất 1 bản ghi hợp.
+9. Số tiền viết có dấu chấm phân cách nghìn: 200.000. Ô không có giá trị để trống.
+
+## Gọi tool
+
+Bản ghi do tool sinh, AI không gõ tay. Mục này quyết định cách ghi file, mục Cách làm quyết định nội dung.
+
+1. Xem test case cần gì: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`. Cần Precondition, Steps thì `--lookup-tc <ID>`. Vùng P1 xem ở OUTPUT/test_design_index.json.
+2. Gom các test case cần cùng loại bản ghi vào 1 nhóm. Điều kiện về dữ liệu không thuộc bản ghi của feature (tài khoản, giỏ hàng, địa chỉ, môi trường) thì bỏ qua, bước truy vết sẽ ghi THIEU_DU_LIEU.
+3. Viết OUTPUT/test_data/dataset.schema.json: entity là khóa trong specs của knowledge/_data_spec.json, seed 42, run_date là ngày chạy, groups là các nhóm. Tổng count từ 20. Mỗi nhóm có note nói rõ tình huống, tc là các test case dùng được mọi bản ghi của nhóm.
+4. Field nào để tool tự sinh thì không ghi. Chỉ ghi field quyết định tình huống. Khóa thì nhóm nào cũng ghi, không ghi sẽ ra chuỗi ngẫu nhiên. Test case cần bản ghi còn lượt, còn hạn thì ghi rõ 2 field đó, vì tool tự sinh có thể ra bản ghi hết lượt:
+
+| Cần | Viết |
+|---|---|
+| Giá trị cố định của tình huống | const:Active |
+| Khóa gợi nhớ, khớp giá trị | gen:template(SALE{discount_value}), gen:template(GIAM{discount_value:k}K) |
+| Khóa theo dịp | gen:enum(TETSALE,NOEL2026). Khóa có số tiền hoặc số % thì dùng gen:template, để khóa khớp giá trị |
+| Còn lượt | calc:row.usage_limit - 50, hoặc gen:int(0,90) |
+| Ngày quanh ngày chạy | gen:date_rel(0,7), calc:run_date, calc:run_date - 1d |
+| Liên quan field khác | calc:row.usage_limit, calc:row.usage_limit - 3 |
+
+5. Có đủ mục "Dataset thực tế bắt buộc có" của knowledge/test-data-conventions.md, mỗi dòng ít nhất 1 nhóm. Nhóm nào cần giá trị trên danh sách nào thì ghi const: cho field đó, không để ngẫu nhiên.
+6. Chạy: `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/dataset.schema.json --format md --out OUTPUT/test_data/dataset.md`
+7. Tool báo LOI thì sửa schema rồi chạy lại. Không sửa tool, không sửa dataset.md bằng tay.
+8. Đọc tc_missing trong kết quả: test case nào có bản ghi hợp mà chưa gắn thì gắn thêm. Còn lại là test case không cần bản ghi của feature, ví dụ cần mã không tồn tại, để nguyên.
 
 ## Khuôn đầu ra
 

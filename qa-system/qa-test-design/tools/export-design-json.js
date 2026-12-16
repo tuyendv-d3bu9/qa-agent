@@ -7,7 +7,7 @@
  *   - OUTPUT/test_design_index.json
  *
  * Cách dùng:
- *   node qa-system/tools/export-design-json.js [--out-dir OUTPUT]
+ *   node qa-system/qa-test-design/tools/export-design-json.js [--out-dir OUTPUT]
  */
 
 const fs = require('fs');

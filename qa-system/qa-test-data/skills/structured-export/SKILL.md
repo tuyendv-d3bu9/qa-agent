@@ -58,6 +58,17 @@ Mở OUTPUT/test_data/validation_report.md. Dòng Duyệt chưa là DA_DUYET th�
 - Một mảng, mỗi bản ghi là 1 object, key là tên cột xuất.
 - Số để dạng số, không bọc nháy.
 
+## Gọi tool
+
+Đã DA_DUYET thì chạy 4 lệnh, không tự viết file:
+
+1. `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/dataset.schema.json --format csv --out OUTPUT/test_data/dataset.csv`
+2. `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/dataset.schema.json --format sql --out OUTPUT/test_data/dataset.sql`
+3. `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/dataset.schema.json --format json --out OUTPUT/test_data/dataset.json`
+4. `node qa-system/qa-test-data/tools/data-gen.js --schema OUTPUT/test_data/boundary.schema.json --format csv --out OUTPUT/test_data/boundary_negative.csv`
+
+Cùng schema, cùng seed nên 4 file khớp với 2 file .md đã duyệt. Không đổi schema, seed, run_date ở bước này.
+
 ## Khuôn đầu ra
 
 Dùng khuôn assets/export-format.md

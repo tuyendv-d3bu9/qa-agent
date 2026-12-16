@@ -13,7 +13,7 @@ Biết test case nào dùng bản ghi nào. Khi dữ liệu đổi thì biết t
 
 | | File | Lấy gì |
 |---|---|---|
-| Đầu vào | OUTPUT/test_cases.json (hoặc OUTPUT/test_cases.md) | Test case, ô Test Data ghi [CAN_DU_LIEU] |
+| Đầu vào | OUTPUT/test_cases.md | Test case, ô Test Data ghi [CAN_DU_LIEU] |
 | Đầu vào | OUTPUT/test_ideas.md | Dùng khi chưa có test_cases.md |
 | Đầu vào | OUTPUT/test_data/dataset.md, boundary_negative.md | Bản ghi đã duyệt |
 | Đầu ra | OUTPUT/test_data/traceability.md | Bảng nối |
@@ -35,6 +35,12 @@ Biết test case nào dùng bản ghi nào. Khi dữ liệu đổi thì biết t
 2. Mỗi test case chọn bản ghi đúng điều kiện trong Precondition và Steps.
 3. Ghi lớp dữ liệu của bản ghi.
 4. Liệt kê bản ghi KHONG_GAN và test case THIEU_DU_LIEU ở cuối.
+
+## Gọi tool
+
+1. Danh sách test case cần dữ liệu: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`.
+2. Nối theo cột Ghi chú của dataset.md: bản ghi ghi "Dùng cho <ID>" thì nối với test case đó.
+3. Test case chưa được nối: tìm bản ghi phù hợp trong boundary_negative.md, không có thì ghi THIEU_DU_LIEU.
 
 ## Khuôn đầu ra
 

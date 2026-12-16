@@ -4,13 +4,13 @@
   "locale": "vi",
   "currency": "VND",
   "timezone": "Asia/Ho_Chi_Minh",
-  "updated_at": "2026-12-07T20:57:00+07:00",
+  "updated_at": "2026-12-16T19:00:00+07:00",
   "specs": {
     "voucher": {
       "entity": "vouchers",
       "description": "Mã giảm giá (Function D) tại trang Thanh toán ShopGo",
       "source": "qa-analyst",
-      "updated_at": "2026-12-07T20:57:00+07:00",
+      "updated_at": "2026-12-16T19:00:00+07:00",
       "primary_key": "code",
       "fields": {
         "code": {
@@ -39,49 +39,46 @@
           "label": "Giá trị giảm",
           "type": "number",
           "required": true,
-          "required_unless": { "field": "discount_type", "equals": "Freeship" },
           "variants": {
-            "Percent": { "min": 1, "max": 100, "step": 1, "unit": "%" },
-            "Fixed": { "min": 1000, "max": 500000, "step": 1000, "unit": "VND" },
-            "Freeship": { "nullable": true, "value": null }
+            "Percent": { "min": 1, "max": 100, "step": 1, "gen_min": 5, "gen_max": 30, "unit": "%" },
+            "Fixed": { "min": 1000, "max": 500000, "step": 1000, "gen_min": 10000, "gen_max": 200000, "gen_step": 10000, "unit": "VND" },
+            "Freeship": { "required": false, "value": null }
           },
-          "min": 1,
-          "max": 100,
-          "step": 1,
           "examples": [10, 15, 20, 50000],
           "source": "qa",
-          "rule_refs": ["BR-01", "Q-D02-01", "Q-D11-01"]
+          "rule_refs": ["BR-01", "Q-D02-01", "Q-D11-01"],
+          "variant_by": "discount_type"
         },
         "max_discount": {
           "label": "Trần giảm",
           "type": "number",
           "required": false,
-          "required_when": { "field": "discount_type", "equals": "Percent" },
           "variants": {
-            "Percent": { "min": 10000, "max": 500000, "step": 5000, "unit": "VND" },
-            "Fixed": { "nullable": true, "value": null },
-            "Freeship": { "nullable": true, "value": null }
+            "Percent": { "required": true, "min": 10000, "max": 500000, "step": 1000, "gen_min": 20000, "gen_max": 200000, "gen_step": 10000, "unit": "VND" },
+            "Fixed": { "value": null },
+            "Freeship": { "value": null }
           },
-          "min": 10000,
-          "max": 500000,
-          "step": 5000,
           "examples": [30000, 50000, 100000],
           "source": "qa-analyst",
-          "rule_refs": ["Q-D02-01"]
+          "rule_refs": ["Q-D02-01"],
+          "variant_by": "discount_type"
         },
         "min_order": {
           "label": "Đơn hàng tối thiểu",
           "type": "number",
           "required": true,
           "min": 0,
-          "max": 5000000,
-          "step": 10000,
+          "step": 1000,
           "variants": {
-            "Freeship": { "default": 200000, "min": 0, "max": 5000000, "step": 10000 }
+            "Freeship": { "default": 200000 }
           },
           "examples": [0, 150000, 200000, 300000, 500000],
           "source": "qa-analyst",
-          "rule_refs": ["BR-02", "Q-D01-01", "Q-D03-01", "Q-D03-02"]
+          "rule_refs": ["BR-02", "Q-D01-01", "Q-D03-01", "Q-D03-02"],
+          "gen_min": 100000,
+          "gen_max": 1000000,
+          "gen_step": 50000,
+          "variant_by": "discount_type"
         },
         "expiry_date": {
           "label": "Ngày hết hạn",
@@ -91,12 +88,13 @@
           "expiry_time": "23:59:59",
           "timezone": "GMT+7",
           "variants": {
-            "Active": { "offset_days_min": 0, "offset_days_max": 180 },
-            "Expired": { "offset_days_min": -60, "offset_days_max": -1 },
-            "Disabled": { "offset_days_min": -30, "offset_days_max": 90 }
+            "Active": { "min_days": 0, "gen_max_days": 180 },
+            "Expired": { "max_days": -1, "gen_min_days": -60 },
+            "Disabled": { "gen_min_days": -30, "gen_max_days": 90 }
           },
           "source": "qa-analyst",
-          "rule_refs": ["BR-03", "Q-D04-01", "Q-D04-02"]
+          "rule_refs": ["BR-03", "Q-D04-01", "Q-D04-02"],
+          "variant_by": "status"
         },
         "usage_limit": {
           "label": "Lượt dùng",
@@ -107,7 +105,10 @@
           "step": 1,
           "examples": [50, 100, 200, 500, 1000],
           "source": "qa-analyst",
-          "rule_refs": ["Q-D05-01"]
+          "rule_refs": ["Q-D05-01"],
+          "gen_min": 100,
+          "gen_max": 5000,
+          "gen_step": 100
         },
         "used_count": {
           "label": "Đã dùng",
