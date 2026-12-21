@@ -42,10 +42,6 @@ Xem knowledge/test-data-conventions.md
 3. Mỗi dòng ghi nguồn: mã rule trong file rule của feature (Q-ID, BR-xx, hoặc mã khác file đó dùng), hoặc QUY_UOC.
 4. Gộp mọi field vào 1 bảng.
 
-## Khuôn đầu ra
-
-Dùng khuôn assets/data_class.md
-
 ## Gọi tool
 
 Trước khi phân lớp, đồng bộ JSON thiết kế (nếu có `OUTPUT/test_cases.md`) và tra nhanh spec bằng tool:
@@ -55,6 +51,10 @@ Trước khi phân lớp, đồng bộ JSON thiết kế (nếu có `OUTPUT/test
 3. Xem danh sách test case có `[CAN_DU_LIEU]`: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`
 4. Xem nhanh 1 test case hoặc 1 scenario biên khi cần: `node qa-system/qa-test-data/tools/data-gen.js --lookup-tc <ID>` hoặc `--lookup-sc <SC-ID>`
 
+
+## Khuôn đầu ra
+
+Dùng khuôn assets/data_class.md
 ## Ví dụ
 
 Ví dụ với dự án mẫu ShopGo, feature voucher:
