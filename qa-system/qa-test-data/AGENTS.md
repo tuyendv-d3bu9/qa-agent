@@ -14,26 +14,31 @@ Có OUTPUT/test_cases.md thì trước bước 1 và bước 2 chạy node qa-sy
 Thiếu file rule của feature, thiếu knowledge/test-data-conventions.md, thiếu spec của feature trong knowledge/_data_spec.json, hoặc thiếu cả test_cases.md lẫn test_ideas.md thì dừng, báo người dùng làm bước trước.
 
 ## Công cụ
-Chỉ agent này dùng node qa-system/qa-test-data/tools/data-gen.js. Phân việc:
+Chỉ agent này dùng `node qa-system/qa-test-data/tools/data-gen.js` (và chạy `node qa-system/qa-test-design/tools/export-design-json.js` khi cần làm mới JSON thiết kế). Phân việc:
 
 | Ai | Làm gì |
 |---|---|
-| Test case | Nói cần dữ liệu gì, ở ô [CAN_DU_LIEU] |
-| Skill | Dạy AI đổi nhu cầu đó thành schema |
-| AI | Viết dataset.schema.json và boundary.schema.json trong OUTPUT/test_data/ |
-| Tool | Đọc schema, sinh bản ghi bằng faker.js, tự kiểm, ghi file |
+| Test case | Nói cần dữ liệu gì, ở ô `[CAN_DU_LIEU]` |
+| Skill | Dạy AI đổi nhu cầu đó thành schema và cách gọi tool ở từng bước |
+| AI | Tra spec/test case bằng tool, viết `dataset.schema.json` và `boundary.schema.json` trong `OUTPUT/test_data/`, kiểm phần nghiệp vụ và lập bảng truy vết |
+| Tool | Đọc schema, sinh bản ghi bằng `@faker-js/faker`, tự kiểm rule/định dạng/khóa trùng, xuất `md`/`csv`/`sql`/`json` |
 
-Cách gọi nằm ở mục "Gọi tool" của từng skill. Không gõ tay bản ghi. Không sửa tool khi đang chạy chặng; tool sai thì dừng, báo người dùng.
+Nhóm lệnh của `data-gen.js` theo từng giai đoạn:
+- Tra cứu (bước 1, 2, 3, 4, 6): `--lookup-spec <entity>`, `--list-needs-data`, `--lookup-tc <ID>`, `--lookup-sc <SC-ID>`
+- Sinh bảng Markdown (bước 2, 3, và chạy lại sau bước 4): `--schema OUTPUT/test_data/<tên>.schema.json --format md --out OUTPUT/test_data/<tên>.md`
+- Xuất file cấu trúc (bước 5): `--schema ... --format csv|sql|json --out ...`
+
+Cách gọi chi tiết nằm ở mục "Gọi tool" của từng skill. Không gõ tay bản ghi, không tự xuất tay CSV/SQL/JSON. Không sửa tool khi đang chạy chặng; tool sai thì dừng, báo người dùng.
 
 ## Luồng
-| Bước | Skill | Ghi |
-|---|---|---|
-| 1 | skills/data-class-analysis/SKILL.md | OUTPUT/test_data/data_class.md |
-| 2 | skills/realistic-dataset/SKILL.md | OUTPUT/test_data/dataset.md |
-| 3 | skills/boundary-negative-dataset/SKILL.md | OUTPUT/test_data/boundary_negative.md |
-| 4 | skills/data-validation/SKILL.md | OUTPUT/test_data/validation_report.md |
-| 5 | skills/structured-export/SKILL.md | OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json, boundary_negative.csv |
-| 6 | skills/data-traceability/SKILL.md | OUTPUT/test_data/traceability.md |
+| Bước | Skill | Tool chính | Ghi |
+|---|---|---|---|
+| 1 | skills/data-class-analysis/SKILL.md | `export-design-json.js`, `data-gen.js --lookup-spec / --list-needs-data / --lookup-tc / --lookup-sc` | OUTPUT/test_data/data_class.md |
+| 2 | skills/realistic-dataset/SKILL.md | `data-gen.js --list-needs-data / --lookup-tc`, `--schema dataset.schema.json --format md` | OUTPUT/test_data/dataset.schema.json, dataset.md |
+| 3 | skills/boundary-negative-dataset/SKILL.md | `data-gen.js --lookup-spec / --lookup-sc`, `--schema boundary.schema.json --format md` | OUTPUT/test_data/boundary.schema.json, boundary_negative.md |
+| 4 | skills/data-validation/SKILL.md | `data-gen.js --lookup-tc` (và chạy lại `--format md` sau khi duyệt) | OUTPUT/test_data/validation_report.md |
+| 5 | skills/structured-export/SKILL.md | `data-gen.js --format csv|sql|json` | OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json, boundary_negative.csv |
+| 6 | skills/data-traceability/SKILL.md | `data-gen.js --list-needs-data / --lookup-tc` | OUTPUT/test_data/traceability.md |
 
 ## Cách làm tiếp và điểm dừng
 - QA Leader giao chặng nào thì làm đúng bước đó, xong thì quay lại QA Leader.

@@ -15,8 +15,11 @@ Sinh bộ dữ liệu giống thật để test luồng bình thường. Dữ li
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp VALID của từng field |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset thực tế bắt buộc có", mục "Thế nào là sát nghiệp vụ" |
-| Đầu vào | OUTPUT/test_cases.md | Các ô [CAN_DU_LIEU] mô tả dữ liệu cần có |
-| Đầu ra | OUTPUT/test_data/dataset.md | Bảng dữ liệu, từ 20 bản ghi trở lên |
+| Đầu vào | knowledge/_data_spec.json | Spec field và `variants` để tool tự sinh giá trị mặc định |
+| Đầu vào | OUTPUT/test_cases.json | Các test case `[CAN_DU_LIEU]` (`--list-needs-data`, `--lookup-tc`) |
+| Đầu vào | OUTPUT/test_design_index.json | Vùng rủi ro P1 và scenario cần ưu tiên dữ liệu |
+| Đầu ra | OUTPUT/test_data/dataset.schema.json | Schema khai báo các nhóm dữ liệu (`groups`) |
+| Đầu ra | OUTPUT/test_data/dataset.md | Bảng dữ liệu do tool sinh, từ 20 bản ghi trở lên |
 
 ## Thế nào là sát nghiệp vụ
 
@@ -32,15 +35,12 @@ Mức cụ thể của dự án đang test nằm ở mục "Thế nào là sát 
 
 ## Cách làm
 
-1. Lấy ngày chạy làm mốc. Ngày tính từ mốc này.
+1. Lấy ngày chạy làm mốc (`run_date`, mặc định GMT+7 nếu không truyền). Ngày tính từ mốc này.
 2. Sinh từ 20 bản ghi.
-3. Cột của bảng: các field theo đúng thứ tự và đúng tên ở cột Field của knowledge/test-data-conventions.md, thêm cột Ghi chú ở cuối.
-4. Field khóa (field đầu tiên) không trùng.
-5. Mỗi giá trị của field Danh sách có ít nhất 1 bản ghi.
-6. Làm đủ mục "Dataset thực tế bắt buộc có" trong knowledge/test-data-conventions.md.
-7. Mọi giá trị nằm trong khoảng hợp lệ ở cột Rule của data_class.md.
-8. Đọc các ô [CAN_DU_LIEU] trong test_cases.md. Mỗi điều kiện về dữ liệu có ít nhất 1 bản ghi hợp.
-9. Số tiền viết có dấu chấm phân cách nghìn: 200.000. Ô không có giá trị để trống.
+3. Mỗi giá trị của field Danh sách (`enum`) có ít nhất 1 bản ghi; làm đủ mục "Dataset thực tế bắt buộc có" trong knowledge/test-data-conventions.md.
+4. Mọi giá trị nằm trong khoảng hợp lệ ở cột Rule của data_class.md và spec trong knowledge/_data_spec.json.
+5. Đọc các nhu cầu `[CAN_DU_LIEU]` từ `--list-needs-data` và `--lookup-tc <ID>`. Mỗi điều kiện dữ liệu thuộc bản ghi của feature có ít nhất 1 nhóm/bản ghi khớp.
+6. AI chỉ thiết kế `OUTPUT/test_data/dataset.schema.json`, không gõ tay bản ghi hay tự format bảng: tool `data-gen.js` tự giữ thứ tự cột, tên label, dấu chấm phân cách nghìn (`200.000`), ô trống cho `null`, chống trùng khóa chính và tự kiểm toàn bộ rule.
 
 ## Gọi tool
 

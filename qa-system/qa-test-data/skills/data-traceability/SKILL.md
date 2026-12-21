@@ -13,9 +13,10 @@ Biết test case nào dùng bản ghi nào. Khi dữ liệu đổi thì biết t
 
 | | File | Lấy gì |
 |---|---|---|
-| Đầu vào | OUTPUT/test_cases.md | Test case, ô Test Data ghi [CAN_DU_LIEU] |
-| Đầu vào | OUTPUT/test_ideas.md | Dùng khi chưa có test_cases.md |
-| Đầu vào | OUTPUT/test_data/dataset.md, boundary_negative.md | Bản ghi đã duyệt |
+| Đầu vào | OUTPUT/test_cases.json | Danh sách test case có `[CAN_DU_LIEU]` (`--list-needs-data`, `--lookup-tc`) |
+| Đầu vào | OUTPUT/test_cases.md | Đối chiếu bổ sung nếu chưa có `test_cases.json` |
+| Đầu vào | OUTPUT/test_ideas.md | Dùng khi chưa có `test_cases.md` |
+| Đầu vào | OUTPUT/test_data/dataset.md, boundary_negative.md | Bản ghi đã duyệt (cột Ghi chú có `Dùng cho <ID>`) |
 | Đầu ra | OUTPUT/test_data/traceability.md | Bảng nối |
 
 ## Quy tắc
@@ -38,9 +39,9 @@ Biết test case nào dùng bản ghi nào. Khi dữ liệu đổi thì biết t
 
 ## Gọi tool
 
-1. Danh sách test case cần dữ liệu: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`.
-2. Nối theo cột Ghi chú của dataset.md: bản ghi ghi "Dùng cho <ID>" thì nối với test case đó.
-3. Test case chưa được nối: tìm bản ghi phù hợp trong boundary_negative.md, không có thì ghi THIEU_DU_LIEU.
+1. Lấy danh sách test case cần dữ liệu: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`.
+2. Nối theo cột Ghi chú của `dataset.md`: bản ghi ghi `"Dùng cho <ID>"` thì nối với test case đó.
+3. Test case chưa được nối: tra chi tiết điều kiện bằng `node qa-system/qa-test-data/tools/data-gen.js --lookup-tc <ID>`, tìm bản ghi phù hợp trong `boundary_negative.md` (hoặc `dataset.md`), không có thì ghi `THIEU_DU_LIEU`.
 
 ## Khuôn đầu ra
 

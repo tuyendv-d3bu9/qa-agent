@@ -13,11 +13,12 @@ Cùng một bộ dữ liệu, mỗi nơi dùng một định dạng. Xuất đú
 
 | | File | Lấy gì |
 |---|---|---|
-| Đầu vào | OUTPUT/test_data/dataset.md | Dataset thực tế đã duyệt |
-| Đầu vào | OUTPUT/test_data/boundary_negative.md | Dataset biên đã duyệt |
-| Đầu vào | knowledge/test-data-conventions.md | Cột Tên cột xuất, cột Kiểu, mục "Xuất file" |
-| Đầu ra | OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json | Dataset thực tế |
-| Đầu ra | OUTPUT/test_data/boundary_negative.csv | Dataset biên |
+| Đầu vào | OUTPUT/test_data/validation_report.md | Kiểm tra dòng Duyệt phải là `DA_DUYET` |
+| Đầu vào | OUTPUT/test_data/dataset.schema.json, boundary.schema.json | Schema đã duyệt để tool xuất 4 file đích |
+| Đầu vào | OUTPUT/test_data/dataset.md, boundary_negative.md | Bản đã duyệt dùng để đối chiếu số bản ghi |
+| Đầu vào | knowledge/test-data-conventions.md, knowledge/_data_spec.json | Tên cột xuất, kiểu, bảng SQL |
+| Đầu ra | OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json | Dataset thực tế do tool xuất |
+| Đầu ra | OUTPUT/test_data/boundary_negative.csv | Dataset biên do tool xuất |
 
 ## Trước khi xuất
 
@@ -32,6 +33,8 @@ Mở OUTPUT/test_data/validation_report.md. Dòng Duyệt chưa là DA_DUYET th�
 | JSON | Test API, Postman |
 
 ## Quy tắc chung
+
+Các quy tắc định dạng bên dưới do `data-gen.js` tự động áp dụng khi xuất từ `.schema.json`; AI dùng bảng này để kiểm tra lại output sau khi chạy tool (không tự viết file bằng tay):
 
 | Mục | Quy tắc |
 |---|---|

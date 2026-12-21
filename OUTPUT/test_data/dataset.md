@@ -1,29 +1,31 @@
 # Dataset thực tế: voucher
 
-Ngày chạy: 2026-12-07
+Ngày chạy: 2026-12-16
 
 | Mã | Loại | Giá trị giảm | Trần giảm | Đơn hàng tối thiểu | Ngày hết hạn | Lượt dùng | Đã dùng | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
-| SALE15 | Percent | 15 | 50.000 | 200.000 | 2026-12-31 | 500 | 120 | Active | Mã % phổ biến cuối năm |
-| GIAM50K | Fixed | 50.000 | | 300.000 | 2027-01-31 | 1.000 | 412 | Active | Mã cố định phổ biến, dùng làm mã B khi ghi đè |
-| GIAM30K | Fixed | 30.000 | | 199.000 | 2027-02-28 | 2.000 | 860 | Active | Mã cố định cho đơn nhỏ, dùng làm mã A khi ghi đè |
-| GIAM100K | Fixed | 100.000 | | 699.000 | 2027-03-31 | 800 | 215 | Active | Mã cố định cho đơn trung bình |
-| TET2027 | Percent | 20 | 100.000 | 500.000 | 2027-02-16 | 3.000 | 940 | Active | Mã Tết |
-| FREESHIP | Freeship | | | 200.000 | 2027-01-15 | 5.000 | 2.310 | Active | Freeship ngưỡng mặc định |
-| SHIP1212 | Freeship | | | 200.000 | 2026-12-12 | 1.500 | 1.020 | Active | Freeship ngày 12.12, sắp hết hạn (còn 5 ngày) |
-| SALE10 | Percent | 10 | 30.000 | 150.000 | 2027-04-30 | 10.000 | 3.540 | Active | Mã % thấp, lượt dùng lớn |
-| SALE25 | Percent | 25 | 150.000 | 800.000 | 2027-01-31 | 300 | 291 | Active | Còn dưới 5% lượt (291/300) |
-| FLASH30 | Percent | 30 | 200.000 | 1.000.000 | 2026-12-09 | 200 | 96 | Active | Flash sale sắp hết hạn (còn 2 ngày), tối thiểu cao |
-| GIAM20K | Fixed | 20.000 | | 99.000 | 2026-12-10 | 1.000 | 978 | Active | Sắp hết hạn (còn 3 ngày), còn dưới 5% lượt (978/1.000) |
-| DEAL40K | Fixed | 40.000 | | 250.000 | 2026-12-07 | 400 | 155 | Active | Hết hạn cuối ngày chạy 23:59:59 GMT+7 |
-| SINHNHAT50K | Fixed | 50.000 | | 350.000 | 2027-01-31 | 100 | 100 | Active | Mã sinh nhật đã hết lượt (Đã dùng bằng Lượt dùng) |
-| NOEL2026 | Percent | 18 | 60.000 | 300.000 | 2026-12-06 | 1.000 | 645 | Expired | Hết hạn hôm qua |
-| BLACKFRI25 | Percent | 25 | 120.000 | 400.000 | 2026-11-30 | 2.000 | 1.874 | Expired | Mã Black Friday đã hết hạn |
-| GIAM70K | Fixed | 70.000 | | 500.000 | 2027-02-28 | 600 | 37 | Disabled | Admin vô hiệu hóa |
-| VIP20 | Percent | 20 | 30.000 | 300.000 | 2027-05-31 | 250 | 48 | Active | Trần thấp: đơn đạt tối thiểu thì tiền giảm tính ra luôn vượt trần |
-| SALE5 | Percent | 5 | 20.000 | 0 | 2027-06-01 | 5.000 | 1.200 | Active | Mã % không yêu cầu đơn tối thiểu |
-| GIAM200K | Fixed | 200.000 | | 1.500.000 | 2027-03-15 | 150 | 22 | Active | Mã cố định cho đơn giá trị cao |
-| FREESHIPXMAS | Freeship | | | 200.000 | 2026-12-25 | 1.000 | 310 | Disabled | Freeship Giáng sinh, Admin tạm ngưng |
-| CHAOBAN30K | Fixed | 30.000 | | 0 | 2027-03-31 | 5.000 | 1.765 | Active | Mã chào thành viên mới, không yêu cầu đơn tối thiểu |
-| GIAM25K | Fixed | 25.000 | | 150.000 | 2027-01-10 | 200 | 199 | Active | Còn đúng 1 lượt (199/200) |
-| SALE12 | Percent | 12 | 80.000 | 350.000 | 2027-04-15 | 1.200 | 402 | Active | Mã % mức trung bình |
+| GIAM30K | Fixed | 30.000 |  | 400.000 | 2027-04-09 | 500 | 24 | Active | Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến. Dùng cho VOUCHER-001, VOUCHER-004, VOUCHER-005, VOUCHER-006, VOUCHER-009, VOUCHER-010, VOUCHER-011, VOUCHER-016, VOUCHER-017, VOUCHER-018, VOUCHER-020, VOUCHER-021, VOUCHER-022, VOUCHER-023, VOUCHER-024, VOUCHER-025, VOUCHER-026, VOUCHER-027, VOUCHER-028, VOUCHER-030, VOUCHER-031, VOUCHER-032, VOUCHER-033 |
+| GIAM20K | Fixed | 20.000 |  | 150.000 | 2027-04-27 | 800 | 74 | Active | Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến. Dùng cho VOUCHER-001, VOUCHER-004, VOUCHER-005, VOUCHER-006, VOUCHER-009, VOUCHER-010, VOUCHER-011, VOUCHER-016, VOUCHER-017, VOUCHER-018, VOUCHER-020, VOUCHER-021, VOUCHER-022, VOUCHER-023, VOUCHER-024, VOUCHER-025, VOUCHER-026, VOUCHER-027, VOUCHER-028, VOUCHER-030, VOUCHER-031, VOUCHER-032, VOUCHER-033 |
+| GIAM80K | Fixed | 80.000 |  | 150.000 | 2027-02-08 | 300 | 51 | Active | Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến. Dùng cho VOUCHER-001, VOUCHER-004, VOUCHER-005, VOUCHER-006, VOUCHER-009, VOUCHER-010, VOUCHER-011, VOUCHER-016, VOUCHER-017, VOUCHER-018, VOUCHER-020, VOUCHER-021, VOUCHER-022, VOUCHER-023, VOUCHER-024, VOUCHER-025, VOUCHER-026, VOUCHER-027, VOUCHER-028, VOUCHER-030, VOUCHER-031, VOUCHER-032, VOUCHER-033 |
+| GIAM100K | Fixed | 100.000 |  | 200.000 | 2027-01-13 | 800 | 50 | Active | Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến. Dùng cho VOUCHER-001, VOUCHER-004, VOUCHER-005, VOUCHER-006, VOUCHER-009, VOUCHER-010, VOUCHER-011, VOUCHER-016, VOUCHER-017, VOUCHER-018, VOUCHER-020, VOUCHER-021, VOUCHER-022, VOUCHER-023, VOUCHER-024, VOUCHER-025, VOUCHER-026, VOUCHER-027, VOUCHER-028, VOUCHER-030, VOUCHER-031, VOUCHER-032, VOUCHER-033 |
+| GIAM50K | Fixed | 50.000 |  | 150.000 | 2027-04-19 | 200 | 99 | Active | Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến. Dùng cho VOUCHER-001, VOUCHER-004, VOUCHER-005, VOUCHER-006, VOUCHER-009, VOUCHER-010, VOUCHER-011, VOUCHER-016, VOUCHER-017, VOUCHER-018, VOUCHER-020, VOUCHER-021, VOUCHER-022, VOUCHER-023, VOUCHER-024, VOUCHER-025, VOUCHER-026, VOUCHER-027, VOUCHER-028, VOUCHER-030, VOUCHER-031, VOUCHER-032, VOUCHER-033 |
+| SALE20PCT | Percent | 20 | 30.000 | 200.000 | 2027-04-20 | 600 | 90 | Active | Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-007, VOUCHER-015, VOUCHER-018, VOUCHER-019, VOUCHER-020, VOUCHER-022, VOUCHER-023, VOUCHER-028, VOUCHER-030, VOUCHER-032, VOUCHER-033 |
+| SALE12PCT | Percent | 12 | 30.000 | 250.000 | 2027-02-13 | 600 | 80 | Active | Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-007, VOUCHER-015, VOUCHER-018, VOUCHER-019, VOUCHER-020, VOUCHER-022, VOUCHER-023, VOUCHER-028, VOUCHER-030, VOUCHER-032, VOUCHER-033 |
+| SALE25PCT | Percent | 25 | 80.000 | 200.000 | 2027-04-07 | 600 | 72 | Active | Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-007, VOUCHER-015, VOUCHER-018, VOUCHER-019, VOUCHER-020, VOUCHER-022, VOUCHER-023, VOUCHER-028, VOUCHER-030, VOUCHER-032, VOUCHER-033 |
+| SALE10PCT | Percent | 10 | 100.000 | 250.000 | 2027-03-10 | 1.000 | 37 | Active | Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-007, VOUCHER-015, VOUCHER-018, VOUCHER-019, VOUCHER-020, VOUCHER-022, VOUCHER-023, VOUCHER-028, VOUCHER-030, VOUCHER-032, VOUCHER-033 |
+| SALE15PCT | Percent | 15 | 100.000 | 250.000 | 2027-01-10 | 400 | 27 | Active | Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-007, VOUCHER-015, VOUCHER-018, VOUCHER-019, VOUCHER-020, VOUCHER-022, VOUCHER-023, VOUCHER-028, VOUCHER-030, VOUCHER-032, VOUCHER-033 |
+| GIAOHANG0D | Freeship |  |  | 200.000 | 2027-03-26 | 500 | 134 | Active | Mã Freeship Active còn hạn, còn lượt, đơn tối thiểu mặc định 200.000đ. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-018, VOUCHER-022, VOUCHER-023, VOUCHER-032, VOUCHER-033 |
+| FREESHIP200 | Freeship |  |  | 200.000 | 2027-02-14 | 1.000 | 132 | Active | Mã Freeship Active còn hạn, còn lượt, đơn tối thiểu mặc định 200.000đ. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-018, VOUCHER-022, VOUCHER-023, VOUCHER-032, VOUCHER-033 |
+| SHIPFREE0D | Freeship |  |  | 200.000 | 2027-03-15 | 500 | 147 | Active | Mã Freeship Active còn hạn, còn lượt, đơn tối thiểu mặc định 200.000đ. Dùng cho VOUCHER-005, VOUCHER-006, VOUCHER-018, VOUCHER-022, VOUCHER-023, VOUCHER-032, VOUCHER-033 |
+| CUOITUAN | Percent | 10 | 50.000 | 150.000 | 2026-12-18 | 100 | 41 | Active | Mã Active sắp hết hạn trong vòng 7 ngày kể từ ngày chạy. Dùng cho VOUCHER-012, VOUCHER-014, VOUCHER-029 |
+| NOEL2026 | Percent | 10 | 40.000 | 250.000 | 2026-12-17 | 100 | 34 | Active | Mã Active sắp hết hạn trong vòng 7 ngày kể từ ngày chạy. Dùng cho VOUCHER-012, VOUCHER-014, VOUCHER-029 |
+| SAPHET01 | Percent | 15 | 60.000 | 150.000 | 2026-12-20 | 100 | 42 | Active | Mã Active sắp hết hạn trong vòng 7 ngày kể từ ngày chạy. Dùng cho VOUCHER-012, VOUCHER-014, VOUCHER-029 |
+| SAPHETL1 | Fixed | 60.000 |  | 250.000 | 2027-03-11 | 100 | 97 | Active | Mã Active còn dưới 5% lượt dùng (đã dùng trên 95% và nhỏ hơn Lượt dùng). Dùng cho VOUCHER-022, VOUCHER-023 |
+| SAPHETL2 | Fixed | 25.000 |  | 300.000 | 2027-03-07 | 100 | 97 | Active | Mã Active còn dưới 5% lượt dùng (đã dùng trên 95% và nhỏ hơn Lượt dùng). Dùng cho VOUCHER-022, VOUCHER-023 |
+| UUDAI95 | Fixed | 40.000 |  | 250.000 | 2027-02-03 | 100 | 97 | Active | Mã Active còn dưới 5% lượt dùng (đã dùng trên 95% và nhỏ hơn Lượt dùng). Dùng cho VOUCHER-022, VOUCHER-023 |
+| HETLUOT2 | Fixed | 30.000 |  | 200.000 | 2027-01-01 | 200 | 200 | Active | Mã Active còn hạn nhưng đã dùng hết tổng lượt toàn hệ thống. Dùng cho VOUCHER-003, VOUCHER-019 |
+| HETLUOT1 | Fixed | 50.000 |  | 200.000 | 2027-03-13 | 200 | 200 | Active | Mã Active còn hạn nhưng đã dùng hết tổng lượt toàn hệ thống. Dùng cho VOUCHER-003, VOUCHER-019 |
+| HETHAN11 | Percent | 15 | 50.000 | 200.000 | 2026-12-13 | 200 | 147 | Expired | Mã đã hết hạn sử dụng trước ngày chạy. Dùng cho VOUCHER-013, VOUCHER-019 |
+| HETHAN12 | Percent | 20 | 50.000 | 200.000 | 2026-11-24 | 200 | 135 | Expired | Mã đã hết hạn sử dụng trước ngày chạy. Dùng cho VOUCHER-013, VOUCHER-019 |
+| KHOAMA01 | Fixed | 40.000 |  | 250.000 | 2027-01-23 | 200 | 21 | Disabled | Mã đã bị Admin vô hiệu hóa |
+| KHOAMA02 | Fixed | 40.000 |  | 250.000 | 2027-01-26 | 200 | 4 | Disabled | Mã đã bị Admin vô hiệu hóa |

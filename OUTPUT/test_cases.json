@@ -1,11 +1,10 @@
 {
   "schema_version": "1.0.0",
   "source_file": "OUTPUT/test_cases.md",
-  "generated_at": "2026-12-07T14:01:57.900Z",
+  "generated_at": "2026-12-16T14:05:18.964Z",
   "meta": {
     "total": 33,
-    "needs_data_count": 33,
-    "pending_ideas_count": 15
+    "needs_data_count": 33
   },
   "needs_data_ids": [
     "VOUCHER-001",
@@ -1046,149 +1045,5 @@
         "Q-X01-01"
       ]
     }
-  },
-  "pending_ideas": [
-    {
-      "ti_id": "TI-02",
-      "conflict": "M04",
-      "q_ids": [
-        "Q-D02-01",
-        "Q-D20-01"
-      ],
-      "note": "Chưa rõ % tính trên tạm tính hay tổng gồm ship"
-    },
-    {
-      "ti_id": "TI-03",
-      "conflict": "M03",
-      "q_ids": [
-        "Q-D01-01",
-        "Q-D03-01",
-        "Q-D03-02"
-      ],
-      "note": "Điều kiện Freeship 200.000đ chưa rõ cơ sở, toán tử, quan hệ với tối thiểu riêng"
-    },
-    {
-      "ti_id": "TI-09",
-      "conflict": "M05",
-      "q_ids": [
-        "Q-D08-01",
-        "Q-D08-02"
-      ],
-      "note": "Phạm vi mã mâu thuẫn"
-    },
-    {
-      "ti_id": "TI-10",
-      "conflict": "M05",
-      "q_ids": [
-        "Q-D08-01",
-        "Q-D08-02"
-      ],
-      "note": "Phạm vi mã mâu thuẫn"
-    },
-    {
-      "ti_id": "TI-21",
-      "conflict": "M04",
-      "q_ids": [
-        "Q-D11-01",
-        "Q-D02-01",
-        "Q-D20-01"
-      ],
-      "note": "Số tiền trước làm tròn phụ thuộc cơ sở tính %"
-    },
-    {
-      "ti_id": "TI-22",
-      "conflict": "M04",
-      "q_ids": [
-        "Q-D11-01",
-        "Q-D02-01",
-        "Q-D20-01"
-      ],
-      "note": "Số tiền trước làm tròn phụ thuộc cơ sở tính %"
-    },
-    {
-      "ti_id": "TI-23",
-      "conflict": "M01",
-      "q_ids": [
-        "Q-D12-01",
-        "Q-D20-01"
-      ],
-      "note": "Phần giá trị mã dư có trừ tiếp vào phí ship không"
-    },
-    {
-      "ti_id": "TI-26",
-      "conflict": "M02",
-      "q_ids": [
-        "Q-D14-01",
-        "Q-D18-01"
-      ],
-      "note": "Thời điểm giữ lượt mâu thuẫn"
-    },
-    {
-      "ti_id": "TI-27",
-      "conflict": "M06",
-      "q_ids": [
-        "Q-D21-01",
-        "Q-D21-02"
-      ],
-      "note": "Rủi ro lạm dụng, cần BA/PO xác nhận lại"
-    },
-    {
-      "ti_id": "TI-28",
-      "conflict": "M06",
-      "q_ids": [
-        "Q-D21-02"
-      ],
-      "note": "Dùng giá trị giao diện gửi lên là rủi ro bảo mật, cần xác nhận lại"
-    },
-    {
-      "ti_id": "TI-30",
-      "conflict": "M07",
-      "q_ids": [
-        "Q-D17-01",
-        "Q-D14-01",
-        "Q-D06-01"
-      ],
-      "note": "Lượt tạm giữ có được nhả khi gỡ mã không"
-    },
-    {
-      "ti_id": "TI-36",
-      "conflict": "M02",
-      "q_ids": [
-        "Q-D14-01",
-        "Q-D18-01"
-      ],
-      "note": "Thời điểm giữ lượt mâu thuẫn"
-    },
-    {
-      "ti_id": "TI-41",
-      "conflict": "M04",
-      "q_ids": [
-        "Q-D16-02",
-        "Q-D02-01",
-        "Q-D20-01"
-      ],
-      "note": "Số tiền giảm tính lại phụ thuộc cơ sở tính %"
-    },
-    {
-      "ti_id": "TI-43",
-      "conflict": "M07",
-      "q_ids": [
-        "Q-D16-03",
-        "Q-D14-01",
-        "Q-D06-01",
-        "Q-D05-01"
-      ],
-      "note": "Lượt tạm giữ có được nhả khi mất phiên không"
-    },
-    {
-      "ti_id": "TI-44",
-      "conflict": "M07",
-      "q_ids": [
-        "Q-D09-02",
-        "Q-D16-01",
-        "Q-D14-01"
-      ],
-      "note": "Lượt tạm giữ của mã bị ghi đè hoặc tự hủy có được nhả không"
-    }
-  ]
+  }
 }

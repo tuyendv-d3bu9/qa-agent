@@ -1,0 +1,165 @@
+{
+  "entity": "voucher",
+  "seed": 42,
+  "run_date": "2026-12-16",
+  "base": {
+    "code": "gen:template(BIEN{n})",
+    "discount_type": "const:Percent",
+    "discount_value": "const:10",
+    "max_discount": "const:50000",
+    "min_order": "const:200000",
+    "expiry_date": "const:2026-12-31",
+    "usage_limit": "const:100",
+    "used_count": "const:0",
+    "status": "const:Active"
+  },
+  "cases": [
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Giá trị giảm mã Percent bằng min (1%)",
+      "overrides": {
+        "discount_value": "spec:voucher.discount_value(Percent).min"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Giá trị giảm mã Percent bằng max (100%)",
+      "overrides": {
+        "discount_value": "spec:voucher.discount_value(Percent).max"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Giá trị giảm mã Percent ngay dưới min (0%)",
+      "overrides": {
+        "discount_value": "calc:spec:voucher.discount_value(Percent).min - 1"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Giá trị giảm mã Percent ngay trên max (101%)",
+      "overrides": {
+        "discount_value": "calc:spec:voucher.discount_value(Percent).max + 1"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Đơn hàng tối thiểu bằng 0đ",
+      "overrides": {
+        "min_order": "spec:voucher.min_order.min"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Đơn hàng tối thiểu ngay dưới 0đ (-1đ)",
+      "overrides": {
+        "min_order": "calc:spec:voucher.min_order.min - 1"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Lượt dùng bằng 0 (ngay dưới min 1)",
+      "overrides": {
+        "usage_limit": "calc:spec:voucher.usage_limit.min - 1"
+      }
+    },
+    {
+      "data_class": "NULL_EMPTY",
+      "test_purpose": "Mã giảm giá bị bỏ trống (NULL)",
+      "overrides": {
+        "code": "const:NULL"
+      }
+    },
+    {
+      "data_class": "NULL_EMPTY",
+      "test_purpose": "Giá trị giảm bị bỏ trống (NULL) đối với mã Percent",
+      "overrides": {
+        "discount_value": "const:NULL"
+      }
+    },
+    {
+      "data_class": "SPECIAL",
+      "test_purpose": "Mã sai định dạng chứa ký tự đặc biệt (SALE@20)",
+      "overrides": {
+        "code": "const:SALE@20"
+      }
+    },
+    {
+      "data_class": "SPECIAL",
+      "test_purpose": "Giá trị giảm mã Percent là số thập phân (10.5)",
+      "overrides": {
+        "discount_value": "const:10.5"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Ngày hết hạn đã qua (hôm qua) nhưng trạng thái vẫn Active",
+      "overrides": {
+        "expiry_date": "calc:run_date - 1d"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Chuỗi mã không tồn tại trong hệ thống (dùng cho VOUCHER-002, VOUCHER-008)",
+      "overrides": {
+        "code": "const:KHONGTONTAI"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Mã có độ dài bằng minLength (5 ký tự)",
+      "overrides": {
+        "code": "const:ABCDE"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Mã có độ dài bằng maxLength (12 ký tự)",
+      "overrides": {
+        "code": "const:ABCDEFGHIJKL"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Mã vượt quá độ dài maxLength (13 ký tự)",
+      "overrides": {
+        "code": "calc:repeat(\"A\", spec:voucher.code.maxLength + 1)"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Ngày hết hạn trùng đúng ngày chạy (còn hiệu lực đến 23:59:59 GMT+7)",
+      "overrides": {
+        "expiry_date": "calc:run_date"
+      }
+    },
+    {
+      "data_class": "BOUNDARY",
+      "test_purpose": "Lượt dùng bằng max (10.000)",
+      "overrides": {
+        "usage_limit": "spec:voucher.usage_limit.max"
+      }
+    },
+    {
+      "data_class": "INVALID",
+      "test_purpose": "Đã dùng vượt quá Lượt dùng (101 > 100)",
+      "overrides": {
+        "used_count": "calc:row.usage_limit + 1"
+      }
+    },
+    {
+      "data_class": "NULL_EMPTY",
+      "test_purpose": "Ngày hết hạn bị bỏ trống (NULL)",
+      "overrides": {
+        "expiry_date": "const:NULL"
+      }
+    },
+    {
+      "data_class": "SPECIAL",
+      "test_purpose": "Mã nhập chữ thường và khoảng trắng đầu cuối để kiểm tra chuẩn hóa",
+      "overrides": {
+        "code": "const: sale15 "
+      }
+    }
+  ]
+}

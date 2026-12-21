@@ -1,0 +1,196 @@
+{
+  "entity": "voucher",
+  "seed": 42,
+  "run_date": "2026-12-16",
+  "groups": [
+    {
+      "name": "fixed_active_popular",
+      "count": 5,
+      "note": "Mã Fixed Active còn hạn, còn lượt, nhiều mức giảm phổ biến",
+      "tc": [
+        "VOUCHER-001",
+        "VOUCHER-004",
+        "VOUCHER-005",
+        "VOUCHER-006",
+        "VOUCHER-009",
+        "VOUCHER-010",
+        "VOUCHER-011",
+        "VOUCHER-016",
+        "VOUCHER-017",
+        "VOUCHER-018",
+        "VOUCHER-020",
+        "VOUCHER-021",
+        "VOUCHER-022",
+        "VOUCHER-023",
+        "VOUCHER-024",
+        "VOUCHER-025",
+        "VOUCHER-026",
+        "VOUCHER-027",
+        "VOUCHER-028",
+        "VOUCHER-030",
+        "VOUCHER-031",
+        "VOUCHER-032",
+        "VOUCHER-033"
+      ],
+      "fields": {
+        "code": "gen:template(GIAM{discount_value:k}K)",
+        "discount_type": "const:Fixed",
+        "discount_value": "gen:enum(20000,30000,50000,80000,100000)",
+        "min_order": "gen:enum(150000,200000,250000,300000,400000)",
+        "expiry_date": "gen:date_rel(15,150)",
+        "usage_limit": "gen:enum(200,300,500,800,1000)",
+        "used_count": "gen:int(10,100)",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "percent_active_popular",
+      "count": 5,
+      "note": "Mã Percent Active còn hạn, còn lượt, mức 10% đến 30%, có trần giảm",
+      "tc": [
+        "VOUCHER-005",
+        "VOUCHER-006",
+        "VOUCHER-007",
+        "VOUCHER-015",
+        "VOUCHER-018",
+        "VOUCHER-019",
+        "VOUCHER-020",
+        "VOUCHER-022",
+        "VOUCHER-023",
+        "VOUCHER-028",
+        "VOUCHER-030",
+        "VOUCHER-032",
+        "VOUCHER-033"
+      ],
+      "fields": {
+        "code": "gen:template(SALE{discount_value}PCT)",
+        "discount_type": "const:Percent",
+        "discount_value": "gen:enum(10,12,15,20,25)",
+        "max_discount": "gen:enum(30000,50000,80000,100000,150000)",
+        "min_order": "gen:enum(200000,250000,300000,400000,500000)",
+        "expiry_date": "gen:date_rel(15,150)",
+        "usage_limit": "gen:enum(200,400,500,600,1000)",
+        "used_count": "gen:int(10,120)",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "freeship_active",
+      "count": 3,
+      "note": "Mã Freeship Active còn hạn, còn lượt, đơn tối thiểu mặc định 200.000đ",
+      "tc": [
+        "VOUCHER-005",
+        "VOUCHER-006",
+        "VOUCHER-018",
+        "VOUCHER-022",
+        "VOUCHER-023",
+        "VOUCHER-032",
+        "VOUCHER-033"
+      ],
+      "fields": {
+        "code": "gen:enum(FREESHIP200,SHIPFREE0D,GIAOHANG0D)",
+        "discount_type": "const:Freeship",
+        "min_order": "const:200000",
+        "expiry_date": "gen:date_rel(15,120)",
+        "usage_limit": "gen:enum(300,500,1000)",
+        "used_count": "gen:int(20,150)",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "expiring_soon",
+      "count": 3,
+      "note": "Mã Active sắp hết hạn trong vòng 7 ngày kể từ ngày chạy",
+      "tc": [
+        "VOUCHER-012",
+        "VOUCHER-014",
+        "VOUCHER-029"
+      ],
+      "fields": {
+        "code": "gen:enum(SAPHET01,NOEL2026,CUOITUAN)",
+        "discount_type": "const:Percent",
+        "discount_value": "gen:enum(10,15,20)",
+        "max_discount": "gen:enum(40000,50000,60000)",
+        "min_order": "gen:enum(150000,200000,250000)",
+        "expiry_date": "gen:date_rel(0,7)",
+        "usage_limit": "gen:enum(100,200,300)",
+        "used_count": "gen:int(10,60)",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "low_quota_under_5pct",
+      "count": 3,
+      "note": "Mã Active còn dưới 5% lượt dùng (đã dùng trên 95% và nhỏ hơn Lượt dùng)",
+      "tc": [
+        "VOUCHER-022",
+        "VOUCHER-023"
+      ],
+      "fields": {
+        "code": "gen:enum(SAPHETL1,SAPHETL2,UUDAI95)",
+        "discount_type": "const:Fixed",
+        "discount_value": "gen:enum(25000,40000,60000)",
+        "min_order": "gen:enum(200000,250000,300000)",
+        "expiry_date": "gen:date_rel(10,90)",
+        "usage_limit": "gen:enum(100,200,500)",
+        "used_count": "calc:row.usage_limit - 3",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "exhausted_quota",
+      "count": 2,
+      "note": "Mã Active còn hạn nhưng đã dùng hết tổng lượt toàn hệ thống",
+      "tc": [
+        "VOUCHER-003",
+        "VOUCHER-019"
+      ],
+      "fields": {
+        "code": "gen:enum(HETLUOT1,HETLUOT2)",
+        "discount_type": "const:Fixed",
+        "discount_value": "gen:enum(30000,50000)",
+        "min_order": "const:200000",
+        "expiry_date": "gen:date_rel(15,90)",
+        "usage_limit": "gen:enum(100,200)",
+        "used_count": "calc:row.usage_limit",
+        "status": "const:Active"
+      }
+    },
+    {
+      "name": "expired_vouchers",
+      "count": 2,
+      "note": "Mã đã hết hạn sử dụng trước ngày chạy",
+      "tc": [
+        "VOUCHER-013",
+        "VOUCHER-019"
+      ],
+      "fields": {
+        "code": "gen:enum(HETHAN11,HETHAN12)",
+        "discount_type": "const:Percent",
+        "discount_value": "gen:enum(15,20)",
+        "max_discount": "const:50000",
+        "min_order": "const:200000",
+        "expiry_date": "gen:date_rel(-30,-1)",
+        "usage_limit": "gen:enum(200,300)",
+        "used_count": "gen:int(50,150)",
+        "status": "const:Expired"
+      }
+    },
+    {
+      "name": "disabled_vouchers",
+      "count": 2,
+      "note": "Mã đã bị Admin vô hiệu hóa",
+      "tc": [],
+      "fields": {
+        "code": "gen:enum(KHOAMA01,KHOAMA02)",
+        "discount_type": "const:Fixed",
+        "discount_value": "gen:enum(40000,70000)",
+        "min_order": "const:250000",
+        "expiry_date": "gen:date_rel(10,60)",
+        "usage_limit": "gen:enum(100,200)",
+        "used_count": "gen:int(0,30)",
+        "status": "const:Disabled"
+      }
+    }
+  ]
+}

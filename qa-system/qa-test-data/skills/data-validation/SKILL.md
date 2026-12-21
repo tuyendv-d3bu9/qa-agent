@@ -13,10 +13,12 @@ AI sinh dữ liệu nhanh nhưng hay sai logic. Kiểm trước khi xuất file,
 
 | | File | Lấy gì |
 |---|---|---|
-| Đầu vào | OUTPUT/test_data/dataset.md | Dataset thực tế |
-| Đầu vào | OUTPUT/test_data/boundary_negative.md | Dataset biên và sai |
+| Đầu vào | OUTPUT/test_data/dataset.md | Dataset thực tế đã sinh từ tool |
+| Đầu vào | OUTPUT/test_data/boundary_negative.md | Dataset biên và sai đã sinh từ tool |
+| Đầu vào | OUTPUT/test_data/dataset.schema.json, boundary.schema.json | Schema nguồn để đối chiếu nhóm/ca và sửa khi được duyệt |
 | Đầu vào | OUTPUT/test_data/data_class.md | Rule từng field |
-| Đầu vào | knowledge/test-data-conventions.md | Quy ước field, mục "Dataset thực tế bắt buộc có" |
+| Đầu vào | OUTPUT/test_cases.json | Điều kiện test case gắn với bản ghi (`--lookup-tc`, `--list-needs-data`) |
+| Đầu vào | knowledge/test-data-conventions.md | Quy ước field, mục "Dataset thực tế bắt buộc có", "Dataset biên bắt buộc có" |
 | Đầu ra | OUTPUT/test_data/validation_report.md | Danh sách lỗi, kết luận |
 
 ## FACT cho dữ liệu
@@ -44,12 +46,16 @@ Dataset biên và sai cố ý vi phạm rule. Với bảng này chỉ kiểm: m�
 
 ## Cách làm
 
-1. Kiểm từng bản ghi theo F, A, C, T. Kiểm cả bảng có đủ mục "Dataset thực tế bắt buộc có" không.
-2. Mỗi lỗi ghi 1 dòng. Cột Bảng ghi dataset hoặc boundary_negative. Cột Bản ghi: bảng dataset ghi giá trị field khóa, bảng boundary_negative ghi số ở cột #.
-3. Kết luận: DAT nếu không có lỗi, KHONG_DAT nếu có. Không có lỗi thì bảng lỗi để 1 dòng ghi KHONG_CO_LOI ở cột Lỗi.
+1. Các lỗi kỹ thuật (khoảng giá trị, định dạng, ngày theo `run_date`, `max_ref`, `variants`, khóa trùng, `overrides` > 1 field) đã được `data-gen.js` tự kiểm khi sinh. AI tập trung kiểm phần nghiệp vụ mà tool không biết:
+   - Đủ tình huống trong mục "Dataset thực tế bắt buộc có" và "Dataset biên bắt buộc có" của `knowledge/test-data-conventions.md` chưa.
+   - Giá trị có sát nghiệp vụ và đa dạng theo F, A, C, T không.
+   - Bản ghi gắn `Dùng cho <TC_ID>` ở cột Ghi chú có thỏa đúng `Precondition` và `Test Data` trong test case (`--lookup-tc <ID>`) không.
+   - Dataset biên có đúng mục đích, không trùng điểm test không.
+2. Mỗi lỗi ghi 1 dòng. Cột Bảng ghi `dataset` hoặc `boundary_negative`. Cột Bản ghi: bảng `dataset` ghi giá trị field khóa, bảng `boundary_negative` ghi số ở cột `#`. Cột Gợi ý sửa chỉ rõ cần sửa nhóm nào trong `dataset.schema.json` hoặc ca nào trong `boundary.schema.json`.
+3. Kết luận: `DAT` nếu không có lỗi, `KHONG_DAT` nếu có. Không có lỗi thì bảng lỗi để 1 dòng ghi `KHONG_CO_LOI` ở cột Lỗi.
 4. Hai dòng Kết luận và Duyệt viết đúng mẫu, không in đậm, không thêm chữ phía sau.
-5. Dòng Duyệt ghi CHUA_DUYET. Ghi xong thì dừng, chờ người duyệt. Người duyệt xong mới xuất file.
-6. Người dùng báo đã duyệt: sửa dataset.schema.json và boundary.schema.json theo cột Gợi ý sửa, chạy lại tool để ra dataset.md và boundary_negative.md mới, rồi đổi dòng Duyệt thành DA_DUYET. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi kết quả vào cột Gợi ý sửa của dòng lỗi đó: thêm "Đã sửa". Dòng Kết luận giữ nguyên, vì đó là kết quả lần kiểm. Kết luận DAT thì chỉ đổi dòng Duyệt.
+5. Dòng Duyệt ghi `CHUA_DUYET`. Ghi xong thì dừng, chờ người duyệt. Người duyệt xong mới xuất file.
+6. Người dùng báo đã duyệt: sửa `dataset.schema.json` và `boundary.schema.json` theo cột Gợi ý sửa, chạy lại `data-gen.js` để sinh lại `dataset.md` và `boundary_negative.md` (không sửa `.md` bằng tay), rồi đổi dòng Duyệt thành `DA_DUYET`. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi thêm "Đã sửa" vào cột Gợi ý sửa của dòng lỗi đó. Dòng Kết luận giữ nguyên. Kết luận `DAT` thì chỉ đổi dòng Duyệt.
 
 ## Gọi tool
 

@@ -1,6 +1,6 @@
 # Kế hoạch: ShopGo
 
-Yêu cầu: Đã duyệt OUTPUT/test_data/validation_report.md. Sửa các lỗi theo cột Gợi ý sửa rồi làm tiếp.
+Yêu cầu: ok. tôi muốn bạn chia sub-agent ra để thực hiện
 Nguồn tiến độ: node qa-system/tools/status.js
 
 ## 1. Tiến độ
@@ -33,7 +33,7 @@ Nguồn tiến độ: node qa-system/tools/status.js
 - [x] ST16 Dữ liệu test 2: Dataset thực tế — qa-test-data / realistic-dataset — OUTPUT/test_data/dataset.md
 - [x] ST17 Dữ liệu test 3: Dataset biên và sai — qa-test-data / boundary-negative-dataset — OUTPUT/test_data/boundary_negative.md
 - [x] ST18 Dữ liệu test 4: Kiểm dữ liệu — qa-test-data / data-validation — OUTPUT/test_data/validation_report.md
-- [x] ST19 Dữ liệu test 5: Xuất file — qa-test-data / structured-export — OUTPUT/test_data/dataset.csv, OUTPUT/test_data/dataset.sql, OUTPUT/test_data/dataset.json, OUTPUT/test_data/boundary_negative.csv
+- [x] ST19 Dữ liệu test 5: Xuất file — qa-test-data / structured-export — OUTPUT/test_data/dataset.csv, dataset.sql, dataset.json, boundary_negative.csv
 - [x] ST20 Dữ liệu test 6: Truy vết — qa-test-data / data-traceability — OUTPUT/test_data/traceability.md
 
 ## 3. Chờ người
@@ -44,9 +44,9 @@ Nguồn tiến độ: node qa-system/tools/status.js
 ## 4. Đã giao
 | Mã | Agent | Kết quả | Ghi chú |
 |---|---|---|---|
-| ST15 | qa-test-data | Đã tạo OUTPUT/test_data/data_class.md (10 field: 9 field quy ước và Ô nhập Mã giảm giá từ FLD-01, đủ 5 lớp, có Nguồn) | XONG |
-| ST16 | qa-test-data | Đã tạo OUTPUT/test_data/dataset.md (23 bản ghi: 10 Percent, 10 Fixed, 3 Freeship; 4 mã sắp hết hạn trong 7 ngày; 4 mã đã dùng trên 95% lượt; 2 Expired, 2 Disabled) | XONG |
-| ST17 | qa-test-data | Đã tạo OUTPUT/test_data/boundary_negative.md (48 bản ghi B-01 đến B-48, mỗi bản ghi sai hoặc chạm biên 1 field, đủ mục Dataset biên bắt buộc có) | XONG |
-| ST18 | qa-test-data | Đã tạo OUTPUT/test_data/validation_report.md: Kết luận DAT, Duyệt CHUA_DUYET | XONG. Điểm dừng: chờ người duyệt, chưa giao ST19 |
-| ST19 | qa-test-data | Người dùng đã duyệt; Kết luận DAT nên không có lỗi cần sửa, đổi dòng Duyệt thành DA_DUYET. Đã xuất dataset.csv, dataset.sql, dataset.json (23 bản ghi), boundary_negative.csv (48 bản ghi) | XONG |
-| ST20 | qa-test-data | Đã tạo OUTPUT/test_data/traceability.md: 33 test case [CAN_DU_LIEU], 36 dòng nối (2 THIEU_DU_LIEU ở cột Bản ghi), 33 test case ở mục thiếu dữ liệu (giỏ hàng, tài khoản, địa chỉ, môi trường), 10 bản ghi dataset và 48 bản ghi biên không gắn test case | XONG. Điểm dừng: xong việc |
+| ST15 | qa-test-data | Đã tạo OUTPUT/test_data/data_class.md (9 field theo test-data-conventions.md, đủ 5 lớp và Nguồn, đã đồng bộ JSON bằng export-design-json.js) | XONG (chạy lại theo quy trình mới) |
+| ST16 | qa-test-data | Đã tạo OUTPUT/test_data/dataset.schema.json và dataset.md bằng data-gen.js (25 bản ghi, 8 nhóm, liên kết 31/33 test case; 2 tc_missing cho mã không tồn tại) | XONG (chạy lại theo quy trình mới) |
+| ST17 | qa-test-data | Đã tạo OUTPUT/test_data/boundary.schema.json và boundary_negative.md bằng data-gen.js (21 bản ghi B-01 đến B-21: 7 BOUNDARY, 8 INVALID, 3 NULL_EMPTY, 3 SPECIAL) | XONG (chạy lại theo quy trình mới) |
+| ST18 | qa-test-data | Đã tạo OUTPUT/test_data/validation_report.md: Kết luận DAT, Duyệt CHUA_DUYET, 0 lỗi (KHONG_CO_LOI) | XONG. Điểm dừng: chờ người duyệt trước khi sang ST19 |
+| ST19 | qa-test-data | Người dùng đã duyệt (đổi Duyệt thành DA_DUYET); đã xuất bằng data-gen.js: dataset.csv, dataset.sql, dataset.json (25 bản ghi) và boundary_negative.csv (21 bản ghi) | XONG (chạy lại theo quy trình mới) |
+| ST20 | qa-test-data | Đã tạo OUTPUT/test_data/traceability.md: 33 test case [CAN_DU_LIEU], 44 dòng nối (0 thiếu bản ghi voucher; 20 TC cần thêm dữ liệu phụ trợ ngoài bảng vouchers; 20 bản ghi KHONG_GAN) | XONG. Điểm dừng: xong việc |

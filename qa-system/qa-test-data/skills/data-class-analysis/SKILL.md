@@ -15,8 +15,10 @@ Trước khi sinh dữ liệu, biết mỗi field cần những loại giá tr�
 |---|---|---|
 | Đầu vào | knowledge/features/<feature>.md | Rule đã chốt. Đường dẫn tra ở knowledge/_system_map.json mục features_inventory |
 | Đầu vào | knowledge/test-data-conventions.md | Danh sách field và quy ước |
-| Đầu vào | OUTPUT/test_cases.md | Các ô Test Data ghi [CAN_DU_LIEU] |
-| Đầu vào | OUTPUT/test_scenarios.md | Bảng giá trị biên (nếu đã có từ Module 3) |
+| Đầu vào | knowledge/_data_spec.json | Spec kỹ thuật của field (kiểu, min/max, variant, pattern, constraints) |
+| Đầu vào | OUTPUT/test_cases.json | Danh sách test case cần dữ liệu (`--list-needs-data`, `--lookup-tc`), sinh từ `OUTPUT/test_cases.md` |
+| Đầu vào | OUTPUT/test_design_index.json | Bảng giá trị biên, scenario và vùng P1 (`--lookup-sc`), nếu đã có từ Module 3 |
+| Đầu vào | OUTPUT/test_cases.md, OUTPUT/test_scenarios.md | Đọc bổ sung khi chưa có hoặc cần đối chiếu chi tiết |
 | Đầu ra | OUTPUT/test_data/data_class.md | Bảng lớp dữ liệu cho từng field |
 
 ## 5 lớp dữ liệu
@@ -43,6 +45,15 @@ Xem knowledge/test-data-conventions.md
 ## Khuôn đầu ra
 
 Dùng khuôn assets/data_class.md
+
+## Gọi tool
+
+Trước khi phân lớp, đồng bộ JSON thiết kế (nếu có `OUTPUT/test_cases.md`) và tra nhanh spec bằng tool:
+
+1. Đồng bộ JSON từ bảng Markdown (khi vừa cập nhật thiết kế): `node qa-system/qa-test-design/tools/export-design-json.js`
+2. Tra spec field (kiểu, `min`/`max`, `minLength`/`maxLength`, `variants`, `min_days`/`max_days`): `node qa-system/qa-test-data/tools/data-gen.js --lookup-spec <entity>`
+3. Xem danh sách test case có `[CAN_DU_LIEU]`: `node qa-system/qa-test-data/tools/data-gen.js --list-needs-data`
+4. Xem nhanh 1 test case hoặc 1 scenario biên khi cần: `node qa-system/qa-test-data/tools/data-gen.js --lookup-tc <ID>` hoặc `--lookup-sc <SC-ID>`
 
 ## Ví dụ
 

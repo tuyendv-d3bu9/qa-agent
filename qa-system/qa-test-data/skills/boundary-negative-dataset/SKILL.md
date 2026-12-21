@@ -15,17 +15,18 @@ Sinh bộ dữ liệu cố ý chạm biên hoặc sai, để kiểm hệ thống
 |---|---|---|
 | Đầu vào | OUTPUT/test_data/data_class.md | Lớp BOUNDARY, INVALID, NULL_EMPTY, SPECIAL |
 | Đầu vào | knowledge/test-data-conventions.md | Field, mục "Dataset biên bắt buộc có" |
-| Đầu vào | OUTPUT/test_scenarios.md | Bảng giá trị biên (nếu đã có từ Module 3) |
-| Đầu ra | OUTPUT/test_data/boundary_negative.md | Bảng dữ liệu biên và sai, từ 12 bản ghi |
+| Đầu vào | knowledge/_data_spec.json | Biên `min`, `max`, `max_ref`, `minLength`, `maxLength`, `min_days`, `max_days` (`--lookup-spec`) |
+| Đầu vào | OUTPUT/test_design_index.json | Bảng giá trị biên và scenario (`--lookup-sc`), nếu đã có từ Module 3 |
+| Đầu ra | OUTPUT/test_data/boundary.schema.json | Schema khai báo các ca biên và sai (`cases`) |
+| Đầu ra | OUTPUT/test_data/boundary_negative.md | Bảng dữ liệu biên và sai do tool sinh, từ 12 bản ghi |
 
 ## Nguyên tắc bản ghi có mục đích
 
-- Mỗi bản ghi chỉ sai hoặc chạm biên ở 1 field. Các field còn lại hợp lệ.
-- Mỗi bản ghi có cột Test Purpose nói rõ đang test gì.
-- Không có 2 bản ghi cùng test 1 điểm.
-- Cột # ghi B-01, B-02... Bảng khác gọi bản ghi biên bằng số này, vì có bản ghi không có giá trị khóa.
-- Cột Lớp ghi 1 trong 4: BOUNDARY, INVALID, NULL_EMPTY, SPECIAL.
-- Cột của bảng: #, các field theo đúng thứ tự và đúng tên ở cột Field của knowledge/test-data-conventions.md, rồi Lớp, Test Purpose.
+- Mỗi bản ghi chỉ sai hoặc chạm biên ở 1 field (`overrides` đúng 1 field). Các field còn lại hợp lệ (khai báo ở `base` hoặc `setup`, hoặc để tool tự sinh theo spec).
+- Mỗi bản ghi có `test_purpose` nói rõ đang test gì; tool kiểm không trùng `test_purpose`.
+- Tool tự đánh số cột `#`: `B-01`, `B-02`... Bảng khác gọi bản ghi biên bằng số này, vì có bản ghi không có giá trị khóa.
+- Cột Lớp ghi 1 trong 4: `BOUNDARY`, `INVALID`, `NULL_EMPTY`, `SPECIAL`.
+- Tool tự xuất cột theo thứ tự: `#`, các field theo `knowledge/_data_spec.json` (khớp `knowledge/test-data-conventions.md`), rồi `Lớp`, `Test Purpose`. Ô `null` ở field trong `overrides` được tool in là `NULL`.
 
 ## Bắt buộc có
 
