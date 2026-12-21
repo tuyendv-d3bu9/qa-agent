@@ -30,7 +30,10 @@
   "specialized_agents": {
     "qa_lead": {
       "path": "qa-system/qa-lead/AGENTS.md",
-      "skills": [],
+      "skills_path": "qa-system/qa-lead/skills/",
+      "skills": [
+        "qa-orchestration"
+      ],
       "role": "Cửa vào duy nhất: đo tiến độ bằng status.js, ghi OUTPUT/00_plan.md, giao chặng theo stages.json và giữ cổng"
     },
     "qa_analyst": {
