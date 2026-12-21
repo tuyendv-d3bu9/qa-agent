@@ -34,7 +34,7 @@ Mở OUTPUT/test_data/validation_report.md. Dòng Duyệt chưa là DA_DUYET th�
 
 ## Quy tắc chung
 
-Các quy tắc định dạng bên dưới do `data-gen.js` tự động áp dụng khi xuất từ `.schema.json`; AI dùng bảng này để kiểm tra lại output sau khi chạy tool (không tự viết file bằng tay):
+Các quy tắc định dạng bên dưới do tool tự động áp dụng khi xuất từ `.schema.json`; AI dùng bảng này để kiểm tra lại output sau khi chạy tool (không tự viết file bằng tay):
 
 | Mục | Quy tắc |
 |---|---|

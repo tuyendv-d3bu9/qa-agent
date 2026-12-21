@@ -52,7 +52,7 @@
 | VOUCHER-032 | Verify mã và tiền giảm hiển thị ở chi tiết đơn, lịch sử, email | UUDAI95 | dataset | VALID | Mã hợp lệ (97/100 lượt). Hộp thư email xem THIEU_DU_LIEU |
 | VOUCHER-033 | Verify tiền giảm và tổng tiền hiển thị bằng VNĐ | GIAM100K | dataset | VALID | Mã Fixed hợp lệ còn hạn, còn lượt |
 
-## Test case thiếu dữ liệu (THIEU_DU_LIEU)
+## Test case thiếu dữ liệu
 
 Các test case dưới đây đã có bản ghi `voucher` trong bảng trên, nhưng còn thiếu dữ liệu ngoài phạm vi bảng `vouchers` (giỏ hàng, tài khoản, địa chỉ, thanh toán, môi trường):
 
@@ -70,7 +70,7 @@ Các test case dưới đây đã có bản ghi `voucher` trong bảng trên, nh
 | VOUCHER-031 | 2 địa chỉ giao hàng có mức phí vận chuyển khác nhau |
 | VOUCHER-032 | Hộp thư email của tài khoản thử để kiểm tra email xác nhận đơn |
 
-## Bản ghi chưa gắn test case (KHONG_GAN)
+## Bản ghi không gắn test case
 
 | Bản ghi | Bảng | Lớp | Lý do chưa gắn test case |
 |---|---|---|---|

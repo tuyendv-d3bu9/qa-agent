@@ -40,7 +40,7 @@ Mức cụ thể của dự án đang test nằm ở mục "Thế nào là sát 
 3. Mỗi giá trị của field Danh sách (`enum`) có ít nhất 1 bản ghi; làm đủ mục "Dataset thực tế bắt buộc có" trong knowledge/test-data-conventions.md.
 4. Mọi giá trị nằm trong khoảng hợp lệ ở cột Rule của data_class.md và spec trong knowledge/_data_spec.json.
 5. Đọc các nhu cầu `[CAN_DU_LIEU]` từ `--list-needs-data` và `--lookup-tc <ID>`. Mỗi điều kiện dữ liệu thuộc bản ghi của feature có ít nhất 1 nhóm/bản ghi khớp.
-6. AI chỉ thiết kế `OUTPUT/test_data/dataset.schema.json`, không gõ tay bản ghi hay tự format bảng: tool `data-gen.js` tự giữ thứ tự cột, tên label, dấu chấm phân cách nghìn (`200.000`), ô trống cho `null`, chống trùng khóa chính và tự kiểm toàn bộ rule.
+6. AI chỉ thiết kế `OUTPUT/test_data/dataset.schema.json`, không gõ tay bản ghi hay tự format bảng: tool tự giữ thứ tự cột, tên label, dấu chấm phân cách nghìn (`200.000`), ô trống cho `null`, chống trùng khóa chính và tự kiểm toàn bộ rule.
 
 ## Gọi tool
 

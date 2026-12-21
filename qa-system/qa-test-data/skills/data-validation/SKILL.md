@@ -46,7 +46,7 @@ Dataset biên và sai cố ý vi phạm rule. Với bảng này chỉ kiểm: m�
 
 ## Cách làm
 
-1. Các lỗi kỹ thuật (khoảng giá trị, định dạng, ngày theo `run_date`, `max_ref`, `variants`, khóa trùng, `overrides` > 1 field) đã được `data-gen.js` tự kiểm khi sinh. AI tập trung kiểm phần nghiệp vụ mà tool không biết:
+1. Các lỗi kỹ thuật (khoảng giá trị, định dạng, ngày theo `run_date`, `max_ref`, `variants`, khóa trùng, `overrides` > 1 field) đã được tool tự kiểm khi sinh. AI tập trung kiểm phần nghiệp vụ mà tool không biết:
    - Đủ tình huống trong mục "Dataset thực tế bắt buộc có" và "Dataset biên bắt buộc có" của `knowledge/test-data-conventions.md` chưa.
    - Giá trị có sát nghiệp vụ và đa dạng theo F, A, C, T không.
    - Bản ghi gắn `Dùng cho <TC_ID>` ở cột Ghi chú có thỏa đúng `Precondition` và `Test Data` trong test case (`--lookup-tc <ID>`) không.
@@ -55,7 +55,7 @@ Dataset biên và sai cố ý vi phạm rule. Với bảng này chỉ kiểm: m�
 3. Kết luận: `DAT` nếu không có lỗi, `KHONG_DAT` nếu có. Không có lỗi thì bảng lỗi để 1 dòng ghi `KHONG_CO_LOI` ở cột Lỗi.
 4. Hai dòng Kết luận và Duyệt viết đúng mẫu, không in đậm, không thêm chữ phía sau.
 5. Dòng Duyệt ghi `CHUA_DUYET`. Ghi xong thì dừng, chờ người duyệt. Người duyệt xong mới xuất file.
-6. Người dùng báo đã duyệt: sửa `dataset.schema.json` và `boundary.schema.json` theo cột Gợi ý sửa, chạy lại `data-gen.js` để sinh lại `dataset.md` và `boundary_negative.md` (không sửa `.md` bằng tay), rồi đổi dòng Duyệt thành `DA_DUYET`. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi thêm "Đã sửa" vào cột Gợi ý sửa của dòng lỗi đó. Dòng Kết luận giữ nguyên. Kết luận `DAT` thì chỉ đổi dòng Duyệt.
+6. Người dùng báo đã duyệt: sửa `dataset.schema.json` và `boundary.schema.json` theo cột Gợi ý sửa, chạy lại tool để ra `dataset.md` và `boundary_negative.md` mới (không sửa `.md` bằng tay), rồi đổi dòng Duyệt thành `DA_DUYET`. Sửa xong kiểm lại riêng các bản ghi vừa sửa, ghi thêm "Đã sửa" vào cột Gợi ý sửa của dòng lỗi đó. Dòng Kết luận giữ nguyên. Kết luận `DAT` thì chỉ đổi dòng Duyệt.
 
 ## Gọi tool
 
