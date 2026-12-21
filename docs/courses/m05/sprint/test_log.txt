@@ -1,0 +1,71 @@
+Running 24 tests using 2 workers
+
+  ok 1 [chromium] > tests/voucher.spec.ts:12:5 > Function D > ap ma co dinh 20.000d cho don 250.000d (1.8s)
+  x  2 [chromium] > tests/voucher.spec.ts:24:5 > Function D > ap ma 20% cho don 199.000d (2.1s)
+  ok 3 [chromium] > tests/voucher.spec.ts:36:5 > Function D > ap ma 20% cho don 200.000d (1.9s)
+  x  4 [chromium] > tests/voucher.spec.ts:48:5 > Function D > ap ma 10% cho don 345.500d (2.0s)
+  x  5 [chromium] > tests/voucher.spec.ts:60:5 > Function D > ap ma 15% cho don 99.900d (2.2s)
+  ok 6 [chromium] > tests/voucher.spec.ts:72:5 > Function D > ma het han bao loi dung (1.5s)
+  ok 7 [chromium] > tests/voucher.spec.ts:84:5 > Function D > khong ap duoc ma thu hai (1.6s)
+  x  8 [chromium] > tests/voucher.spec.ts:96:5 > Function D > ma % co tran giam toi da 50.000d (2.0s)
+  ok 9 [chromium] > tests/voucher.spec.ts:108:5 > Function D > go ma tra lai tong tien ban dau (1.4s)
+  x  10 [chromium] > tests/voucher.spec.ts:120:5 > Function D > doi so luong thi tinh lai tien giam (2.3s)
+  -  11 [chromium] > tests/voucher.spec.ts:132:5 > Function D > ma freeship cho don tu 200.000d (skipped)
+  ok 12 [chromium] > tests/voucher.spec.ts:144:5 > Function D > nhap ma chu thuong van ap duoc (1.3s)
+  ok 13 [chromium] > tests/search-filter.spec.ts:10:5 > Search & Filter > tim theo tu khoa tai nghe (1.2s)
+  x  14 [chromium] > tests/search-filter.spec.ts:22:5 > Search & Filter > loc gia 500.000d den 1.000.000d (1.7s)
+  ok 15 [chromium] > tests/search-filter.spec.ts:34:5 > Search & Filter > sap xep gia tang dan (1.4s)
+  ok 16 [chromium] > tests/search-filter.spec.ts:46:5 > Search & Filter > quay lai van giu bo loc (1.6s)
+  ok 17 [chromium] > tests/search-filter.spec.ts:58:5 > Search & Filter > tu khoa khong co ket qua (1.1s)
+  ok 18 [chromium] > tests/search-filter.spec.ts:70:5 > Search & Filter > loc theo danh muc (1.3s)
+  ok 19 [chromium] > tests/wishlist.spec.ts:10:5 > Wishlist > them san pham vao wishlist (1.5s)
+  ok 20 [chromium] > tests/wishlist.spec.ts:22:5 > Wishlist > xoa san pham khoi wishlist (1.4s)
+  ok 21 [chromium] > tests/wishlist.spec.ts:34:5 > Wishlist > xoa san pham het hang (1.6s)
+  ok 22 [chromium] > tests/wishlist.spec.ts:46:5 > Wishlist > wishlist giu nguyen sau khi dang nhap lai (1.8s)
+  ok 23 [chromium] > tests/wishlist.spec.ts:58:5 > Wishlist > chuyen san pham tu wishlist vao gio (1.7s)
+  ok 24 [chromium] > tests/wishlist.spec.ts:70:5 > Wishlist > dem so san pham trong wishlist (1.2s)
+
+  1) [chromium] > tests/voucher.spec.ts:24:5 > Function D > ap ma 20% cho don 199.000d
+
+    Error: expect(locator).toHaveText(expected)
+    Locator: getByTestId('discount-amount')
+    Expected string: "40.000đ"
+    Received string: "3.980đ"
+
+  2) [chromium] > tests/voucher.spec.ts:48:5 > Function D > ap ma 10% cho don 345.500d
+
+    Error: expect(locator).toHaveText(expected)
+    Locator: getByTestId('discount-amount')
+    Expected string: "35.000đ"
+    Received string: "3.455đ"
+
+  3) [chromium] > tests/voucher.spec.ts:60:5 > Function D > ap ma 15% cho don 99.900d
+
+    Error: expect(locator).toHaveText(expected)
+    Locator: getByTestId('discount-amount')
+    Expected string: "15.000đ"
+    Received string: "1.499đ"
+
+  4) [chromium] > tests/voucher.spec.ts:96:5 > Function D > ma % co tran giam toi da 50.000d
+
+    Error: expect(locator).toHaveText(expected)
+    Locator: getByTestId('discount-amount')
+    Expected string: "50.000đ"
+    Received string: "6.000đ"
+
+  5) [chromium] > tests/voucher.spec.ts:120:5 > Function D > doi so luong thi tinh lai tien giam
+
+    Error: expect(locator).toHaveText(expected)
+    Locator: getByTestId('discount-amount')
+    Expected string: "60.000đ"
+    Received string: "5.990đ"
+
+  6) [chromium] > tests/search-filter.spec.ts:22:5 > Search & Filter > loc gia 500.000d den 1.000.000d
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 1000000
+    Received:    1290000
+
+  6 failed
+  1 skipped
+  17 passed (41.2s)

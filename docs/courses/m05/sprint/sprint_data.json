@@ -1,0 +1,69 @@
+{
+  "sprint_name": "Sprint 12",
+  "team": { "size": 4, "duration": "2 tuần" },
+  "features": ["Function D", "Search & Filter", "Wishlist"],
+  "release_version": "v3.2",
+  "release_date": "2026-12-23",
+
+  "report_date": "2026-12-21",
+  "tested_today": {
+    "test_cases": 40, "passed": 31, "failed": 7, "blocked": 2,
+    "features": ["Function D", "Search & Filter"]
+  },
+  "bugs_found": ["BUG-07", "BUG-02"],
+  "blockers": [
+    { "id": "BLK-01", "title": "Staging chưa có mã Freeship để test", "waiting_for": "Admin cấu hình mã", "since": "2026-12-19" },
+    { "id": "BLK-02", "title": "Sandbox cổng thanh toán lỗi kết nối, không đặt hàng được", "waiting_for": "Dev backend", "since": "2026-12-20" },
+    { "id": "BLK-03", "title": "Chưa rõ tiền giảm % tính trên tạm tính hay tổng có phí ship (M04)", "waiting_for": "BA", "since": "2026-12-18" }
+  ],
+  "next_actions": [
+    "Retest BUG-01 sau khi dev deploy fix",
+    "Test lại luồng đặt hàng khi sandbox thanh toán chạy lại",
+    "Chờ BA chốt M04 để viết test cho mã % có phí ship"
+  ],
+
+  "total_test_cases": 200,
+  "passed": 156,
+  "failed": 30,
+  "blocked": 14,
+
+  "bugs": [
+    { "id": "BUG-01", "title": "Voucher giảm 20% chỉ trừ 2% khi tổng đơn có số lẻ", "severity": "CRITICAL", "status": "Fixed", "feature": "Function D" },
+    { "id": "BUG-02", "title": "Lọc theo khoảng giá trả về sản phẩm ngoài khoảng", "severity": "MAJOR", "status": "Open", "feature": "Search & Filter" },
+    { "id": "BUG-03", "title": "Icon trái tim không đổi màu ngay sau khi thêm, phải reload", "severity": "MINOR", "status": "Open", "feature": "Wishlist" },
+    { "id": "BUG-04", "title": "Mã hết hạn vẫn áp dụng được nếu trang Checkout mở từ trước giờ hết hạn", "severity": "CRITICAL", "status": "Fixed", "feature": "Function D" },
+    { "id": "BUG-05", "title": "Áp được 2 mã trên 1 đơn khi bấm Áp dụng liên tiếp", "severity": "CRITICAL", "status": "Fixed", "feature": "Function D" },
+    { "id": "BUG-06", "title": "Mã % không áp trần giảm tối đa", "severity": "CRITICAL", "status": "Fixed", "feature": "Function D" },
+    { "id": "BUG-07", "title": "Đổi phương thức vận chuyển sau khi áp mã thì tiền giảm không tính lại", "severity": "CRITICAL", "status": "Open", "feature": "Function D" },
+    { "id": "BUG-08", "title": "Hủy đơn không hoàn lượt dùng của mã", "severity": "CRITICAL", "status": "Fixed", "feature": "Function D" },
+    { "id": "BUG-09", "title": "Sắp xếp theo giá tăng dần sai thứ tự khi có sản phẩm giảm giá", "severity": "MAJOR", "status": "Fixed", "feature": "Search & Filter" },
+    { "id": "BUG-10", "title": "Bấm Quay lại thì mất bộ lọc đã chọn", "severity": "MAJOR", "status": "Fixed", "feature": "Search & Filter" },
+    { "id": "BUG-11", "title": "Không xóa được sản phẩm hết hàng khỏi Wishlist", "severity": "MAJOR", "status": "Fixed", "feature": "Wishlist" },
+    { "id": "BUG-12", "title": "Ô tìm kiếm ghi sai chính tả chữ gợi ý", "severity": "MINOR", "status": "Fixed", "feature": "Search & Filter" }
+  ],
+
+  "new_features": [
+    "Áp mã giảm giá ngay ở bước Thanh toán, thấy số tiền giảm tức thì",
+    "Lọc sản phẩm theo khoảng giá",
+    "Lưu sản phẩm vào Danh sách yêu thích"
+  ],
+  "bug_fixes": ["BUG-01", "BUG-04", "BUG-05", "BUG-06", "BUG-08", "BUG-09", "BUG-10", "BUG-11", "BUG-12"],
+  "known_issues": [
+    { "bug_id": "BUG-07", "workaround": "Chọn phương thức vận chuyển trước, rồi mới nhập mã giảm giá" },
+    { "bug_id": "BUG-02", "workaround": "Sắp xếp theo giá, rồi xem các sản phẩm trong khoảng cần tìm" },
+    { "bug_id": "BUG-03", "workaround": "Tải lại trang để thấy trạng thái mới" }
+  ],
+
+  "previous_sprint": {
+    "sprint_name": "Sprint 11",
+    "total_test_cases": 180, "passed": 135, "failed": 33, "blocked": 12,
+    "bugs_total": 9,
+    "bugs_by_severity": { "CRITICAL": 3, "MAJOR": 4, "MINOR": 2 }
+  },
+
+  "communication_cases": [
+    { "id": "CASE-01", "type": "Bug Escalation", "facts": "Tình huống giả định: BUG-01 voucher tính sai % giảm giá, phát hiện lúc 16:00, release ngày mai." },
+    { "id": "CASE-02", "type": "Risk Flag", "facts": "Tình huống giả định: 3 bug MAJOR Search & Filter chưa fix, pass rate 68%, release sau 2 ngày." },
+    { "id": "CASE-03", "type": "Signoff Request", "facts": "Tình huống giả định: hết sprint, pass rate 87%, 1 known issue nhỏ ở Wishlist có workaround." }
+  ]
+}
