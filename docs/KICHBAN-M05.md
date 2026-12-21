@@ -278,10 +278,10 @@ Tạo 5 skill trong qa-system/qa-reporter/skills/ từ docs/courses/m05/, làm g
 
 | Thư mục skill | File thô | File khuôn | description |
 |---|---|---|---|
-| log-summary | log-summary.md | log_summary.md | Tóm tắt log test: tổng số, test failed, pattern, recommendation. Dùng ở qa-reporter bước 3, ghi OUTPUT/reports/log_summary.md. |
+| log-summary | log-summary.md | log_summary.md | Tóm tắt log test gồm tổng số, test failed, pattern, recommendation. Dùng ở qa-reporter bước 3, ghi OUTPUT/reports/log_summary.md. |
 | rca | rca.md | rca.md | Phân tích nguyên nhân gốc bug CRITICAL bằng 5 Whys, có Action Items. Dùng ở qa-reporter bước 4, ghi OUTPUT/reports/rca.md. |
 | release-note | release-note.md | release_note.md | Viết Release Note cho người không làm kỹ thuật, Known Issues có Workaround. Dùng ở qa-reporter bước 5, ghi OUTPUT/reports/release_note.md. |
-| sprint-report | sprint-report.md | sprint_report.md | Tổng kết sprint: Metrics, Trend, Risk, Recommendation cụ thể, Appendix. Dùng ở qa-reporter bước 6, ghi OUTPUT/reports/sprint_report.md. |
+| sprint-report | sprint-report.md | sprint_report.md | Tổng kết sprint gồm Metrics, Trend, Risk, Recommendation cụ thể, Appendix. Dùng ở qa-reporter bước 6, ghi OUTPUT/reports/sprint_report.md. |
 | communication | communication.md | messages.md | Soạn tin báo Dev, BA, PM đúng người, đúng kênh, không tự gửi. Dùng ở qa-reporter bước 7, ghi OUTPUT/reports/messages.md. |
 
 Không làm gì khác.
@@ -304,10 +304,10 @@ Nối 5 skill mới. Chỉ sửa 4 file:
 | id | name | skill | outputs | needs_input | after |
 |---|---|---|---|---|---|
 | ST23 | Báo cáo 3: Tóm tắt log | log-summary | OUTPUT/reports/log_summary.md | INPUT/sprint/test_log.txt | (trống) |
-| ST24 | Báo cáo 4: RCA | rca | OUTPUT/reports/rca.md | | ST21 |
-| ST25 | Báo cáo 5: Release Note | release-note | OUTPUT/reports/release_note.md | | ST21 |
-| ST26 | Báo cáo 6: Sprint QA Report | sprint-report | OUTPUT/reports/sprint_report.md | | ST23, ST24 |
-| ST27 | Báo cáo 7: Tin nhắn Dev BA PM | communication | OUTPUT/reports/messages.md | | ST25, ST26 |
+| ST24 | Báo cáo 4: RCA | rca | OUTPUT/reports/rca.md | INPUT/sprint/bug_descriptions.md | ST21 |
+| ST25 | Báo cáo 5: Release Note | release-note | OUTPUT/reports/release_note.md | INPUT/sprint/sprint_data.json | ST21 |
+| ST26 | Báo cáo 6: Sprint QA Report | sprint-report | OUTPUT/reports/sprint_report.md | INPUT/sprint/sprint_data.json | ST23, ST24 |
+| ST27 | Báo cáo 7: Tin nhắn Dev BA PM | communication | OUTPUT/reports/messages.md | INPUT/sprint/sprint_data.json | ST25, ST26 |
 
 ST27 thêm "human": "Người đọc messages.md, tự gửi. Agent không gửi".
 

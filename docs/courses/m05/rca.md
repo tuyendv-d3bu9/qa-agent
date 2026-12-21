@@ -35,7 +35,7 @@ Tìm nguyên nhân gốc của bug nặng, để sửa đúng chỗ và không l
 1. Lấy các bug CRITICAL trong bug_reports.md. Mỗi bug 1 mục trong rca.md.
 2. What: chép từ Title, Actual Result, Expected Result của bug report.
 3. Why: hỏi vì sao từng lần. Câu trả lời kỹ thuật lấy từ phần nguyên nhân dev trong bug_descriptions.md. Dev chưa ghi thì dừng ở lần đó, ghi [CAN_BO_SUNG].
-4. Root Cause là câu trả lời của lần Why cuối.
+4. Root Cause là câu trả lời của lần Why cuối có thông tin. Chuỗi Why dừng sớm thì ghi thêm: nguyên nhân sâu hơn [CAN_BO_SUNG].
 5. Corrective Action sửa Root Cause. Prevention chặn lỗi cùng loại: thêm test gì, review gì, sửa quy trình gì.
 6. Mỗi Action Item có người làm và hạn. Chưa biết thì ghi [CAN_BO_SUNG].
 

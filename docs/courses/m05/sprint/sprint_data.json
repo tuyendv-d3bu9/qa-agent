@@ -17,7 +17,7 @@
     { "id": "BLK-03", "title": "Chưa rõ tiền giảm % tính trên tạm tính hay tổng có phí ship (M04)", "waiting_for": "BA", "since": "2026-12-18" }
   ],
   "next_actions": [
-    "Retest BUG-01 sau khi dev deploy fix",
+    "Chạy lại bộ test Function D trên bản đã fix BUG-01, BUG-06",
     "Test lại luồng đặt hàng khi sandbox thanh toán chạy lại",
     "Chờ BA chốt M04 để viết test cho mã % có phí ship"
   ],
@@ -62,8 +62,8 @@
   },
 
   "communication_cases": [
-    { "id": "CASE-01", "type": "Bug Escalation", "facts": "Tình huống giả định: BUG-01 voucher tính sai % giảm giá, phát hiện lúc 16:00, release ngày mai." },
-    { "id": "CASE-02", "type": "Risk Flag", "facts": "Tình huống giả định: 3 bug MAJOR Search & Filter chưa fix, pass rate 68%, release sau 2 ngày." },
-    { "id": "CASE-03", "type": "Signoff Request", "facts": "Tình huống giả định: hết sprint, pass rate 87%, 1 known issue nhỏ ở Wishlist có workaround." }
+    { "id": "CASE-01", "type": "Bug Escalation", "facts": "Tình huống giả định: BUG-01 voucher tính sai % giảm giá, phát hiện lúc 16:00, release ngày mai. Cần Dev lead trả lời trước 18:00 hôm nay." },
+    { "id": "CASE-02", "type": "Risk Flag", "facts": "Tình huống giả định: 3 bug MAJOR Search & Filter chưa fix, pass rate 68%, release sau 2 ngày. Cần PM quyết lùi release hay chấp nhận rủi ro trước 17:00 ngày mai." },
+    { "id": "CASE-03", "type": "Signoff Request", "facts": "Tình huống giả định: hết sprint, pass rate 87%, 1 known issue nhỏ ở Wishlist có workaround. Cần PM, PO trả lời signoff trước 12:00 ngày mai." }
   ]
 }

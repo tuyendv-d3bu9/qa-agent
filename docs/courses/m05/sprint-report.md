@@ -55,7 +55,7 @@ Mỗi bug trong bugs có: id, title, severity, status, feature.
 |---|---|---|---|
 
 ## Risk Assessment
-| Rủi ro | Mức | Căn cứ |
+| Rủi ro | Mức (CAO, TB, THAP) | Căn cứ |
 |---|---|---|
 
 ## Recommendation
@@ -65,8 +65,6 @@ Mỗi bug trong bugs có: id, title, severity, status, feature.
 | ID | Title | Severity | Status | Feature |
 |---|---|---|---|---|
 ```
-
-Mức rủi ro: CAO, TB, THAP.
 
 ## Ví dụ ShopGo
 

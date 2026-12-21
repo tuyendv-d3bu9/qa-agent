@@ -46,7 +46,7 @@ Slack ngắn, dưới 80 từ. Email có tiêu đề rõ, có đủ 4 phần.
 1. Đọc communication_cases trong sprint_data.json. Mỗi tình huống ra 1 tin. Không có communication_cases thì tự nhận diện từ dữ liệu: bug CRITICAL chưa fix, blocker, hết sprint.
 2. Tra bản đồ báo tin để chọn người nhận và kênh.
 3. Viết đủ 4 phần. Số liệu chép đúng từ tình huống, không lấy số của tình huống khác.
-4. Signoff Request: ghi đủ Known Issues và Workaround từ release_note.md.
+4. Signoff Request: ghi đủ Known Issues và Workaround. Tình huống đã nêu known issue thì theo tình huống, không nêu thì lấy từ release_note.md.
 5. Chỉ soạn tin. Không tự gửi.
 
 ## Khuôn đầu ra

@@ -25,7 +25,7 @@ Log Playwright dài hàng trăm dòng. Tóm lại để biết bao nhiêu test l
 - Dưới 300 từ.
 - Số liệu đếm đúng từ log, không ước lượng.
 - Pattern phải có số: ví dụ "5/6 test failed đều liên quan module tính discount".
-- Lý do failed lấy từ dòng lỗi trong log. Log không ghi rõ thì ghi KHONG_RO.
+- Lý do failed, skipped lấy từ dòng lỗi hoặc ghi chú skipped trong log. Log không ghi rõ thì ghi KHONG_RO.
 
 ## Cách làm
 

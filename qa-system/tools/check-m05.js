@@ -32,10 +32,10 @@ const ALL_STAGES = {
   ST21: { skill: 'bug-report', out: ['bug_reports.md'], after: ['ST04'], input: ['bug_descriptions.md'], human: true },
   ST22: { skill: 'daily-summary', out: ['daily_summary_dev.md', 'daily_summary_pm.md'], after: ['ST21'], input: ['sprint_data.json'] },
   ST23: { skill: 'log-summary', out: ['log_summary.md'], after: [], input: ['test_log.txt'] },
-  ST24: { skill: 'rca', out: ['rca.md'], after: ['ST21'] },
-  ST25: { skill: 'release-note', out: ['release_note.md'], after: ['ST21'] },
-  ST26: { skill: 'sprint-report', out: ['sprint_report.md'], after: ['ST23', 'ST24'] },
-  ST27: { skill: 'communication', out: ['messages.md'], after: ['ST25', 'ST26'], human: true },
+  ST24: { skill: 'rca', out: ['rca.md'], after: ['ST21'], input: ['bug_descriptions.md'] },
+  ST25: { skill: 'release-note', out: ['release_note.md'], after: ['ST21'], input: ['sprint_data.json'] },
+  ST26: { skill: 'sprint-report', out: ['sprint_report.md'], after: ['ST23', 'ST24'], input: ['sprint_data.json'] },
+  ST27: { skill: 'communication', out: ['messages.md'], after: ['ST25', 'ST26'], input: ['sprint_data.json'], human: true },
 };
 const B1 = ['bug-report', 'daily-summary'];
 const SKILLS = Object.fromEntries(Object.entries(ALL_SKILLS).filter(([s]) => !BUOI_1 || B1.includes(s)));
@@ -329,9 +329,10 @@ if (!BUOI_1) {
     if (!new RegExp(`${String(rate).replace('.', '[.,]')}\\s*%`).test(metrics)) bad.push(`Sprint Metrics chưa ghi pass rate ${rate}%`);
     const app = table(t.split('## Appendix')[1], ['ID', 'Severity', 'Status']);
     if (!app || app.rows.length !== d.bugs.length) bad.push(`Appendix cần ${d.bugs.length} bug`);
-    const risk = table(t.split('## Risk Assessment')[1], ['Rủi ro', 'Mức', 'Căn cứ']);
-    if (!risk || !risk.rows.length) bad.push('thiếu bảng Rủi ro, Mức, Căn cứ');
-    else if (risk.rows.some((r) => !['CAO', 'TB', 'THAP'].includes(r[risk.head.indexOf('Mức')]))) bad.push('Mức rủi ro cần CAO, TB hoặc THAP');
+    const risk = table(t.split('## Risk Assessment')[1], ['Rủi ro', 'Căn cứ']);
+    const iM = risk ? risk.head.findIndex((h) => h.startsWith('Mức')) : -1;
+    if (!risk || iM < 0 || !risk.rows.length) bad.push('thiếu bảng Rủi ro, Mức, Căn cứ');
+    else if (risk.rows.some((r) => !['CAO', 'TB', 'THAP'].includes(r[iM]))) bad.push('Mức rủi ro cần CAO, TB hoặc THAP');
     const rec = t.split('## Recommendation')[1].split('\n## ')[0];
     if (!/^\s*1\.\s+\S/m.test(rec)) bad.push('Recommendation chưa đánh số');
     if (!d.previous_sprint && !t.includes('KHONG_CO_DU_LIEU')) bad.push('không có sprint trước thì Trend ghi KHONG_CO_DU_LIEU');

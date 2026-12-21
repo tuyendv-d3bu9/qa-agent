@@ -1,3 +1,4 @@
+Run: 2026-12-15, ban v3.2-rc1 (truoc khi fix BUG-01, BUG-06)
 Running 24 tests using 2 workers
 
   ok 1 [chromium] > tests/voucher.spec.ts:12:5 > Function D > ap ma co dinh 20.000d cho don 250.000d (1.8s)
@@ -10,7 +11,7 @@ Running 24 tests using 2 workers
   x  8 [chromium] > tests/voucher.spec.ts:96:5 > Function D > ma % co tran giam toi da 50.000d (2.0s)
   ok 9 [chromium] > tests/voucher.spec.ts:108:5 > Function D > go ma tra lai tong tien ban dau (1.4s)
   x  10 [chromium] > tests/voucher.spec.ts:120:5 > Function D > doi so luong thi tinh lai tien giam (2.3s)
-  -  11 [chromium] > tests/voucher.spec.ts:132:5 > Function D > ma freeship cho don tu 200.000d (skipped)
+  -  11 [chromium] > tests/voucher.spec.ts:132:5 > Function D > ma freeship cho don tu 200.000d (skipped: staging chua co ma Freeship, BLK-01)
   ok 12 [chromium] > tests/voucher.spec.ts:144:5 > Function D > nhap ma chu thuong van ap duoc (1.3s)
   ok 13 [chromium] > tests/search-filter.spec.ts:10:5 > Search & Filter > tim theo tu khoa tai nghe (1.2s)
   x  14 [chromium] > tests/search-filter.spec.ts:22:5 > Search & Filter > loc gia 500.000d den 1.000.000d (1.7s)
