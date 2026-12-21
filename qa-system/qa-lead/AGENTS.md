@@ -32,6 +32,7 @@ Không chép lại bảng chặng vào đây để tránh lệch với `qa-syste
 | Skill | Dùng khi |
 |---|---|
 | `skills/qa-orchestration/SKILL.md` | Nhận việc ("Làm tiếp", "Tiến độ thế nào", "Lập kế hoạch", duyệt cổng...), đo `status.js`, ghi `OUTPUT/00_plan.md`, giao chặng cho đúng agent, giữ cổng `CHO_BA`, `CHO_NGUOI`, cổng `human`, và điều phối việc bảo trì tách khuôn `assets/`. |
+| `skills/skill-governance/SKILL.md` | Nhận file tổng hợp kinh nghiệm hoặc yêu cầu thêm/sửa kỹ năng, agent mới trong `qa-system/`: chạy `skill-audit.js`, đánh giá 2 tầng (`UPDATE_SKILL` / `CREATE_SKILL` / `CREATE_AGENT` / `REVIEW`), lập Impact Matrix, dừng chờ duyệt và kiểm chứng 3 tầng. |
 
 ## Luồng làm việc
 

@@ -16,6 +16,7 @@
     "orchestrator_agent": "qa-system/qa-lead/AGENTS.md",
     "stages_table": "qa-system/tools/stages.json",
     "tasks_progress_command": "node qa-system/tools/status.js",
+    "skill_audit_command": "node qa-system/tools/skill-audit.js",
     "ask_gate_tool": "qa-system/tools/gate.js",
     "ask_gate_command": "node qa-system/tools/gate.js check",
     "convert_docx_command": "npm run convert",
@@ -32,7 +33,8 @@
       "path": "qa-system/qa-lead/AGENTS.md",
       "skills_path": "qa-system/qa-lead/skills/",
       "skills": [
-        "qa-orchestration"
+        "qa-orchestration",
+        "skill-governance"
       ],
       "role": "Cửa vào duy nhất: đo tiến độ bằng status.js, ghi OUTPUT/00_plan.md, giao chặng theo stages.json và giữ cổng"
     },

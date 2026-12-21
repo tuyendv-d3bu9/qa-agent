@@ -42,6 +42,7 @@ Chuẩn hóa quy trình điều phối của QA Leader từ lúc nhận yêu c�
 | "BA đã trả lời..." | Không tự ghi vào `knowledge/gate_status.json`; nhắc người dùng nhập bằng `node qa-system/tools/gate.js answer`, sau đó chạy lại `status.js` |
 | "Đã duyệt..." (điểm dừng của chặng có `human`) | Giao chặng kế tiếp cho agent, kèm nguyên câu của người dùng; agent xử lý phần sửa theo `AGENTS.md` của mình |
 | "Đã kiểm xong..." (cổng người kiểm) | Chạy lại `status.js`; chặng hết `CHO_NGUOI` mới đánh dấu xong |
+| Gửi file kinh nghiệm / yêu cầu thêm, sửa kỹ năng hoặc tạo agent QA mới | Chuyển sang `skills/skill-governance/SKILL.md`: chạy `skill-audit.js --json`, xuất `OUTPUT/skill_evaluation.md` và dừng chờ người dùng duyệt trước khi sửa `qa-system/` |
 | Việc không có trong `qa-system/tools/stages.json` | Nói rõ hệ thống chưa có agent hoặc skill cho việc này; không tự tạo |
 
 ## Cách làm
