@@ -40,9 +40,10 @@ Cửa vào duy nhất: người dùng nói việc cần làm với qa-lead (đ�
 | qa-test-design | Phân tích chuẩn và coverage cho toàn bộ testcase: phân tích viewpoint, chiến lược rủi ro P1–P3, sinh test idea, viết test case Jira/TestRail và review độ phủ | Đọc qa-system/qa-test-design/AGENTS.md |
 | qa-ui-review | Tự mở website bằng Playwright MCP, chụp ảnh màn hình các trạng thái và phân tích lỗi giao diện (UI), accessibility, UX bằng AI Vision | Đọc qa-system/qa-ui-review/AGENTS.md |
 | qa-test-data | Sinh dữ liệu test, kiểm, xuất CSV SQL JSON, truy vết | Đọc qa-system/qa-test-data/AGENTS.md |
+| qa-reporter | Soạn bug report, daily summary, tóm tắt log, RCA, release note, sprint report, tin nhắn Dev BA PM | Đọc qa-system/qa-reporter/AGENTS.md |
 
 ## Luồng
-Người dùng -> qa-lead (đo node qa-system/tools/status.js, ghi OUTPUT/00_plan.md, giao chặng theo qa-system/tools/stages.json và giữ cổng) -> qa-analyst (hồ sơ môi trường, Pha 1, cổng BA, Pha 2), qa-test-design (7 bước thiết kế test từ Viewpoint đến Coverage Review, kèm AI Feature và Exploratory Charter), qa-ui-review (review giao diện và cổng người kiểm), qa-test-data (6 bước dữ liệu test, dừng chờ người duyệt sau bước kiểm dữ liệu).
+Người dùng -> qa-lead (đo node qa-system/tools/status.js, ghi OUTPUT/00_plan.md, giao chặng theo qa-system/tools/stages.json và giữ cổng) -> qa-analyst (hồ sơ môi trường, Pha 1, cổng BA, Pha 2), qa-test-design (7 bước thiết kế test từ Viewpoint đến Coverage Review, kèm AI Feature và Exploratory Charter), qa-ui-review (review giao diện và cổng người kiểm), qa-test-data (6 bước dữ liệu test, dừng chờ người duyệt sau bước kiểm dữ liệu), qa-reporter (báo cáo QA từ dữ liệu sprint, dừng chờ người duyệt bug report, tin nhắn chỉ soạn không gửi).
 
 ## Quy tắc chung
 - Không đọc docs/.

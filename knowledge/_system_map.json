@@ -26,7 +26,10 @@
     "data_spec": "knowledge/_data_spec.json",
     "export_design_json_command": "node qa-system/qa-test-design/tools/export-design-json.js",
     "qa_test_data_exclusive_tool": "qa-system/qa-test-data/tools/data-gen.js",
-    "exploratory_charter": "qa-system/qa-test-design/skills/exploratory-charter/SKILL.md"
+    "exploratory_charter": "qa-system/qa-test-design/skills/exploratory-charter/SKILL.md",
+    "generate_bug_report": "qa-system/qa-reporter/skills/bug-report/SKILL.md",
+    "generate_daily_summary": "qa-system/qa-reporter/skills/daily-summary/SKILL.md",
+    "generate_log_summary": "qa-system/qa-reporter/skills/log-summary/SKILL.md"
   },
   "specialized_agents": {
     "qa_lead": {
@@ -88,6 +91,20 @@
         "data-traceability"
       ],
       "role": "Sinh dữ liệu test, kiểm, xuất CSV SQL JSON, truy vết"
+    },
+    "qa_reporter": {
+      "path": "qa-system/qa-reporter/AGENTS.md",
+      "skills_path": "qa-system/qa-reporter/skills/",
+      "skills": [
+        "bug-report",
+        "daily-summary",
+        "log-summary",
+        "rca",
+        "release-note",
+        "sprint-report",
+        "communication"
+      ],
+      "role": "Soạn báo cáo QA từ dữ liệu sprint: bug report, daily summary, tóm tắt log, RCA, release note, sprint report, tin nhắn Dev BA PM"
     }
   },
   "du_kien": {
@@ -98,8 +115,6 @@
       "create_feature_knowledge_command": "npm run knowledge:new <slug>",
       "merge_testcases_command": "npm run testcases:merge <slug>",
       "sync_system_map_command": "npm run map:sync",
-      "generate_bug_report": "qa-system/qa-reporter/skills/gen-bug-report.md",
-      "generate_daily_summary": "qa-system/qa-reporter/skills/gen-daily-summary.md",
       "generate_readiness_report": "qa-system/qa-readiness-evaluator/skills/gen-readiness-report.md",
       "web_journey_discovery": "qa-system/qa-automation/skills/web-journey-discovery.md",
       "exploratory_charter": "qa-system/qa-automation/skills/exploratory-charter.md",
@@ -153,11 +168,6 @@
       "ids_assign_command": "npm run ids -- <slug> --assign <file>"
     },
     "specialized_agents": {
-      "qa_reporter": {
-        "path": "qa-system/qa-reporter/AGENT.md",
-        "skills_path": "qa-system/qa-reporter/skills/",
-        "role": "13: Chuẩn hóa bug report 7 trường, daily summary 4 section"
-      },
       "qa_automation": {
         "path": "qa-system/qa-automation/AGENT.md",
         "skills_path": "qa-system/qa-automation/skills/",

@@ -134,6 +134,57 @@
       "agent": "qa-test-data", "skill": "data-traceability",
       "outputs": ["OUTPUT/test_data/traceability.md"],
       "after": ["ST19"]
+    },
+    {
+      "id": "ST21", "name": "Báo cáo 1: Bug report",
+      "agent": "qa-reporter", "skill": "bug-report",
+      "needs_input": ["INPUT/sprint/bug_descriptions.md"],
+      "outputs": ["OUTPUT/reports/bug_reports.md"],
+      "after": ["ST04"],
+      "human": "Người duyệt bug_reports.md trước khi sang chặng sau"
+    },
+    {
+      "id": "ST22", "name": "Báo cáo 2: Daily Summary",
+      "agent": "qa-reporter", "skill": "daily-summary",
+      "needs_input": ["INPUT/sprint/sprint_data.json"],
+      "outputs": ["OUTPUT/reports/daily_summary_dev.md", "OUTPUT/reports/daily_summary_pm.md"],
+      "after": ["ST21"]
+    },
+    {
+      "id": "ST23", "name": "Báo cáo 3: Tóm tắt log",
+      "agent": "qa-reporter", "skill": "log-summary",
+      "needs_input": ["INPUT/sprint/test_log.txt"],
+      "outputs": ["OUTPUT/reports/log_summary.md"],
+      "after": []
+    },
+    {
+      "id": "ST24", "name": "Báo cáo 4: RCA",
+      "agent": "qa-reporter", "skill": "rca",
+      "needs_input": ["INPUT/sprint/bug_descriptions.md"],
+      "outputs": ["OUTPUT/reports/rca.md"],
+      "after": ["ST21"]
+    },
+    {
+      "id": "ST25", "name": "Báo cáo 5: Release Note",
+      "agent": "qa-reporter", "skill": "release-note",
+      "needs_input": ["INPUT/sprint/sprint_data.json"],
+      "outputs": ["OUTPUT/reports/release_note.md"],
+      "after": ["ST21"]
+    },
+    {
+      "id": "ST26", "name": "Báo cáo 6: Sprint QA Report",
+      "agent": "qa-reporter", "skill": "sprint-report",
+      "needs_input": ["INPUT/sprint/sprint_data.json"],
+      "outputs": ["OUTPUT/reports/sprint_report.md"],
+      "after": ["ST23", "ST24"]
+    },
+    {
+      "id": "ST27", "name": "Báo cáo 7: Tin nhắn Dev BA PM",
+      "agent": "qa-reporter", "skill": "communication",
+      "needs_input": ["INPUT/sprint/sprint_data.json"],
+      "outputs": ["OUTPUT/reports/messages.md"],
+      "after": ["ST25", "ST26"],
+      "human": "Người đọc messages.md, tự gửi. Agent không gửi"
     }
   ]
 }

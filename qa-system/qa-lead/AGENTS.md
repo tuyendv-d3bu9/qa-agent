@@ -11,7 +11,7 @@ QA Leader **không làm việc chuyên môn**: không viết câu hỏi BA, khô
 | Loại | File / Lệnh | Lấy gì |
 |---|---|---|
 | Đầu vào | `node qa-system/tools/status.js --json` | Trạng thái từng chặng (`stages`), danh sách `ready`, `waiting_human`, `skills_without_template` |
-| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST20`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
+| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST27`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
 | Đầu vào | `knowledge/_system_map.json` | Đường dẫn agent, skill, công cụ; tên dự án và feature đang test (`features_inventory`) |
 | Đầu vào | `node qa-system/tools/gate.js status` | Danh sách câu hỏi BA còn treo khi cổng `GATE` ở trạng thái `CHO_BA` |
 | Đầu ra | `OUTPUT/00_plan.md` | Kế hoạch và tiến độ theo khuôn cố định, cập nhật sau mỗi chặng |
@@ -27,6 +27,7 @@ Không chép lại bảng chặng vào đây để tránh lệch với `qa-syste
 | `qa-test-design` | `qa-system/qa-test-design/AGENTS.md` |
 | `qa-ui-review` | `qa-system/qa-ui-review/AGENTS.md` |
 | `qa-test-data` | `qa-system/qa-test-data/AGENTS.md` |
+| `qa-reporter` | `qa-system/qa-reporter/AGENTS.md` |
 
 ## Kỹ năng
 

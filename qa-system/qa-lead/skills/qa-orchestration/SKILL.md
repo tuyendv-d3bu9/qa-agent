@@ -14,7 +14,7 @@ Chuẩn hóa quy trình điều phối của QA Leader từ lúc nhận yêu c�
 | Loại | File / Lệnh | Lấy gì |
 |---|---|---|
 | Đầu vào | `node qa-system/tools/status.js --json` | Trạng thái từng chặng (`stages`), danh sách `ready`, `waiting_human`, `skills_without_template` |
-| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST20`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
+| Đầu vào | `qa-system/tools/stages.json` | Bảng chặng chuẩn: mã (`ST01`–`ST27`, `GATE`), tên, agent, skill/tool, file đầu ra, điều kiện `after`, cổng người |
 | Đầu vào | `knowledge/_system_map.json` | Đường dẫn agent, skill, công cụ; tên dự án (`project_conventions.project_name`); feature đang test và file tri thức `knowledge/features/<feature>.md` (`features_inventory`) |
 | Đầu vào | `node qa-system/tools/gate.js status` | Danh sách câu hỏi BA còn treo khi cổng `GATE` ở trạng thái `CHO_BA` |
 | Đầu ra | `OUTPUT/00_plan.md` | Kế hoạch và tiến độ theo khuôn cố định, cập nhật sau mỗi chặng |
@@ -57,7 +57,7 @@ Chuẩn hóa quy trình điều phối của QA Leader từ lúc nhận yêu c�
 4. Nếu có chặng `CHO_BA` hoặc `CHO_NGUOI` chặn việc người dùng hỏi thì dừng, nói rõ ai cần làm gì.
 5. Giao từng việc ở mục 2 theo thứ tự: mở `AGENTS.md` của agent ở cột Agent rồi làm theo skill ở cột Skill, nói rõ mã chặng. Agent làm đúng chặng đó, không tự chọn bước khác; xong đúng 1 chặng thì quay lại QA Leader.
 6. Xong 1 chặng: chạy lại `node qa-system/tools/status.js --json`, đánh dấu `[x]` ở mục 2, chép lại mục 1 và ghi kết quả vào mục 4. Có chặng mới thành `SAN_SANG` thì thêm vào cuối mục 2 và giao tiếp, đến khi hết chặng `SAN_SANG` hoặc gặp điểm dừng.
-7. Gặp điểm dừng của agent (ví dụ duyệt cột Lọc ở `ST09`, cổng QA của `qa-ui-review` ở `ST14` hoặc duyệt `validation_report.md` ở `ST18`) thì dừng, cập nhật `OUTPUT/00_plan.md`, báo người dùng. Chặng có trường `human` trong `qa-system/tools/stages.json` (hiện ở cột Ghi chú của `status.js`) là điểm dừng: chặng đó `XONG` thì dừng chờ người dùng xác nhận, dù chặng sau đã `SAN_SANG`.
+7. Gặp điểm dừng của agent (ví dụ duyệt cột Lọc ở `ST09`, cổng QA của `qa-ui-review` ở `ST14`, duyệt `validation_report.md` ở `ST18`, duyệt `bug_reports.md` ở `ST21` hoặc đọc `messages.md` ở `ST27`) thì dừng, cập nhật `OUTPUT/00_plan.md`, báo người dùng. Chặng có trường `human` trong `qa-system/tools/stages.json` (hiện ở cột Ghi chú của `status.js`) là điểm dừng: chặng đó `XONG` thì dừng chờ người dùng xác nhận, dù chặng sau đã `SAN_SANG`.
 8. Agent không chạy được vì thiếu công cụ (ví dụ chưa bật Playwright MCP): không đánh dấu `[x]`, ghi vào mục 3 (`Ai`: người dùng, `Cần làm gì`: bật công cụ nào), mục 4 ghi lý do.
 
 ## Việc bảo trì: tách khuôn ra `assets/`

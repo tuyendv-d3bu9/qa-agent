@@ -27,6 +27,9 @@ Nguồn tiến độ: node qa-system/tools/status.js
 | ST18 | Dữ liệu test 4: Kiểm dữ liệu | qa-test-data | XONG |
 | ST19 | Dữ liệu test 5: Xuất file | qa-test-data | XONG |
 | ST20 | Dữ liệu test 6: Truy vết | qa-test-data | XONG |
+| ST21 | Báo cáo lỗi (Bug Report) | qa-reporter | THIEU_DAU_VAO |
+| ST22 | Báo cáo ngày (Daily QA Summary) | qa-reporter | THIEU_DAU_VAO |
+| ST23 | Tóm tắt log test (Log Summary) | qa-reporter | THIEU_DAU_VAO |
 
 ## 2. Việc hôm nay
 - [x] ST15 Dữ liệu test 1: Phân lớp dữ liệu — qa-test-data / data-class-analysis — OUTPUT/test_data/data_class.md
@@ -39,7 +42,9 @@ Nguồn tiến độ: node qa-system/tools/status.js
 ## 3. Chờ người
 | Mã | Ai | Cần làm gì |
 |---|---|---|
-| - | - | Không có |
+| ST21 | Người dùng | Bổ sung `INPUT/sprint/bug_descriptions.md` nếu muốn chạy chặng ST21 (tạo `OUTPUT/reports/bug_reports.md`) |
+| ST22 | Người dùng | Bổ sung `INPUT/sprint/sprint_data.json` nếu muốn chạy chặng ST22 (tạo `daily_summary_dev.md`, `daily_summary_pm.md`) |
+| ST23 | Người dùng | Bổ sung `INPUT/sprint/test_log.txt` nếu muốn chạy chặng ST23 (tạo `OUTPUT/reports/log_summary.md`) |
 
 ## 4. Đã giao
 | Mã | Agent | Kết quả | Ghi chú |
@@ -50,3 +55,5 @@ Nguồn tiến độ: node qa-system/tools/status.js
 | ST18 | qa-test-data | Đã tạo OUTPUT/test_data/validation_report.md: Kết luận DAT, Duyệt CHUA_DUYET, 0 lỗi (KHONG_CO_LOI) | XONG. Điểm dừng: chờ người duyệt trước khi sang ST19 |
 | ST19 | qa-test-data | Người dùng đã duyệt (đổi Duyệt thành DA_DUYET); đã xuất bằng data-gen.js: dataset.csv, dataset.sql, dataset.json (25 bản ghi) và boundary_negative.csv (21 bản ghi) | XONG (chạy lại theo quy trình mới) |
 | ST20 | qa-test-data | Đã tạo OUTPUT/test_data/traceability.md: 33 test case [CAN_DU_LIEU], 44 dòng nối (0 thiếu bản ghi voucher; 20 TC cần thêm dữ liệu phụ trợ ngoài bảng vouchers; 20 bản ghi KHONG_GAN) | XONG. Điểm dừng: xong việc |
+| SKILL-GOV | qa-lead | Đã tạo agent `qa-reporter` và skill `bug-report` (`ST21`), cập nhật Impact Matrix, kiểm chứng 3 tầng PASS tại `OUTPUT/skill_evaluation.md` | XONG |
+| SKILL-GOV | qa-lead | Đã tạo 2 skill `daily-summary` (`ST22`) và `log-summary` (`ST23`) trong `qa-reporter`, cập nhật Impact Matrix, kiểm chứng 3 tầng PASS tại `OUTPUT/skill_evaluation.md` | XONG |
