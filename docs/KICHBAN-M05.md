@@ -169,7 +169,7 @@ Không sửa gì khác.
 QA Leader chỉ giao chặng có trong stages.json. Thêm chặng thì QA Leader mới thấy qa-reporter.
 
 ```
-Nối qa-reporter vào QA Leader. Chỉ sửa 3 file:
+Nối qa-reporter vào QA Leader. Chỉ sửa 4 file:
 
 1. qa-system/tools/stages.json: thêm 2 chặng vào cuối mảng stages, agent là qa-reporter:
 
@@ -183,9 +183,12 @@ ST21 thêm "human": "Người duyệt bug_reports.md trước khi sang chặng s
 2. qa-system/qa-lead/AGENTS.md:
 - Bảng "Agent được giao" thêm dòng qa-reporter, mở file qa-system/qa-reporter/AGENTS.md.
 - Chỗ ghi ST01–ST20 đổi thành ST01–ST22.
+
+3. qa-system/qa-lead/skills/qa-orchestration/SKILL.md:
+- Chỗ ghi ST01–ST20 đổi thành ST01–ST22.
 - Cách làm bước 7: thêm ví dụ điểm dừng "duyệt bug_reports.md ở ST21".
 
-3. knowledge/_system_map.json:
+4. knowledge/_system_map.json:
 - Chuyển qa_reporter từ du_kien.specialized_agents lên specialized_agents, path là qa-system/qa-reporter/AGENTS.md, giữ skills_path, thêm skills gồm bug-report, daily-summary, role đổi thành: Soạn báo cáo QA từ dữ liệu sprint.
 - Xóa 2 khóa generate_bug_report và generate_daily_summary trong du_kien.routing_table.
 
@@ -290,7 +293,7 @@ Không làm gì khác.
 ### 13. Nối 5 skill vào hệ thống
 
 ```
-Nối 5 skill mới. Chỉ sửa 4 file:
+Nối 5 skill mới. Chỉ sửa 5 file:
 
 1. qa-system/qa-reporter/AGENTS.md, bảng Luồng thêm 5 dòng:
 | 3 | skills/log-summary/SKILL.md | OUTPUT/reports/log_summary.md |
@@ -313,7 +316,9 @@ ST27 thêm "human": "Người đọc messages.md, tự gửi. Agent không gửi
 
 3. qa-system/qa-lead/AGENTS.md: chỗ ghi ST01–ST22 đổi thành ST01–ST27.
 
-4. knowledge/_system_map.json: specialized_agents.qa_reporter.skills thêm log-summary, rca, release-note, sprint-report, communication.
+4. qa-system/qa-lead/skills/qa-orchestration/SKILL.md: chỗ ghi ST01–ST22 đổi thành ST01–ST27.
+
+5. knowledge/_system_map.json: specialized_agents.qa_reporter.skills thêm log-summary, rca, release-note, sprint-report, communication.
 
 Không sửa status.js. Không làm gì khác.
 ```
