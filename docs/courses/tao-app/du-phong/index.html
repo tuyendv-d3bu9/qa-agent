@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ QA</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--side:#f5f6f4;--ink:#191919;--ink2:#5e5e5e;--rail:#c9ccc7;--hair:#e4e6e2;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--side:#222321;--ink:#efefef;--ink2:#a3a3a3;--rail:#4d504b;--hair:#333431}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:grid;grid-template:auto 1fr/minmax(0,1fr) 320px}
+header{grid-column:1/-1;display:flex;gap:16px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--hair)}
+h1{font-size:18px;margin:0;font-weight:650;overflow-wrap:anywhere}
+.sim{font-size:13px;color:var(--ink2);border:1px dashed var(--rail);border-radius:6px;padding:2px 8px}
+.off{margin-left:auto;font-size:13px;color:var(--bad)}[hidden]{display:none!important}
+main{padding:20px 12px 20px 28px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.scroll{overflow-x:auto}#map{display:block;min-width:900px;width:100%;height:auto}
+aside{background:var(--side);padding:28px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.big{font-size:60px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.big small{font-size:24px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.ttl{font-size:22px;line-height:1.25;font-weight:650;text-wrap:balance;overflow-wrap:anywhere}
+.state{display:flex;align-items:center;gap:8px;font-weight:600}.state svg,.legend svg{width:24px;height:24px;flex:none}
+.go{border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;padding:12px 16px;cursor:pointer}
+.files{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}.files li{padding:9px 0;border-bottom:1px solid var(--hair);overflow-wrap:anywhere;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:22px;font-size:13px;color:var(--ink2)}.legend span{display:flex;align-items:center;gap:7px}
+.lane{font-size:14px;font-weight:600;fill:var(--ink)}.cnt{font-size:13px;fill:var(--ink2)}.num{font-size:11px;fill:var(--ink2);text-anchor:middle}
+.st{cursor:pointer}.halo{fill:var(--ink);opacity:0}.st:hover .halo,.st.sel .halo{opacity:.14}
+.go:focus-visible,.st:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.edge{fill:none;stroke:var(--rail);stroke-width:2}.edge.in{stroke-width:5}.edge.on{stroke:var(--good)}
+.g{transform-box:fill-box;transform-origin:center}
+.train{fill:var(--ink);opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ [data-state=you] .g{animation:wait 1.8s ease-in-out infinite}
+ .pop .g{animation:pop .6s cubic-bezier(.3,1.6,.5,1) .35s both}
+ .edge.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-in-out forwards}
+ .train.go2{animation:ride .7s ease-in-out}
+ .fresh{animation:enter .5s ease-out both;animation-delay:calc(var(--i)*90ms)}
+ .wave .g{animation:wave .6s ease-in-out;animation-delay:calc(var(--i)*60ms)}
+}
+@keyframes wait{50%{transform:scale(1.25)}}@keyframes pop{0%{transform:scale(.2)}}@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ride{0%{offset-distance:0%;opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes enter{0%{opacity:0;translate:-24px 0}}@keyframes wave{50%{transform:scale(1.4)}}
+@media(max-width:860px){body{grid-template:auto auto auto/minmax(0,1fr)}header,main{padding-left:16px;padding-right:16px}aside{grid-row:2;padding:20px 16px}main{grid-row:3;display:block}}
+</style></head><body>
+<header><h1 id="h"></h1><span class="sim" id="sim" hidden></span><span class="off" id="off" hidden>Mất kết nối</span></header>
+<main><div class="scroll"><svg id="map" role="group" aria-label="Bản đồ các chặng QA"></svg></div><div class="legend" id="lg"></div></main>
+<aside id="side" aria-live="polite"></aside>
+<script>
+const DEMO=new URLSearchParams(location.search).get('demo')==='1';
+const LABEL={done:'Xong',next:'Tới lượt',you:'Chờ bạn',wait:'Chưa tới',missing:'Thiếu đầu vào'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G={
+ done:'<circle r="11" fill="var(--good)"/><path d="M-4.5 .3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ next:'<circle r="11" fill="var(--ink)"/><path d="M-3-4.5L5 0L-3 4.5z" fill="var(--bg)"/>',
+ you:'<rect x="-11" y="-11" width="22" height="22" rx="4" fill="var(--warn)"/><path d="M0-5.5V1.5M0 5.3v.1" stroke="#0b0b0b" stroke-width="2.6" stroke-linecap="round"/>',
+ wait:'<circle r="9" fill="var(--bg)" stroke="var(--rail)" stroke-width="3"/>',
+ missing:'<circle r="10" fill="var(--bg)" stroke="var(--bad)" stroke-width="2.5"/><path d="M-3.5-3.5l7 7M3.5-3.5l-7 7" stroke="var(--bad)" stroke-width="2.4" stroke-linecap="round"/>'};
+const ico=t=>`<svg viewBox="-14 -14 28 28" aria-hidden="true">${G[t]}</svg>`;
+let D=null,prev=null,last='',sel=null;
+
+function layout(d){
+  const CW=66,SH=54,by=Object.fromEntries(d.stages.map(s=>[s.id,s])),depth={},pos={},lanes=[];
+  const dep=id=>depth[id]??(depth[id]=Math.max(-1,...by[id].after.map(dep))+1);
+  d.stages.forEach(s=>dep(s.id));
+  const X0=Math.max(130,...d.lanes.map(l=>l.length*8.2))+36;let y=44;
+  for(const k of d.lanes){
+    const items=d.stages.filter(s=>s.lane===k),used=[];
+    for(const s of items){
+      const c=depth[s.id];let row=-1;
+      for(const p of s.after.filter(a=>by[a].lane===k)){const r=pos[p].r,pc=depth[p];if(!used[r].some(u=>u>pc&&u<=c)){row=r;for(let i=pc+1;i<=c;i++)used[r].push(i);break}}
+      if(row<0){row=used.length;used.push([c])}
+      pos[s.id]={r:row,x:X0+c*CW,y:y+row*SH,l:k};
+    }
+    lanes.push({k,y,items});y+=used.length*SH+30;
+  }
+  return{by,pos,lanes,CW,W:Math.max(...Object.values(pos).map(p=>p.x))+40,H:y-20};
+}
+function draw(){
+  const {by,pos,lanes,CW,W,H}=layout(D),was=prev&&Object.fromEntries(prev.stages.map(s=>[s.id,s.state]));
+  const allDone=D.done===D.total&&prev&&prev.done<prev.total,newLane=k=>prev&&!prev.lanes.includes(k);let o='';
+  for(const s of D.stages)for(const a of s.after){
+    const p=pos[a],q=pos[s.id],on=by[a].state==='done'&&['done','next','you'].includes(s.state);
+    const wasOn=was&&was[a]==='done'&&['done','next','you'].includes(was[s.id]),m=q.x-CW/2,k=Math.sign(q.y-p.y)*10;
+    const path=p.y===q.y?`M${p.x} ${p.y}H${q.x}`:`M${p.x} ${p.y}H${m-10}Q${m} ${p.y} ${m} ${p.y+k}V${q.y-k}Q${m} ${q.y} ${m+10} ${q.y}H${q.x}`;
+    const inn=p.l===q.l?'in':'',go=was&&on&&!wasOn;
+    if(go)o+=`<path class="edge ${inn}" d="${path}"/>`;
+    o+=`<path class="edge ${inn} ${on?'on':''} ${go?'draw':''}" pathLength="1" data-edge="${esc(a)}-${esc(s.id)}" d="${path}"/>`;
+    if(go)o+=`<rect class="train go2" x="-9" y="-5" width="18" height="10" rx="4" style="offset-path:path('${path}')"/>`;
+  }
+  for(const l of lanes)o+=`<g data-lane="${esc(l.k)}" class="${newLane(l.k)?'fresh':''}" style="--i:0"><text class="lane" x="0" y="${l.y+1}">${esc(l.k)}</text><text class="cnt" x="0" y="${l.y+20}">${l.items.filter(s=>s.state==='done').length}/${l.items.length}</text></g>`;
+  D.stages.forEach((s,i)=>{const p=pos[s.id],c=[sel===s.id?'sel':'',was&&s.state==='done'&&was[s.id]!=='done'?'pop':'',allDone?'wave':''].join(' ');
+    o+=`<g transform="translate(${p.x} ${p.y})"><g class="${newLane(s.lane)?'fresh':''}" style="--i:${lanes.find(l=>l.k===s.lane).items.indexOf(s)+1}"><g class="st ${c}" style="--i:${i}" tabindex="0" role="button" data-stage="${esc(s.id)}" data-state="${esc(s.state)}" aria-label="${esc(s.name)}: ${LABEL[s.state]}"><circle class="halo" r="22"/><g class="g">${G[s.state]}</g><text class="num" y="27">${s.id==='GATE'?'BA':esc(s.id.replace(/^[A-Z]+0*/,''))}</text></g></g></g>`});
+  const f=document.activeElement?.dataset?.stage,m=$('map');m.setAttribute('viewBox',`0 20 ${W} ${H}`);m.innerHTML=o;
+  if(f)[...m.querySelectorAll('[data-stage]')].find(e=>e.dataset.stage===f)?.focus();
+  $('h').textContent=D.project;document.title=`${D.done}/${D.total} ${D.project}`;panel(by);
+}
+function panel(by){
+  const s=(sel&&by[sel])||D.stages.find(x=>x.state==='you')||D.stages.find(x=>x.state==='next')||D.stages.find(x=>x.state==='missing');
+  let h=`<div class="big" data-done="${D.done}" data-total="${D.total}">${D.done}<small> / ${D.total}</small></div>`;
+  if(s)h+=`<div class="state">${ico(s.state)}${LABEL[s.state]}</div><div class="ttl">${esc(s.name)}</div>${s.files.length?`<ul class="files">${s.files.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}`;
+  else h+=D.done===D.total?`<div class="state">${ico('done')}Không còn việc chờ</div>`:'<div class="state">Đang chạy</div>';
+  if(s&&DEMO&&s.state==='you')h+='<button class="go" id="ok">Duyệt</button>';
+  else if(s&&s.say)h+=`<button class="go" id="say" data-say="${esc(s.say)}">Chép câu lệnh</button>`;
+  $('side').innerHTML=h;
+  if($('ok'))$('ok').onclick=()=>{s.state='done';s.ok=true;update(D)};
+  if($('say'))$('say').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(s.say);b.textContent='Đã chép'}catch{b.textContent=s.say}};
+}
+function update(d){
+  d.done=d.stages.filter(s=>s.state==='done').length;const j=JSON.stringify(d);if(j===last)return;
+  const old=last?JSON.parse(last):null;last=j;D=d;prev=old;draw();prev=d;
+}
+const pick=e=>{const g=e.target.closest('[data-stage]');sel=g&&sel!==g.dataset.stage?g.dataset.stage:null;prev=null;draw()};
+$('map').addEventListener('click',pick);
+$('map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-stage]')){e.preventDefault();pick(e)}});
+$('lg').innerHTML=Object.keys(LABEL).map(k=>`<span>${ico(k)}${LABEL[k]}</span>`).join('');
+async function load(){const r=await fetch('/api/status');if(!r.ok)throw 0;return r.json()}
+async function poll(){try{update(await load());$('off').hidden=true}catch{$('off').hidden=false}}
+async function demo(){
+  $("sim").textContent="Giả lập";$("sim").hidden=false;const d=await load();d.stages.forEach(s=>{s.state='wait'});update(d);
+  setInterval(()=>{if(D.stages.some(s=>s.state==='you'))return;const c=structuredClone(D),n=c.stages.find(s=>s.state!=='done');if(!n)return;n.state=n.human&&!n.ok?'you':'done';update(c)},900);
+}
+DEMO?demo():(poll(),setInterval(poll,2000));
+</script></body></html>

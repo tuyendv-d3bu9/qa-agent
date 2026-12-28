@@ -1,0 +1,26 @@
+{
+"project": "ShopGo", "total": 21, "done": 18,
+"lanes": ["qa-analyst","qa-test-design","qa-ui-review","qa-test-data"],
+"stages": [
+{"id":"ST01","name":"Hồ sơ môi trường test","lane":"qa-analyst","after":[],"state":"done","human":false,"files":["_sut.json","sut_profile.md"],"say":""},
+{"id":"ST02","name":"Pha 1: câu hỏi làm rõ gửi BA","lane":"qa-analyst","after":[],"state":"done","human":false,"files":["questions_for_clarification.md"],"say":""},
+{"id":"GATE","name":"Cổng BA: mọi câu hỏi đã được trả lời","lane":"qa-analyst","after":["ST02"],"state":"done","human":true,"files":[],"say":""},
+{"id":"ST03","name":"Pha 2: báo cáo Requirement Autopsy","lane":"qa-analyst","after":["GATE"],"state":"done","human":false,"files":["requirement_autopsy_report.md"],"say":""},
+{"id":"ST04","name":"Pha 2: tri thức dự án","lane":"qa-analyst","after":["ST03"],"state":"done","human":false,"files":["voucher.md"],"say":""},
+{"id":"ST05","name":"Bước 1: Viewpoint","lane":"qa-test-design","after":["ST03"],"state":"done","human":false,"files":["viewpoints.md"],"say":""},
+{"id":"ST06","name":"Bước 2: Coverage theo rủi ro","lane":"qa-test-design","after":["ST04","ST05"],"state":"done","human":false,"files":["coverage_strategy.md"],"say":""},
+{"id":"ST07","name":"Bước 3: Chọn kỹ thuật","lane":"qa-test-design","after":["ST06"],"state":"done","human":false,"files":["technique_selection.md"],"say":""},
+{"id":"ST08","name":"Bước 4: Giá trị biên và scenario","lane":"qa-test-design","after":["ST07"],"state":"done","human":false,"files":["test_scenarios.md"],"say":""},
+{"id":"ST09","name":"Bước 5: Test idea","lane":"qa-test-design","after":["ST08"],"state":"done","human":true,"files":["test_ideas.md"],"say":""},
+{"id":"ST10","name":"Bước 6: Test case","lane":"qa-test-design","after":["ST09"],"state":"done","human":false,"files":["test_cases.md","test_cases.csv"],"say":""},
+{"id":"ST11","name":"Bước 7: Coverage review","lane":"qa-test-design","after":["ST10"],"state":"done","human":false,"files":["coverage_review.md"],"say":""},
+{"id":"ST12","name":"Test tính năng AI","lane":"qa-test-design","after":["ST01"],"state":"done","human":false,"files":["ai_feature_tests.md"],"say":""},
+{"id":"ST13","name":"Exploratory charter","lane":"qa-test-design","after":["ST06","ST12"],"state":"done","human":false,"files":["exploratory_charters.md"],"say":""},
+{"id":"ST14","name":"Review giao diện","lane":"qa-ui-review","after":["ST01"],"state":"done","human":true,"files":["ui_review.md"],"say":""},
+{"id":"ST15","name":"Dữ liệu test 1: Phân lớp dữ liệu","lane":"qa-test-data","after":["ST10"],"state":"done","human":false,"files":["data_class.md"],"say":""},
+{"id":"ST16","name":"Dữ liệu test 2: Dataset thực tế","lane":"qa-test-data","after":["ST15"],"state":"done","human":false,"files":["dataset.md"],"say":""},
+{"id":"ST17","name":"Dữ liệu test 3: Dataset biên và sai","lane":"qa-test-data","after":["ST15"],"state":"done","human":false,"files":["boundary_negative.md"],"say":""},
+{"id":"ST18","name":"Dữ liệu test 4: Kiểm dữ liệu","lane":"qa-test-data","after":["ST16","ST17"],"state":"you","human":true,"files":["validation_report.md"],"say":"Đã duyệt validation_report.md. Làm tiếp."},
+{"id":"ST19","name":"Dữ liệu test 5: Xuất file","lane":"qa-test-data","after":["ST18"],"state":"wait","human":false,"files":["dataset.csv","dataset.sql","dataset.json","boundary_negative.csv"],"say":""},
+{"id":"ST20","name":"Dữ liệu test 6: Truy vết","lane":"qa-test-data","after":["ST19"],"state":"wait","human":false,"files":["traceability.md"],"say":""}
+]}
