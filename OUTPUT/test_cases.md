@@ -1,6 +1,6 @@
 # Test Case — Function D
 
-Nguồn: `OUTPUT/test_ideas.md` (idea `GIU`, người dùng đã duyệt cột Lọc, giữ nguyên nhãn), `OUTPUT/requirement_autopsy_report.md`, `OUTPUT/project_knowledge.md`, `knowledge/gate_status.json`, `INPUT/`. Giá trị chưa có trong nguồn gắn `[CAN_DU_LIEU]`. Phạm vi dừng ở kết quả áp mã, trừ các idea tích hợp đã được xác nhận.
+Nguồn: `OUTPUT/test_ideas.md` (idea `GIU`, người dùng đã duyệt cột Lọc, giữ nguyên nhãn), `OUTPUT/requirement_autopsy_report.md`, `knowledge/features/voucher.md`, `knowledge/gate_status.json`, `INPUT/`. Giá trị chưa có trong nguồn gắn `[CAN_DU_LIEU]`. Phạm vi dừng ở kết quả áp mã, trừ các idea tích hợp đã được xác nhận.
 
 Tổng: 33 test case từ 33 idea `GIU`; 15 idea `GIU` chưa viết được.
 
@@ -42,7 +42,7 @@ Tổng: 33 test case từ 33 idea `GIU`; 15 idea `GIU` chưa viết được.
 
 ## Idea chưa viết được
 
-Expected Result chưa có nguồn xác nhận do chạm mâu thuẫn còn mở (`OUTPUT/project_knowledge.md` mục 2). Cần BA xác nhận trước khi viết test case.
+Expected Result chưa có nguồn xác nhận do chạm mâu thuẫn còn mở (`knowledge/features/voucher.md` mục 7). Cần BA xác nhận trước khi viết test case.
 
 | TI-ID | Mâu thuẫn | Q-ID liên quan | Điểm cần BA xác nhận |
 |---|---|---|---|

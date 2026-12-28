@@ -36,7 +36,7 @@
 
 ## Phần B: Bảng phân tích Missing Rule và Câu hỏi BA
 
-Câu hỏi, phương án và câu trả lời lấy nguyên văn từ `knowledge/gate_status.json`. Dòng có ghi chú "xem M0x" là điểm còn mâu thuẫn, ghi tại `OUTPUT/project_knowledge.md` mục 2, cần hỏi lại BA.
+Câu hỏi, phương án và câu trả lời lấy nguyên văn từ `knowledge/gate_status.json`. Dòng có ghi chú "xem M0x" là điểm còn mâu thuẫn, ghi tại `knowledge/features/voucher.md` mục 7, cần hỏi lại BA.
 
 | Mã D-code | Nhóm Missing Rule | Mức độ rủi ro | Điều tài liệu chưa nói | Câu hỏi đóng cho BA | Câu trả lời đã xác nhận (từ gate) | Expected Result tương ứng |
 |---|---|---|---|---|---|---|
