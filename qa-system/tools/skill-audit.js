@@ -82,9 +82,12 @@ function parseFrontmatter(content) {
 
 function extractRoleSummary(agentsMdContent) {
   if (!agentsMdContent) return '';
-  const match = agentsMdContent.match(/^##\s+Vai trò\s*\r?\n([\s\S]*?)(?=^##\s+|\s*$)/m);
-  if (!match) return '';
-  return match[1].trim().replace(/\s+/g, ' ');
+  // Lay tron muc "## Vai trò" den tieu de cap 2 ke tiep (gom ca doan, danh sach va muc ### ben trong)
+  const lines = agentsMdContent.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^##\s+Vai trò\s*$/.test(l));
+  if (start < 0) return '';
+  const next = lines.findIndex((l, i) => i > start && /^##\s/.test(l));
+  return lines.slice(start + 1, next < 0 ? lines.length : next).join(' ').trim().replace(/\s+/g, ' ');
 }
 
 function loadStagesIndex() {
@@ -277,6 +280,21 @@ function scanSystem() {
     }
   }
 
+  // Chieu nguoc lai: agent, skill co tren o dia nhung chua dang ky thi QA Leader khong dinh tuyen toi duoc
+  const mapAgents = (sysMapInfo.data && sysMapInfo.data.specialized_agents) || {};
+  const leadMd = readText(path.join(QA_SYSTEM_DIR, 'qa-lead', 'AGENTS.md')) || '';
+  for (const a of agents) {
+    if (!mapAgents[a.agent_id.replace(/-/g, '_')]) warnings.push(`AGENT_NOT_IN_SYSTEM_MAP: ${a.agent_id}`);
+    if (!leadMd.includes(a.agents_md_path)) warnings.push(`AGENT_NOT_IN_QA_LEAD: ${a.agent_id}`);
+  }
+  for (const s of skills) {
+    const info = mapAgents[s.owner_agent.replace(/-/g, '_')];
+    const key = `${s.owner_agent}/${s.folder_name}`;
+    if (info && !(info.skills || []).includes(s.folder_name)) warnings.push(`SKILL_NOT_IN_SYSTEM_MAP: ${key}`);
+    const agentMd = readText(path.join(QA_SYSTEM_DIR, s.owner_agent, 'AGENTS.md')) || '';
+    if (!agentMd.includes(`skills/${s.folder_name}/SKILL.md`)) warnings.push(`SKILL_NOT_IN_AGENTS_MD: ${key}`);
+  }
+
   return {
     schema_version: '1.0',
     agents,
@@ -357,14 +375,18 @@ function runSelfTest() {
     errors.push('Edge-case failed: valid frontmatter parsed incorrectly');
   }
 
+  const roleCheck = extractRoleSummary('# A\n\n## Vai trò\n\nDong 1.\n\n1. Viec 1\n### Muc con\nDong cuoi.\n\n## Khac\nBo qua');
+  if (roleCheck !== 'Dong 1. 1. Viec 1 ### Muc con Dong cuoi.') {
+    errors.push('Edge-case failed: role_summary must cover the whole "## Vai trò" section');
+  }
+
+  // 4. Moi canh bao cua scanSystem deu la cau hinh sai (thieu file, tro sai ten, chua dang ky) nen khong duoc PASS
+  errors.push(...data.warnings);
+
   const passed = errors.length === 0;
   console.log(`SKILL-AUDIT SELF-TEST: ${passed ? 'PASS' : 'FAIL'}`);
   console.log(`Agents found: ${data.agents.length}`);
   console.log(`Skills found: ${data.skills.length}`);
-  if (data.warnings.length > 0) {
-    console.log(`Warnings (${data.warnings.length}):`);
-    for (const w of data.warnings) console.log(`  - ${w}`);
-  }
   if (!passed) {
     console.log(`Errors (${errors.length}):`);
     for (const e of errors) console.log(`  - ${e}`);

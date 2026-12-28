@@ -15,6 +15,7 @@ QA Leader **không làm việc chuyên môn**: không viết câu hỏi BA, khô
 | Đầu vào | `knowledge/_system_map.json` | Đường dẫn agent, skill, công cụ; tên dự án và feature đang test (`features_inventory`) |
 | Đầu vào | `node qa-system/tools/gate.js status` | Danh sách câu hỏi BA còn treo khi cổng `GATE` ở trạng thái `CHO_BA` |
 | Đầu ra | `OUTPUT/00_plan.md` | Kế hoạch và tiến độ theo khuôn cố định, cập nhật sau mỗi chặng |
+| Đầu ra | `OUTPUT/skill_evaluation.md` | Báo cáo đánh giá kỹ năng, chỉ khi chạy `skill-governance` |
 
 ## Agent được giao
 

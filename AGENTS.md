@@ -47,5 +47,6 @@ Người dùng -> qa-lead (đo node qa-system/tools/status.js, ghi OUTPUT/00_pla
 ## Quy tắc chung
 - Không đọc docs/.
 - Chỉ ghi vào OUTPUT/, knowledge/features/, knowledge/_sut.json (qua skill sut-profile) và knowledge/_data_spec.json (qua qa-analyst hoặc nguồn QA/DEV/exploratory). Không sửa INPUT/.
+- Ngoại lệ: qa-lead được sửa qa-system/, AGENTS.md và knowledge/_system_map.json khi chạy skill-governance hoặc tách khuôn assets/, chỉ với các file người dùng đã duyệt.
 - Câu trả lời BA chỉ nhập qua node qa-system/tools/gate.js answer.
 - Không emoji. Nhãn trạng thái viết bằng chữ.
